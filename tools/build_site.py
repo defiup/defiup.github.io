@@ -3,6 +3,8 @@ import pathlib, re, html as H
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://defiup.github.io"
+import hashlib
+VER = hashlib.md5((ROOT / "assets/site.css").read_bytes() + (ROOT / "assets/site.js").read_bytes()).hexdigest()[:8]
 NAV = [("Home", ""), ("Daily Notes", "daily/"), ("Weekly Reports", "reports/"), ("Research", "research/"), ("Track Record", "track-record/"), ("About", "about/")]
 
 def layout(title, desc, body, depth, active, og="assets/img/w51_thumb.jpg", url=""):
@@ -13,7 +15,7 @@ def layout(title, desc, body, depth, active, og="assets/img/w51_thumb.jpg", url=
 <title>{H.escape(title)}</title><meta name="description" content="{H.escape(desc)}">
 <meta property="og:title" content="{H.escape(title)}"><meta property="og:description" content="{H.escape(desc)}">
 <meta property="og:image" content="{SITE}/{og}"><meta property="og:url" content="{SITE}/{url}"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="{p}assets/favicon.png"><link rel="stylesheet" href="{p}assets/site.css"></head>
+<link rel="icon" href="{p}assets/favicon.png"><link rel="stylesheet" href="{p}assets/site.css?v={VER}"></head>
 <body>
 <div class="ticker"><div class="wrap" id="tick"><span><b>DefiUp Research</b>ETH options · DeFi · On-chain data</span></div></div>
 <header class="top"><div class="wrap">
@@ -30,7 +32,7 @@ def layout(title, desc, body, depth, active, og="assets/img/w51_thumb.jpg", url=
 <div><h4>Follow</h4><a href="https://x.com/DefiUpX">X</a><a href="https://t.me/defiupchannel">Telegram</a><a href="https://www.instagram.com/defiup/">Instagram</a><a href="https://www.tradingview.com/u/defiup/">TradingView</a><a href="https://coinmarketcap.com/community/profile/defiup/">CoinMarketCap</a></div>
 <div><h4>Contact</h4><a href="mailto:defiupmail@gmail.com">defiupmail@gmail.com</a><a href="{p}about/">About</a><a href="{p}cv/Mahdi_Eskandari_CV.pdf">CV (PDF)</a></div>
 </div><div class="legal">© 2026 DefiUp Research. Analysis, not investment advice. Nothing on this site is an offer or a recommendation to buy or sell any asset.</div></div></footer>
-<script src="{p}assets/site.js"></script></body></html>"""
+<script src="{p}assets/site.js?v={VER}"></script></body></html>"""
 
 def write(rel, text):
     f = ROOT / rel
