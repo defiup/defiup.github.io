@@ -1,0 +1,43 @@
+📊 DefiUp Daily | Tuesday, 15 December 2026
+
+⚡ More than $660M of leverage was liquidated, but leverage was not flushed. ETH fell 5.6% to $1,385 and BTC 4.4% to $45,023.
+Price: CoinGecko, 24h to 15:26 UTC | ETH/BTC 0.03076 (−1.2%)
+DVOL (05:00 UTC): ETH 73.5 | BTC 70.2 | Below the 20-day average: ETH −9.9%, BTC −12.7%
+
+📰 What moved the market (UTC)
+• More than $660M of leveraged positions liquidated in 24h (CoinGlass), $118M of it ETH longs. BTC dipped to about $43,680; the Fear & Greed index hit 5
+• Tech-stock selling on AI-funding worries spread to Asia; the chip index is 39% below its 1-year high
+• 13:30: US producer prices: headline −0.1% m/m (forecast −0.2%), core +0.4% (twice the forecast). ETH slipped from about $1,401 to $1,380 afterwards
+• The Fed sits at 4.00–4.25% and is still on a hiking path
+
+💵 Spot ETF flows (Farside Investors, $M, BTC | ETH)
+Dec 8: +418 | −10
+Dec 9: +177 | +6
+Dec 10: −41 | +19
+Dec 11: −197 | −3
+Dec 14: −289 | −47
+5 days: +68 | −35
+
+📈 Derivatives
+• ETH perp open interest 5.92M ETH, +6.5% since Dec 2; futures volume is 13.4× spot. Contracts did not fall in the drop: leverage has not been flushed
+• Options price a 32% chance of ETH below $1,242 by 29 Jan and 39% by 26 Mar (risk-neutral: the price of insurance, not a forecast)
+• Estimated dealer gamma flip: $1,476
+
+🏦 Ethereum DeFi (DefiLlama, 06:00 UTC)
+• Aave USDC: borrow 4.33%, supply 3.15%; Aave WETH: borrow 1.93%
+• Staking: ether.fi 2.52%, Rocket Pool 2.45%
+• ETH's share of the Uniswap USDC-ETH pool (0.3% fee) rose from 66% on Dec 12 to 73%: sellers poured ETH into the pools
+
+🌍 Big picture
+• ETH 26% below its realized price ($1,877); MVRV ETH 0.74, BTC 0.90: a value zone, but no timing signal
+• Dollar index 105.9, close to the 107 line
+• Glassnode: BTC buy wall at $38K–41K; no bottom signal yet
+
+🧭 Key ETH levels: today's line 1,365 | below it 1,314 and 1,242 | above 1,476 the market calms down
+
+Bottom line: short term cautious, long term constructive.
+
+📅 Ahead: Wed US retail sales, Thu Bank of England and ECB, Fri Bank of Japan and Deribit options expiry.
+
+Analysis, not trading advice.
+@defiupchannel

@@ -1,0 +1,52 @@
+📊 DefiUp Daily | Friday, 18 December 2026
+
+⚡ ETH pushes to the top of its range: from a $1,413 low it climbed 6.1% to $1,499, most of it with the US stock open (+4.9% from 14:00 to 16:00 UTC). BTC lags at $45,657.
+Price: Deribit index, 20:08 UTC | 24h: ETH +0.8%, BTC −0.4%, ETH/BTC 0.03284 (+1.2%)
+7 days: ETH +3.8%, BTC −2.2%
+
+📰 What moved the market (UTC)
+• Dec 17, 20:22: JPMorgan says quantum fears turn BTC traders "extremely bearish" (The Block). Next 6h: ETH −2.7%, BTC −2.1%
+• Dec 18, 00:18: Block agrees to a $964M penalty over Cash App AML failures (Cointelegraph). Next hour: ETH −1.4%, BTC −2.5%
+• Dec 18, ~03:00: Bank of Japan hikes to 1.50%, its third hike this year (FXStreet). The yen barely moved: no carry-trade shock
+• Dec 18: US stocks rally for a third day, all 11 S&P sectors up, after Thursday's S&P +3.2% and Nasdaq +4.1% (Yahoo Finance, Quartz)
+
+💵 Spot ETF flows (Farside Investors, $M, BTC | ETH)
+Dec 11: −197 | −3
+Dec 14: −293 | −47 (revised from −289)
+Dec 15: −251 | +14
+Dec 16: −282 | −12
+Dec 17: −89 | +49
+5 days: −1,112 | +2
+BTC: six outflow days in a row, but shrinking. ETH: biggest inflow since Dec 9.
+
+📈 Derivatives
+• Binance ETH perp open interest 2.84M ETH, +5.1% since Dec 17; 1-year z-score +3.1: part of this rally is leverage
+• Funding, 7-day annualised: BTC +3.2%, ETH +1.7%: longs not crowded yet
+• ETH DVOL 70.2 (24h ago 70.4)
+• 1-month at-the-money calls rank at the 2nd percentile of the past year (cheap); selling 90-day 0.25-delta puts pays an 86th-percentile premium
+
+🏦 Ethereum DeFi (DefiLlama, 06:03 UTC)
+• Aave USDC: borrow 4.33%, supply 3.17%, utilisation 81.0% (83.2% yesterday)
+• Aave WETH: borrow 1.95%, supply 1.39%
+• stETH trades 0.24% below ETH (+0.03% a week ago): some holders are leaving staked ETH
+
+🔗 On-chain check (outside analysis, checked against our data)
+• CryptoQuant: BTC 30-day realised loss is the largest since 2011; our data agrees on direction (BTC MVRV z-score −2.5, short-term holder SOPR 0.92)
+• Stablecoins on Binance $33.2B (CryptoQuant): buying power is still there
+• ETH open interest z-score +3.1: leverage not flushed
+Verdict: a bottoming process, not a confirmed bottom.
+
+🌍 Global macro
+• 10-year yields: US 4.99%, Japan 2.66%, China 1.49% (record low)
+• US bond market (AGG): 76 months below its peak
+• Dollar index 106.0, USD/JPY 161.5
+• Bank of Japan 1.50% (hiked today); junk-bond strength at the 20th percentile of the past year and rising
+• Next: US PCE inflation and Q3 GDP on Wed 23 Dec, 13:30 UTC
+
+🧭 Key ETH levels: 1,507 above | 1,425–1,433 and 1,303 below
+Valuation: MVRV ETH 0.77, BTC 0.90: a historic value zone, but no timing signal.
+
+Bottom line: ETH leads, BTC lags. A daily close above 1,507 would break the range; with leverage rising, a rejection could be sharp. Short term cautious, long term constructive.
+
+Analysis, not trading advice.
+@defiupchannel

@@ -1,0 +1,53 @@
+📊 DefiUp Daily | Saturday, 19 December 2026
+
+⚡ ETH breaks out: from a $1,425 low it reached $1,561 (+8.5% in 24h), beating BTC (+5.9%, $47,103). ETH is now above $1,538, the top of the box that has held since Dec 9.
+Price: CoinGecko, 12:45 UTC | ETH/BTC 0.03314 (+2.5%)
+7 days (Coinbase): ETH +6.9%, BTC −1.1%
+
+📰 What moved the market (UTC)
+• Dec 18, 16:53: Ethereum developers drop 20 upgrade proposals to put post-quantum security first (The Block). Next 6h: ETH +2.1%
+• Dec 18, 19:09 to 22:09: SEC staff lets Bullish and Equiniti turn shares into tokens (CoinDesk, The Block). 6h after 20:42: ETH +4.2%, BTC +1.0%
+• Dec 18, ~21:40: US stocks rise for a third day as confidence in the AI trade returns (Bloomberg, WSJ); VIX 17.4
+• Dec 18, 17:40: BTC back above $45K after Japan lifts rates to a 31-year high (Cointelegraph); the yen stayed weak, no carry-trade shock
+
+💵 Spot ETF flows (Farside Investors, $M, BTC | ETH)
+Dec 14: −293 | −47
+Dec 15: −251 | +14
+Dec 16: −282 | −12
+Dec 17: −89 | +49
+Dec 18: +13 | +43
+5 days: −902 | +48
+ETH: two inflow days in a row ($92M together). BTC: first inflow after six outflow days.
+
+📈 Derivatives
+• ETH perp open interest (4 exchanges) 6.12M ETH, +6.6% in 7 days; 1-year z-score +3.1: part of this rally is new leverage
+• Binance ETH taker net buying on Dec 18: +2.0% of volume
+• Funding, 7-day annualised (Dec 17): BTC +3.6%, ETH +3.2%
+• ETH DVOL 72.1 (24h ago 72.9): volatility did not jump with price
+• Selling a 60-day 0.25-delta put pays an 86th-percentile premium; downside protection still ranks at the 85th percentile
+
+🏦 Ethereum DeFi (DefiLlama, 05:58 UTC)
+• Aave USDC: borrow 4.38%, supply 3.23%, utilisation 82.1% (81.0% yesterday)
+• Aave WETH: borrow 2.00%, supply 1.45%
+• stETH trades 0.06% below ETH (−0.09% a week ago): the staked-ETH stress has eased
+
+🔗 On-chain check: CryptoQuant calls from Dec 12, one week later
+• "Biggest BTC long liquidations since 2021": still open, BTC dipped to a $43,989 close (Dec 16) and is back at $47,103
+• "Spot buyers took the lead": partly right, the Dec 5 low held but Coinbase premium stayed negative all week
+• "Explosive rally likely": wrong so far, BTC is up about 1% in a week
+
+🌍 Global macro (Dec 18 closes)
+• 10-year yields: US 4.98%, Japan 2.70%, China 1.51%
+• US bond market (AGG): 76 months below its peak
+• Dollar index 106.3, USD/JPY 161.8
+• This week: Bank of Japan to 1.50% (up), ECB to 2.75% (up), Bank of England held at 4%
+• Stock fear gauge (VIX) 17.4, chip stocks (SOX) +11.2% in 5 days
+• Next: US PCE inflation and Q3 GDP on Wed 23 Dec, 13:30 UTC
+
+🧭 Key ETH levels: 1,538 and 1,507 below | 1,600 above
+Valuation: MVRV ETH 0.81, BTC 0.92: a value zone, but no timing signal.
+
+Bottom line: ETH leads with stocks, the tokenisation story and ETF inflows. A daily close above 1,538 would be the first structural turn; with leverage this high, the move is still fragile. Short term constructive, long term a value zone.
+
+Analysis, not trading advice.
+@defiupchannel

@@ -1,0 +1,51 @@
+📊 DefiUp Daily | Wednesday, 16 December 2026
+
+⚡ Extreme fear: ETH sits on its $1,350 support and holds up better than BTC, which is below $44K.
+Price: CoinGecko, 24h to 10:55 UTC | ETH $1,366 (−1.4%), BTC $43,659 (−3.7%), ETH/BTC 0.03128 (+2.4%)
+DVOL (06:00 UTC): ETH 74.7 | BTC 72.0
+
+📰 What moved the market (UTC, move one hour later)
+• Dec 15, 12:03: ETH staking exit queue above 4 to 1 (The Block). ETH +1.1%, BTC +0.1%
+• 13:59: China's 10-year yield at 1.501%, a record low. ETH −0.3%, BTC +1.2%
+• 14:55: Strategy says it issued too much of its STRC preferred stock (CoinDesk). ETH −0.6%, BTC −0.1%
+• 09:48: a record $9.6B hacked in 2026 (CertiK). ETH +0.4%, BTC +1.0%
+• The Bank of Japan is likely to lift rates to a 31-year high on Friday (Reuters)
+
+💵 Spot ETF flows (Farside Investors, $M, BTC | ETH)
+Dec 9: +177 | +6
+Dec 10: −41 | +19
+Dec 11: −197 | −3
+Dec 14: −289 | −47
+Dec 15: −251 | +14
+5 days: −601 | −10
+Four trading days in a row of BTC ETF outflows (about $778M).
+
+📈 Derivatives
+• ETH open interest +3.5% in 7 days while price fell 1.7%; Binance BTC funding still positive (+0.0073% per 8h): leverage has not been flushed
+• ETH implied volatility 77.2 (Deribit, 09:29 UTC)
+• The 14-day put price is at the 99th percentile and the 30-day 25-delta risk reversal at −11.4: crash insurance is very expensive
+
+🏦 Ethereum DeFi (DefiLlama, 06:02 UTC)
+• Aave USDC: borrow 4.60%, supply 3.62%, utilisation 87.5%
+• Aave WETH: borrow 1.96%, supply 1.39%
+• Staking: ether.fi 2.41%, Rocket Pool 2.26%
+• Uniswap, ETH share of the pool: USDC-ETH 84% (0.05% fee) and 70% (0.3%); WBTC-ETH 58% (0.05%) and 85% (0.3%)
+
+🌍 Big picture and macro
+• ETH about 27% below its realized price ($1,867), MVRV 0.74; 60.7% of BTC supply is at a loss
+• 10-year yields: US 4.84%, Japan 2.57%, China 1.50% (record low)
+• US bonds (AGG, total return) have spent 76 months below their peak, the longest drawdown on record
+• Strong dollar (106), USD/JPY 161.8; high-yield credit at the 2nd percentile of the past year
+
+🔗 On-chain check (outside analysis, checked against our data)
+• Santiment (MVRV opportunity zone), CryptoQuant (Binance ETH buying at its lowest since August) and LookIntoBitcoin (credit stress): consistent with our data
+• BTC short-term holder SOPR, 7-day average 0.972: the lowest since December 2022
+
+🧭 Key ETH levels: support 1,350 (about 1% below), then 1,313 and 1,242 | top of the recent range 1,540
+
+Bottom line: ETH holds support and is stronger than BTC today. Short term cautious, long term constructive.
+
+📅 Ahead: today 13:30 UTC US retail sales, Thu Bank of England and ECB, Fri Bank of Japan and Deribit options expiry.
+
+Analysis, not trading advice.
+@defiupchannel

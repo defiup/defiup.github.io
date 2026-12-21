@@ -3,7 +3,7 @@ import pathlib, re, html as H
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://defiup.github.io"
-NAV = [("Home", ""), ("Weekly Reports", "reports/"), ("Research", "research/"), ("Track Record", "track-record/"), ("About", "about/")]
+NAV = [("Home", ""), ("Daily Notes", "daily/"), ("Weekly Reports", "reports/"), ("Research", "research/"), ("Track Record", "track-record/"), ("About", "about/")]
 
 def layout(title, desc, body, depth, active, og="assets/img/w51_thumb.jpg", url=""):
     p = "../" * depth
@@ -26,8 +26,8 @@ def layout(title, desc, body, depth, active, og="assets/img/w51_thumb.jpg", url=
 <footer class="site"><div class="wrap"><div class="cols">
 <div><a class="logo" href="{p}"><span class="chip"><img src="{p}assets/icon.png" alt=""></span><span>DefiUp<small>RESEARCH</small></span></a>
 <p style="margin-top:14px;max-width:360px">Data-checked research on ETH options, DeFi and on-chain flows. Every number carries its source.</p></div>
-<div><h4>Research</h4><a href="{p}reports/">Weekly reports</a><a href="{p}research/">Research notes</a><a href="{p}track-record/">Track record</a></div>
-<div><h4>Follow</h4><a href="https://x.com/DefiUpX">X</a><a href="https://t.me/defiupchannel">Telegram</a><a href="https://www.tradingview.com/u/defiup/">TradingView</a><a href="https://coinmarketcap.com/community/profile/defiup/">CoinMarketCap</a></div>
+<div><h4>Research</h4><a href="{p}daily/">Daily notes</a><a href="{p}reports/">Weekly reports</a><a href="{p}research/">Research notes</a><a href="{p}track-record/">Track record</a></div>
+<div><h4>Follow</h4><a href="https://x.com/DefiUpX">X</a><a href="https://t.me/defiupchannel">Telegram</a><a href="https://www.instagram.com/defiup/">Instagram</a><a href="https://www.tradingview.com/u/defiup/">TradingView</a><a href="https://coinmarketcap.com/community/profile/defiup/">CoinMarketCap</a></div>
 <div><h4>Contact</h4><a href="mailto:defiupmail@gmail.com">defiupmail@gmail.com</a><a href="{p}about/">About</a><a href="{p}cv/Mahdi_Eskandari_CV.pdf">CV (PDF)</a></div>
 </div><div class="legal">© 2026 DefiUp Research. Analysis, not investment advice. Nothing on this site is an offer or a recommendation to buy or sell any asset.</div></div></footer>
 <script src="{p}assets/site.js"></script></body></html>"""
@@ -117,9 +117,156 @@ def skew():
     write("research/2026-12-15-eth-crash-insurance/index.html", layout("ETH crash insurance is priced near its historical extreme | DefiUp Research",
         "Deribit ETH options after a $660M liquidation day: skew at the 4th percentile, put premium at the 99th percentile, risk-neutral odds and dealer gamma.", body, 2, "Research", og="assets/img/skew1215_thumb.jpg", url="research/2026-12-15-eth-crash-insurance/"))
 
+# ---------- daily notes ----------
+SIGN = re.compile(r'(?<![\w.])([+−]\$?\d[\d,.]*(?:%|M|B|K)?)')
+def colour(t):
+    t = H.escape(t)
+    return SIGN.sub(lambda m: f'<span class="{"pos" if m.group(1)[0] == "+" else "neg"}">{m.group(1)}</span>', t)
+DAILY = [  # date, title, dek, original language
+    ("2026-12-19", "ETH breaks out of its December box", "ETH reached $1,561 (+8.5% in 24h), above the $1,538 top of the range that had held since Dec 9, with stocks, the tokenisation story and ETF inflows behind it.", "en"),
+    ("2026-12-18", "ETH pushes to the top of its range while BTC lags", "A 6.1% climb from $1,413 to $1,499, most of it at the US stock open. The Bank of Japan hiked without a yen shock; leverage is rising with price.", "en"),
+    ("2026-12-17", "ETH −6.6%, then a full rebound", "ETH fell to $1,310.85, held its range floor and climbed back above $1,400. BTC ETFs bled for a fifth day while crash insurance stayed expensive.", "en"),
+    ("2026-12-16", "Extreme fear: ETH sits on its $1,350 support", "ETH held up better than BTC, which slipped below $44K. Crash insurance at the 99th percentile, China's 10-year yield at a record low.", "fa"),
+    ("2026-12-15", "$660M liquidated, but leverage was not flushed", "ETH fell 5.6% to $1,385. Open interest in coin terms rose through the drop, and core PPI came in at twice the forecast.", "fa"),
+    ("2026-12-14", "Bitcoin ends a 9-week losing streak; Hormuz casts a shadow", "BTC closed the week up about 3%, ETH gained on BTC, and Circle minted a net $1.2B of USDC: the first sign of returning liquidity in a year.", "fa"),
+]
+def ddate(d):
+    import datetime
+    return datetime.date.fromisoformat(d).strftime("%A, %-d %B %Y")
+def sdate(d):
+    import datetime
+    return datetime.date.fromisoformat(d).strftime("%-d %b %Y")
+
+def parse_daily(text):
+    out, toc, lead = [], [], ""
+    for blk in text.strip().split("\n\n"):
+        L = [x.strip() for x in blk.strip().split("\n") if x.strip()]
+        if not L or L[0].startswith("📊") or L[0].startswith("Analysis, not"):
+            continue
+        if L[0].startswith("⚡"):
+            lead = f'<p class="lead">{colour(L[0][1:].strip())}</p>' + "".join(f'<p class="meta">{colour(x)}</p>' for x in L[1:])
+            continue
+        if L[0].startswith("Bottom line:"):
+            out.append(take(colour(" ".join(L)[len("Bottom line:"):].strip()))); continue
+        first = L[0]
+        if not first[0].isascii():
+            head = first[1:].strip()
+            if ":" in head and len(L) == 1 or head.startswith(("Key ETH levels", "This week", "Ahead", "Next")):
+                k, _, v = head.partition(":")
+                body_lines, h2 = [v.strip()] + L[1:], k.strip()
+            else:
+                body_lines, h2 = L[1:], head
+            sid = re.sub(r"[^a-z0-9]+", "-", h2.lower()).strip("-")[:40]
+            toc.append((sid, re.sub(r"\s*\(.*$", "", h2)))
+            rows, rest, lis = [], [], []
+            for x in body_lines:
+                m = re.match(r"^(Dec \d+|Week|\d+ days):\s*([^|]+)\|\s*(.+)$", x)
+                if m: rows.append([m.group(1), m.group(2).strip(), m.group(3).strip()])
+                elif x.startswith("•"): lis.append(colour(x[1:].strip()))
+                elif " | " in x and h2.startswith("Key"): rest.append("<ul class='lv'>" + "".join(f"<li>{colour(y)}</li>" for y in x.split(" | ")) + "</ul>")
+                else: rest.append(f"<p>{colour(x)}</p>")
+            html_ = ""
+            if rows: html_ += tbl(["Day", "BTC ETFs ($M)", "ETH ETFs ($M)"], rows)
+            if lis: html_ += "<ul>" + "".join(f"<li>{x}</li>" for x in lis) + "</ul>"
+            html_ += "".join(rest)
+            out.append(f'<section id="{sid}"><h2>{H.escape(h2)}</h2>{html_}</section>')
+        else:
+            out.append("".join(f"<p>{colour(x)}</p>" for x in L))
+    return lead, out, toc
+
+DAILY_CARDS = []
+def daily():
+    for i, (d, title, dek, lang) in enumerate(DAILY):
+        k = d[5:7] + d[8:10]
+        lead, secs, toc = parse_daily((ROOT / f"tools/daily/{d}.txt").read_text(encoding="utf-8"))
+        rel = f"daily/{d}/"
+        slides = sorted((ROOT / "assets/img/daily").glob(f"{k}_s*.jpg"))
+        gal = ""
+        if slides:
+            gal = '<section id="slides"><h2>The day in slides</h2><div class="gal">' + "".join(
+                f'<a href="../../assets/img/daily/{f.name}"><img src="../../assets/img/daily/{f.name}" alt="Slide {j}" loading="lazy"></a>' for j, f in enumerate(slides, 1)) + "</div></section>"
+            toc.append(("slides", "Slides"))
+        note = '<p class="disc">First published in Persian on the DefiUp Telegram channel; English translation of the same note.</p>' if lang == "fa" else ""
+        newer = DAILY[i - 1] if i > 0 else None
+        older = DAILY[i + 1] if i + 1 < len(DAILY) else None
+        pn = '<div class="pn">' + (f'<a href="../{older[0]}/">← {sdate(older[0])}: {H.escape(older[1])}</a>' if older else "<span></span>") + \
+             (f'<a href="../{newer[0]}/">{sdate(newer[0])}: {H.escape(newer[1])} →</a>' if newer else "<span></span>") + "</div>"
+        tochtml = "".join(f'<a href="#{a}">{b}</a>' for a, b in toc)
+        body = f"""<div class="ahero"><img src="../../assets/img/daily/{k}_hero.jpg" alt="">
+<div class="wrap"><span class="tag">Daily note · {ddate(d)}</span>
+<h1>{H.escape(title)}</h1>
+<p class="sub">{H.escape(dek)}</p>
+<div class="byline"><img src="https://github.com/defiup.png" alt=""><span><b>Mahdi Eskandari</b> · {sdate(d)} · 4 min read</span></div></div></div>
+<div class="wrap alayout"><aside class="toc"><h4>In this note</h4>{tochtml}<div class="dl"><a class="btn" href="../">All daily notes</a></div></aside>
+<article>{lead}{"".join(secs)}{gal}{note}
+<div class="share">Share: <a href="https://x.com/intent/tweet?url={SITE}/{rel}&text={H.escape(title)}">X</a><a href="https://t.me/share/url?url={SITE}/{rel}">Telegram</a></div>
+{pn}
+<p class="disc">Every figure carries its source and time. Analysis, not investment advice.</p>
+</article></div>"""
+        write(rel + "index.html", layout(f"{title} | DefiUp Daily {sdate(d)}", dek, body, 2, "Daily Notes", og=f"assets/img/daily/{k}_thumb.jpg", url=rel))
+        DAILY_CARDS.append((rel, f"assets/img/daily/{k}_thumb.jpg", f"Daily note · {sdate(d)}", title, dek, ddate(d)))
+
+# ---------- documents (research notes and reports published as slide PDFs) ----------
+DOCS = [  # rel, key, tag, title, dek, date, pdf, read, abstract paragraphs, key points, sources
+    ("research/2026-12-19-eth-options-iv-vs-hv/", "ivhv1219", "Options Risk, Explained · No. 1", "Are ETH options cheap? One day says yes",
+     "Implied against realized volatility, and why a single crash day can make options look cheap for a month.", "19 December 2026",
+     "../DefiUp_Options_Risk_Explained_01_IV_vs_HV.pdf", "5 min read",
+     ["Implied volatility (Deribit's DVOL) is what options charge for the next 30 days of movement. Realized volatility (HV30) is how much ETH actually moved over the last 30 days.",
+      "On 19 December at 00:00 UTC, DVOL was 70.6 and 30-day realized volatility was 86.4: a ratio of 0.82, so options priced about 18% less movement than ETH had just delivered. Take out one session, the −14.8% day of 5 December, and realized volatility drops to 70.4, almost exactly where DVOL sits. The ratio goes to 1.00.",
+      "Close-to-close volatility squares every return, so one crash day dominates the month. It also leaves the window on a fixed date: 5 December drops out on 4 January, and the −8.2% day of 21 November on 21 December. Unless new large moves arrive, the 'cheap options' signal fades on its own, with no change in option prices."],
+     ["Match the horizon: 30-day implied against 30-day realized.", "Recompute realized volatility without the largest day.", "Mark the dates when big days leave the window.", "Check the calendar: US PCE and GDP on 23 December, Deribit's quarterly expiry on 25 December.", "Size so that being wrong is survivable."],
+     "Deribit DVOL and Coinbase ETH-USD (TradingView feed), DefiUp calculations."),
+    ("research/2026-12-18-weekly-macro-note-w51/", "macro1218", "Weekly Macro Note · W51", "Central banks split, stocks rallied, ETH outran BTC",
+     "Three of the four big central banks hiked within ten days. Stocks rallied anyway, and ETH beat BTC over the week.", "18 December 2026",
+     "../DefiUp_Weekly_Macro_Note_W51_2026-12-18.pdf", "4 min read",
+     ["The Fed hiked on 9 December, the ECB by 0.25 to 2.75% on 17 December and the Bank of Japan by 0.25 to 1.50% on 18 December. The Bank of England held at 4.00%, but only by 5 votes to 4. The yen barely moved after the Bank of Japan (USD/JPY 161.0 to 161.3): no carry-trade unwind.",
+      "Bond map: 10-year yields at 5.04% in the UK, 4.99% in the US, 2.66% in Japan and 1.49% in China, a record low. US bonds (AGG, total return) have now spent 76 months below their August 2020 peak.",
+      "Risk appetite: on Thursday the S&P 500 rose 3.2%, the Nasdaq 4.1% and chip stocks 8.7%, and credit confirmed the move. In crypto, ETH gained 3.8% over 7 days while BTC lost 2.2%; Bitcoin ETFs lost $1.11B in 5 days but outflows were shrinking, and Ether ETFs took in $49M on 17 December."],
+     ["Next week: US PCE and Q3 GDP on Wednesday 23 December, Deribit's quarterly expiry on Christmas Day, thin holiday liquidity.", "What I am watching: an ETH daily close above $1,510, and the US 10-year yield above 5%."],
+     "Bank of England, ECB, FXStreet, CNBC, Eastmoney, Yahoo Finance, Zacks, Coinbase, Farside Investors."),
+    ("research/2026-12-17-eth-supply-check/", "supply1217", "On-chain check · Ethereum", "Is ETH supply lining up to sell? Five on-chain checks",
+     "One popular CryptoQuant claim, checked against a second data provider, plus three more supply checks.", "17 December 2026",
+     "../DefiUp_ETH_Supply_Check_2026-12-17.pdf", "5 min read",
+     ["The claim (CryptoQuant): about 1.2M ETH moved onto exchanges in 30 days. The check (Coin Metrics, independent data): +1.09M ETH net inflow over the same 30 days. Exchange balances bottomed at 14.84M on 16 November and are back at 15.93M, after a year-long drain from 17.9M. Verdict: confirmed by two providers.",
+      "Day by day the providers disagree: on 5 December one shows −368K ETH and the other +50K. Exchange-wallet labels differ, so a single day can mislead. Trade the trend, not the day."],
+     ["Staking exit queue: 1.52M ETH waiting to exit against 0.28M to enter (5.5 to 1), about a 27-day wait.", "Stablecoins on exchanges: down 20% in 90 days, twice as fast as all stablecoins on Ethereum (−10%).", "New issuance: +0.83% a year, small next to exchange flows.", "What would change the view: exchange balances back under 15M ETH, the exit queue under 2 to 1, and exchange stablecoins growing faster than the chain."],
+     "CryptoQuant, Coin Metrics, DefiLlama, validatorqueue.com."),
+    ("reports/2026-w50/", "w50", "Weekly Report · W50", "Fed priced in. Fear deflated. Leverage stayed.",
+     "The Fed hiked, CPI came in on target, and ETH implied volatility still dropped 18 points in a week.", "13 December 2026",
+     "../DefiUp_Weekly_Report_W50_2026.pdf", "8 min read",
+     ["Price: ETH +3.5% to $1,474, BTC +3.1% to $47,942. The Fed-day high ($1,509) did not hold.",
+      "Volatility: Deribit's ETH DVOL fell from 90.5 to 72.8. Options had priced a move of about 3.2% in ETH for CPI; the 6-hour move was about 0.7%. Event risk was over-priced.",
+      "ETF flows (Farside Investors): BTC +$571M, the first inflow week after six weeks of outflows. ETH −$21.7M, an 11th straight outflow week, but the smallest of the streak."],
+     ["Skew: crash insurance is still expensive. 10-delta puts near the 91st percentile of their range, upside calls near the 3rd.", "Leverage: ETH open interest only about 5% below its 30-day high and funding stayed positive. No flush yet.", "On-chain: ETH about 36% below CryptoQuant's realized price, and the Coinbase premium negative every day.", "Read: fear has deflated, but a bottom is not confirmed. That takes leverage clearing out and US spot demand coming back."],
+     "TradingView, Coinbase, Deribit, Farside Investors, CryptoQuant, Coinalyze, Federal Reserve, BLS."),
+]
+def docs():
+    for rel, k, tag, title, dek, date, pdf, read, paras, keys, srcs in DOCS:
+        pages = sorted((ROOT / "assets/img/docs").glob(f"{k}_p-*.jpg"), key=lambda f: int(f.stem.split("-")[-1]))
+        n = len(pages)
+        figs = "".join(f'<figure><img src="../../assets/img/docs/{f.name}" alt="Page {j} of {n}" loading="lazy"><figcaption>Page {j} of {n}</figcaption></figure>' for j, f in enumerate(pages, 1))
+        active = "Research" if rel.startswith("research") else "Weekly Reports"
+        body = f"""<div class="ahero"><img src="../../assets/img/docs/{k}_p-1.jpg" alt="" style="object-position:center 20%">
+<div class="wrap"><span class="tag">{tag}</span>
+<h1>{H.escape(title)}</h1>
+<p class="sub">{H.escape(dek)}</p>
+<div class="byline"><img src="https://github.com/defiup.png" alt=""><span><b>Mahdi Eskandari</b> · {date} · {read}</span></div></div></div>
+<div class="wrap alayout"><aside class="toc"><h4>Contents</h4><a href="#summary">Summary</a><a href="#points">Key points</a><a href="#pages">The full note ({n} pages)</a><div class="dl"><a class="btn" href="{pdf}">Download PDF</a></div></aside>
+<article>
+<section id="summary"><h2>Summary</h2>{"".join(f"<p>{colour(x)}</p>" for x in paras)}</section>
+<div class="keys" id="points"><h3>Key points</h3><ul>{"".join(f"<li>{colour(x)}</li>" for x in keys)}</ul></div>
+<section id="pages"><h2>The full note</h2>{figs}</section>
+<div class="dlbox"><div><b>The original {n}-page note</b><div class="disc">Every number with its source, as a PDF.</div></div><a class="btn" href="{pdf}">Download PDF</a></div>
+<p class="disc">Sources: {srcs} Analysis, not investment advice.</p>
+</article></div>"""
+        write(rel + "index.html", layout(f"{title} | DefiUp Research", dek, body, 2, active, og=f"assets/img/docs/{k}_thumb.jpg", url=rel))
+
+def dcard(rel, k, tag, title, dek, date, read):
+    return (rel, f"assets/img/docs/{k}_thumb.jpg", tag, title, dek, f"{date} · {read}")
+
 REPORTS = [("reports/2026-w51/", "assets/img/w51_thumb.jpg", "Weekly Report · W51", "ETH climbed out of the storm. The fuel is partly borrowed.",
-            "ETF money came back to ETH, but leverage rebuilt faster than US spot demand, and put skew is near its highest since late 2022.", "20 Dec 2026 · 12 min read")]
-RESEARCH = [("research/2026-12-15-eth-crash-insurance/", "assets/img/skew1215_thumb.jpg", "Research · ETH options", "ETH crash insurance is priced near its historical extreme",
+            "ETF money came back to ETH, but leverage rebuilt faster than US spot demand, and put skew is near its highest since late 2022.", "20 Dec 2026 · 12 min read")] + [dcard(*[d[i] for i in (0,1,2,3,4,5,7)]) for d in DOCS if d[0].startswith("reports")]
+RESEARCH = [dcard(*[d[i] for i in (0,1,2,3,4,5,7)]) for d in DOCS if d[0].startswith("research")] + [("research/2026-12-15-eth-crash-insurance/", "assets/img/skew1215_thumb.jpg", "Research · ETH options", "ETH crash insurance is priced near its historical extreme",
              "Skew at the 4th percentile, put premium at the 99th, and leverage that did not flush.", "15 Dec 2026 · 6 min read")]
 
 METHOD = [("reports/2026-w51/#06-method", "assets/charts/iv_chart_atm30_dvol.png", "Method · Volatility", "Seven years of ETH implied volatility, rebuilt from 16.8 million trades", "How we fitted a daily smile from every Deribit ETH option trade since 2019, and how it checks against DVOL.", "Part of Weekly Report W51")]
@@ -202,12 +349,12 @@ def about():
 <p>The research uses Python and AI tools for data work and drafting, and every AI-produced figure is checked against the source before publication. The largest single project so far is a seven-year rebuild of ETH implied volatility from 16.8 million Deribit option trades.</p>
 <p>Based in Famagusta, Northern Cyprus. Open to remote research roles in crypto: market research, options and volatility, DeFi risk and on-chain analysis.</p>
 <div class="dlbox"><div><b>CV</b><div class="disc">One page, PDF.</div></div><a class="btn" href="../cv/Mahdi_Eskandari_CV.pdf">Download CV</a></div>
-<p><b>Contact:</b> <a href="mailto:defiupmail@gmail.com">defiupmail@gmail.com</a> · <a href="https://x.com/DefiUpX">X</a> · <a href="https://t.me/defiupchannel">Telegram</a> · <a href="https://www.tradingview.com/u/defiup/">TradingView</a> · <a href="https://coinmarketcap.com/community/profile/defiup/">CoinMarketCap</a> · <a href="https://github.com/defiup">GitHub</a></p>
+<p><b>Contact:</b> <a href="mailto:defiupmail@gmail.com">defiupmail@gmail.com</a> · <a href="https://x.com/DefiUpX">X</a> · <a href="https://t.me/defiupchannel">Telegram</a> · <a href="https://www.instagram.com/defiup/">Instagram</a> · <a href="https://www.tradingview.com/u/defiup/">TradingView</a> · <a href="https://coinmarketcap.com/community/profile/defiup/">CoinMarketCap</a> · <a href="https://github.com/defiup">GitHub</a></p>
 </article></div></div>"""
     write("about/index.html", layout("About | DefiUp Research", "Mahdi Eskandari: crypto market research, ETH options, DeFi and on-chain analysis.", body, 1, "About", url="about/"))
 
 def home(brier, nscored, hits):
-    side = "".join(f'<a class="it" href="{c[0]}"><span class="tag dark">{c[2]}</span><b>{c[3]}</b><span>{c[5]}</span></a>' for c in REPORTS + RESEARCH) + \
+    side = "".join(f'<a class="it" href="{c[0]}"><span class="tag dark">{c[2]}</span><b>{c[3]}</b><span>{c[5]}</span></a>' for c in DAILY_CARDS[:2] + RESEARCH[:2]) + \
         '<a class="it" href="track-record/"><span class="tag dark">Track record</span><b>Every forecast, scored, misses included</b><span>Updated weekly</span></a>'
     body = f"""<div class="wrap">
 <div class="hero">
@@ -223,8 +370,10 @@ def home(brier, nscored, hits):
 <div class="stat"><b>{len(F)}</b><span>forecasts logged with a probability, scored in public</span></div>
 <div class="stat"><b>Daily</b><span>ETH and BTC market brief, every number with its source</span></div>
 </div>
-<div class="sechead"><h2>Latest research</h2><a href="research/">All research →</a></div>
-<div class="cards">{"".join(card(c, "") for c in REPORTS + RESEARCH + METHOD)}</div>
+<div class="sechead"><h2>Daily notes</h2><a href="daily/">All daily notes →</a></div>
+<div class="cards">{"".join(card(c, "") for c in DAILY_CARDS[:6])}</div>
+<div class="sechead"><h2>Research and weekly reports</h2><a href="research/">All research →</a></div>
+<div class="cards">{"".join(card(c, "") for c in RESEARCH[:3] + REPORTS[1:2] + RESEARCH[3:4] + METHOD)}</div>
 <div class="sechead"><h2>How the work is done</h2></div>
 <div class="method">
 <div class="card"><span class="n">01</span><h3>Sourced numbers</h3><p>Every figure names its source and time: exchange data, Farside Investors for ETF flows, CryptoQuant, Coin Metrics, Deribit, central-bank statements. If it cannot be checked, it is left out.</p></div>
@@ -232,12 +381,13 @@ def home(brier, nscored, hits):
 <div class="card"><span class="n">03</span><h3>Calls on the record</h3><p>Forecasts are logged with a probability before the outcome is known and scored afterwards. <a href="track-record/">See the track record</a>.</p></div>
 </div>
 <div class="join"><div><h3>Get the daily brief</h3><p>ETH and BTC every day: price, ETF flows, options, DeFi rates and macro, with sources.</p></div>
-<div class="btns"><a class="btn" href="https://t.me/defiupchannel">Telegram</a><a class="btn ghost" href="https://x.com/DefiUpX">Follow on X</a></div></div>
+<div class="btns"><a class="btn" href="https://t.me/defiupchannel">Telegram</a><a class="btn ghost" href="https://www.instagram.com/defiup/">Instagram</a><a class="btn ghost" href="https://x.com/DefiUpX">X</a></div></div>
 </div>"""
     write("index.html", layout("DefiUp Research | ETH options, DeFi and on-chain research",
         "Data-checked research on ETH options, DeFi and on-chain flows: weekly reports, research notes and a public track record.", body, 0, "Home"))
 
-w51(); skew()
+w51(); skew(); daily(); docs()
+listing("daily/", "Daily notes", "Every day: ETH and BTC price, the news that moved the market, ETF flows, options and leverage, Ethereum DeFi rates and global macro, every number with its source.", DAILY_CARDS, "Daily Notes")
 listing("reports/", "Weekly reports", "Every Sunday: the week in ETH and BTC, ETF flows, volatility and skew, leverage, on-chain and macro, with the levels and signals for the week ahead.", REPORTS, "Weekly Reports")
 listing("research/", "Research", "Deeper studies of ETH options, volatility, DeFi lending and on-chain flows.", RESEARCH, "Research")
 b, n, h = track(); about(); home(b, n, h)

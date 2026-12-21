@@ -1,0 +1,52 @@
+📊 DefiUp Daily | Thursday, 17 December 2026
+
+⚡ A round trip: ETH fell 6.6% to $1,310.85 (Dec 16, 17:00 UTC), held its range floor (1,303) and climbed back to $1,407.70. BTC dipped to $42,641 and is back at $45,211.
+Price: CoinGecko, 07:50 UTC | 24h: ETH +0.9%, BTC +1.7%, ETH/BTC 0.03114 (−0.7%)
+7 days to 06:00 UTC: ETH −5.7%, BTC −7.8%
+
+📰 What moved the market (UTC)
+• Dec 16, 15:15: ETF outflows keep BTC under $44K (The Block). The "$780M outflow" headline equals the Farside total for Dec 10–15 (−$778M), not a single day.
+• Dec 16, 17:45: BTC slumps to $43K as the dollar surges (CoinDesk)
+• Dec 16, 18:22: BTC falls more than altcoins for the first time in 3 years (CoinDesk); the rebound started here
+• Dec 16, 18:54: Gemini seeks a $50M loan and may sell BTC (Cointelegraph)
+• Dec 17, 00:44: SEC staff say some DeFi lending needs no registration (Cointelegraph)
+
+💵 Spot ETF flows (Farside Investors, $M, BTC | ETH)
+Dec 10: −41 | +19
+Dec 11: −197 | −3
+Dec 14: −289 | −47
+Dec 15: −251 | +14
+Dec 16: −282 | −12
+5 days: −1,059 | −28
+
+📈 Derivatives
+• ETH perp open interest +4.6% in 7 days while price fell: leverage is rebuilding, no flush yet
+• Funding (annualised): BTC +5.0%, ETH +5.5%
+• ETH DVOL 74.2 (peak 80.5 on Dec 16)
+• Selling 14-day 0.25-delta puts pays a 95th-percentile premium: crash insurance is expensive
+
+🏦 Ethereum DeFi (DefiLlama, 06:03 UTC)
+• Aave USDC: borrow 4.42%, supply 3.31%, utilisation 83.2%
+• Aave WETH: borrow 1.96%, supply 1.40%
+• Staking: ether.fi 2.30%, Rocket Pool 2.17%
+• On-chain dollar yield is now below the Fed's 4.15% reserve rate
+
+🔗 On-chain check (CryptoQuant, checked against our data)
+• ETH on exchanges 15.59M, with +1.19M ETH net inflow in 30 days: more supply ready to sell
+• Stablecoins on exchanges $50.4B, 20% below 3 months ago
+• Binance ETH taker buys, 7-day average $2.85B, far below $4.5B: dip-buyers not back yet
+
+🌍 Global macro
+• 10-year yields: US 4.90%, Japan 2.56%, China 1.50% (near its record low)
+• US bond market (AGG): 76 months below its peak
+• Dollar index 106.6, USD/JPY 162.2
+• Junk-bond strength: 5th percentile of the past year (weak credit)
+• Central banks: Bank of England (12:00 UTC) and ECB (13:15 UTC) today, Bank of Japan Friday (~03:00 UTC; expected hike to 1.50%)
+
+🧭 Key ETH levels: 1,303 and 1,242 below | 1,443 and 1,540 above
+Valuation: MVRV ETH 0.73, BTC 0.87; 61.4% of BTC supply at a loss: a historic value zone, but no timing signal.
+
+Bottom line: short term cautious, long term constructive. The dollar and the Bank of Japan decide the next move.
+
+Analysis, not trading advice.
+@defiupchannel
