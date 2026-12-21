@@ -126,7 +126,8 @@
   "statement": "Deribit ETH index at or below $1,178.25 by 20 Dec",
   "date": "20 Dec",
   "p": 0.07,
-  "outcome": null
+  "outcome": 0,
+  "evidence": "Lowest Coinbase ETH price that week: $1,302.68 (16 Dec). Scored in Daily Note 21 Dec 2026"
  },
  {
   "id": "F-2026-W50-4",
@@ -143,7 +144,8 @@
   "statement": "ETH DVOL below 70 at the 23:00 UTC bar on 20 Dec",
   "date": "20 Dec",
   "p": 0.45,
-  "outcome": null
+  "outcome": 0,
+  "evidence": "ETH DVOL at the 23:00 UTC bar on 20 Dec: 76.24. Scored in Daily Note 21 Dec 2026"
  },
  {
   "id": "F-2026-W50-6",
@@ -151,7 +153,8 @@
   "statement": "BTC weekly close (21 Dec 00:00 UTC) above $51,700",
   "date": "21 Dec",
   "p": 0.15,
-  "outcome": null
+  "outcome": 0,
+  "evidence": "Coinbase BTC weekly close (21 Dec 00:00 UTC): $46,402.85. Scored in Daily Note 21 Dec 2026"
  },
  {
   "id": "F-2026-W50-8",
@@ -159,7 +162,8 @@
   "statement": "The deleveraging flag turns on at least one day by 20 Dec",
   "date": "20 Dec",
   "p": 0.12,
-  "outcome": null
+  "outcome": 0,
+  "evidence": "Binance ETH perp open interest stayed between 2.68M and 2.88M ETH; 7-day average only about 3% under its 30-day high. Scored in Daily Note 21 Dec 2026"
  },
  {
   "id": "F-2026-W50-9",
@@ -167,7 +171,8 @@
   "statement": "The Coinbase premium is positive on at least one day by 20 Dec",
   "date": "20 Dec",
   "p": 0.25,
-  "outcome": null
+  "outcome": 0,
+  "evidence": "Coinbase premium negative at 23:00 UTC every day from 13 to 20 Dec (-0.053 to -0.158). Scored in Daily Note 21 Dec 2026"
  },
  {
   "id": "F-2026-W51-1",
@@ -202,7 +207,8 @@
   "statement": "7-day average ETH taker buy volume on Binance (CryptoQuant) below $4.5B in the reading for 21 Dec",
   "date": "21 Dec",
   "p": 0.85,
-  "outcome": null
+  "outcome": 1,
+  "evidence": "CryptoQuant, Binance ETH taker buy volume: 7-day average $3.70B in the 21 Dec reading ($3.90B on 20 Dec). Scored in Daily Note 21 Dec 2026"
  },
  {
   "id": "F-2026-W51-5",
@@ -250,7 +256,8 @@
   "statement": "ETH daily close on 21 Dec (00:00 UTC, Coinbase) above $1,538",
   "date": "21 Dec",
   "p": 0.65,
-  "outcome": null
+  "outcome": 1,
+  "evidence": "Coinbase ETH daily close on 20 Dec (00:00 UTC 21 Dec): $1,540.26. Scored in Daily Note 21 Dec 2026"
  },
  {
   "id": "F-2026-W51-11",
@@ -306,6 +313,14 @@
   "statement": "Binance ETH perp open interest below 2.8M ETH at the 23:00 UTC bar on 27 Dec",
   "date": "27 Dec",
   "p": 0.4,
+  "outcome": null
+ },
+ {
+  "id": "F-2026-W52-6",
+  "logged": "21 Dec",
+  "statement": "Deribit settlement price of the 25 Dec quarterly ETH expiry below $1,500",
+  "date": "25 Dec",
+  "p": 0.55,
   "outcome": null
  }
 ]
