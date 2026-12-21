@@ -321,22 +321,50 @@ F = [  # id, logged, statement, horizon, p, outcome (1/0/None)
  ("F-2026-W52-4","20 Dec","ETH DVOL below 70 at the 23:00 UTC bar on 27 Dec","27 Dec",0.45,None),
  ("F-2026-W52-5","20 Dec","Binance ETH perp open interest below 2.8M ETH at the 23:00 UTC bar on 27 Dec","27 Dec",0.40,None),
 ]
+def fdate(t):
+    import datetime
+    d, m = t.split()
+    return datetime.date(2027 if m == "Jan" else 2026, {"Dec": 12, "Jan": 1}[m], int(d))
 def track():
+    import datetime
+    today = datetime.datetime.now(datetime.timezone.utc).date()
     scored = [f for f in F if f[5] is not None]
     brier = sum((f[4] - f[5]) ** 2 for f in scored) / len(scored)
     hits = sum(1 for f in scored if (f[4] >= .5) == (f[5] == 1))
-    rows = ""
-    for fid, lg, st, hz, pr, oc in F:
-        b = '<span class="badge b-open">Open</span>' if oc is None else ('<span class="badge b-yes">Happened</span>' if oc == 1 else '<span class="badge b-no">Did not happen</span>')
+    upcoming = sorted([f for f in F if f[5] is None and fdate(f[3]) >= today], key=lambda f: (fdate(f[3]), -f[4]))
+    pending = sorted([f for f in F if f[5] is None and fdate(f[3]) < today], key=lambda f: fdate(f[3]), reverse=True)
+    done = sorted(scored, key=lambda f: (fdate(f[3]), f[0]), reverse=True)
+    def when(f):
+        n = (fdate(f[3]) - today).days
+        return "today" if n == 0 else "tomorrow" if n == 1 else f"in {n} days"
+    def row(f, mode):
+        fid, lg, st, hz, pr, oc = f
+        if mode == "up":
+            b = f'<span class="badge b-open">Resolves {when(f)}</span>'
+        elif mode == "pend":
+            b = '<span class="badge b-open">Being scored</span>'
+        else:
+            b = '<span class="badge b-yes">Happened</span>' if oc == 1 else '<span class="badge b-no">Did not happen</span>'
+        right = "" if oc is None else ("right" if (pr >= .5) == (oc == 1) else "wrong")
         br = "–" if oc is None else f"{(pr - oc) ** 2:.3f}"
-        rows += f'<tr><td class="c"><b>{fid}</b><br><span class="disc">logged {lg}</span></td><td class="c">{st}</td><td class="c">{hz}</td><td class="v">{int(round(pr*100))}%</td><td>{b}</td><td class="v">{br}</td></tr>'
+        return f'<tr data-o="{"" if oc is None else oc}"><td class="c"><b>{hz}</b></td><td class="c">{st}<br><span class="disc">{fid} · logged {lg}</span></td><td class="v"><b>{int(round(pr*100))}%</b></td><td>{b}</td><td class="v">{br}</td></tr>'
+    head = '<tr><th>Date</th><th>Forecast</th><th class="v">Probability</th><th>Outcome</th><th class="v">Brier</th></tr>'
+    def table(fs, mode, tid=""):
+        return f'<table class="tr" {tid}>{head}{"".join(row(f, mode) for f in fs)}</table>'
+    nh = sum(1 for f in done if f[5] == 1)
+    pend_html = f'<div class="sechead"><h2>Awaiting the result</h2><span class="disc">Date passed; scored in the next weekly report</span></div>{table(pending, "pend")}' if pending else ""
     body = f"""<div class="pagehead"><div class="wrap"><span class="tag">Accountability</span><h1>Track record</h1>
 <p>Every forecast is written down with a probability before the outcome is known, then scored when its date passes. The misses stay on the page.</p></div></div>
 <div class="wrap" style="max-width:1080px">
-<div class="stats"><div class="stat"><b>{len(F)}</b><span>forecasts logged since 6 Dec 2026</span></div><div class="stat"><b>{len(scored)}</b><span>scored so far</span></div>
-<div class="stat"><b>{brier:.3f}</b><span>mean Brier score (0 is perfect, 0.25 equals a coin flip)</span></div><div class="stat"><b>{hits} of {len(scored)}</b><span>scored calls on the right side of 50%</span></div></div>
-<p class="disc" style="margin:14px 0 0">How to read it: the Brier score is (probability − outcome)², averaged. A call made at 20% that happens costs 0.64; a call at 93% that happens costs 0.005. Early numbers rest on few forecasts and will move. Forecasts about our own positions are kept private and are not listed. Last updated 21 Dec 2026; open forecasts are scored after their dates in the weekly report.</p>
-<table class="tr"><tr><th>Forecast</th><th>Statement</th><th>Date</th><th class="v">Probability</th><th>Outcome</th><th class="v">Brier</th></tr>{rows}</table>
+<div class="stats"><div class="stat"><b>{len(upcoming)}</b><span>open forecasts still to resolve</span></div><div class="stat"><b>{len(scored)}</b><span>scored so far, of {len(F)} logged since 6 Dec 2026</span></div>
+<div class="stat"><b>{hits} of {len(scored)}</b><span>scored calls on the right side of 50%</span></div><div class="stat"><b>{brier:.3f}</b><span>mean Brier score (0 is perfect, 0.25 equals a coin flip)</span></div></div>
+<div class="sechead"><h2>Coming up</h2><span class="disc">Soonest first. Each one is on the record before the outcome.</span></div>
+{table(upcoming, "up")}
+{pend_html}
+<div class="sechead"><h2>Scored</h2><div class="filt"><button class="on" data-f="">All ({len(done)})</button><button data-f="1">Happened ({nh})</button><button data-f="0">Did not happen ({len(done) - nh})</button></div></div>
+{table(done, "done", 'id="scored"')}
+<p class="disc" style="margin:18px 0 0">How to read it: the probability is how likely we said the event was. The Brier score is (probability − outcome)², averaged over scored forecasts: a call made at 20% that happens costs 0.64; a call at 93% that happens costs 0.005. Early numbers rest on few forecasts and will move. Forecasts about our own positions are kept private and are not listed. Last updated {today.strftime("%-d %b %Y")}.</p>
+<script>document.querySelectorAll('.filt button').forEach(b=>b.onclick=()=>{{document.querySelectorAll('.filt button').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.querySelectorAll('#scored tr[data-o]').forEach(r=>r.style.display=(!b.dataset.f||r.dataset.o===b.dataset.f)?'':'none')}})</script>
 </div>"""
     write("track-record/index.html", layout("Track record | DefiUp Research", "Every DefiUp forecast with its probability, its outcome and its Brier score, misses included.", body, 1, "Track Record", url="track-record/"))
     return brier, len(scored), hits
