@@ -1,0 +1,23 @@
+{
+ "rel": "research/2026-12-17-eth-supply-check/",
+ "key": "supply1217",
+ "kind": "research",
+ "iso": "2026-12-17",
+ "tag": "On-chain check · Ethereum",
+ "title": "Is ETH supply lining up to sell? Five on-chain checks",
+ "dek": "One popular CryptoQuant claim, checked against a second data provider, plus three more supply checks.",
+ "date": "17 December 2026",
+ "pdf": "DefiUp_ETH_Supply_Check_2026-12-17.pdf",
+ "read": "5 min read",
+ "summary": [
+  "The claim (CryptoQuant): about 1.2M ETH moved onto exchanges in 30 days. The check (Coin Metrics, independent data): +1.09M ETH net inflow over the same 30 days. Exchange balances bottomed at 14.84M on 16 November and are back at 15.93M, after a year-long drain from 17.9M. Verdict: confirmed by two providers.",
+  "Day by day the providers disagree: on 5 December one shows −368K ETH and the other +50K. Exchange-wallet labels differ, so a single day can mislead. Trade the trend, not the day."
+ ],
+ "points": [
+  "Staking exit queue: 1.52M ETH waiting to exit against 0.28M to enter (5.5 to 1), about a 27-day wait.",
+  "Stablecoins on exchanges: down 20% in 90 days, twice as fast as all stablecoins on Ethereum (−10%).",
+  "New issuance: +0.83% a year, small next to exchange flows.",
+  "What would change the view: exchange balances back under 15M ETH, the exit queue under 2 to 1, and exchange stablecoins growing faster than the chain."
+ ],
+ "sources": "CryptoQuant, Coin Metrics, DefiLlama, validatorqueue.com."
+}

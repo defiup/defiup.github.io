@@ -1,0 +1,64 @@
+# DefiUp Research site: publishing workflow
+
+Site: https://defiup.github.io (repo `defiup/defiup.github.io`, GitHub Pages, branch `main`).
+Claude publishes on its own, without asking, as the last step of each job below. The user approved this on 2026-12-21.
+
+## Setup in a new session
+1. Attach the repo with push access (add_repo owner `defiup`, repo `defiup.github.io`, access `push`) and clone it.
+2. `git config user.name DefiUp` and `git config user.email defiupmail@gmail.com`.
+3. Push with `git -c push.negotiate=true push origin main`.
+4. GitHub Pages usually goes live in 1–2 minutes. It once took about 20 minutes because of GitHub's own queue.
+5. Check the live page in the built-in browser. Add `?v=<n>` to the URL to skip the cache.
+
+## Hard rules (every publish)
+- Only content that already passed `C:\Users\Digikey\Pictures\DefiUp\_tools\verify_post.py` (the post gate) goes on the site. Nothing new is written for the site that the gate did not check.
+- Never anything about the robot, paper robots, the fund, own engines, own positions or trades. No LinkedIn.
+- Every number keeps its source and time. ETF numbers always name Farside Investors and the day.
+- Run `python3 tools/build_site.py`. It runs `tools/check_site.py` automatically. If the check fails, fix the problem; never push around it. The check covers:
+  - the daily text is byte-identical to the gated text;
+  - privacy terms;
+  - broken links and images;
+  - forecast sanity;
+  - an evidence note on every scored forecast.
+- After pushing, open the new page live and look at it before telling the user it is done.
+- Published notes are never rewritten. Corrections go in a dated update box at the top.
+
+## Daily note: Monday to Saturday, right after the Telegram/Instagram post is delivered
+```
+python3 tools/add_daily.py --day-dir <staged C:\Users\Digikey\Pictures\DefiUp\YYYY-MM-DD> --date YYYY-MM-DD \
+  --title "<the cover headline>" --dek "<one sentence from the lead>" --lang en
+python3 tools/build_site.py && git add -A && git commit -m "Daily note YYYY-MM-DD" && git -c push.negotiate=true push origin main
+```
+Stage these files from the day folder: `text_telegram.txt`, `cover_src_chatgpt.png` and `01_…jpg` to `09_…jpg`.
+
+## Forecast scoring: every day, during the daily report
+Edit `tools/forecasts.json`. Set `outcome` to 1 (happened) or 0 (did not happen) only after the date has passed. Add `evidence`: the value, its source and the time, for example `"ETH daily close 21 Dec 00:00 UTC (Coinbase) $1,491.20: below $1,538"`. Then rebuild and push, together with the daily note.
+
+## Weekly report: every Sunday, after the weekly report and the weekly post
+1. Write a spec JSON with these fields:
+   - `kind` "report", `rel` "reports/2026-wNN/", `key` "wNN", `iso`, `date`, `read`;
+   - `tag` "Weekly Report · WNN";
+   - `title`, `dek`, `summary`, `points`, `sources`.
+2. Run:
+   ```
+   python3 tools/add_doc.py --spec spec.json --pdf <DefiUp_Weekly_Report_WNN_YYYY.pdf> --hero <weekly cover_src_chatgpt.png>
+   ```
+3. Add the week's new forecasts to `tools/forecasts.json` (`outcome` null). Leave out any forecast about our own positions.
+4. Rebuild and push. The newest weekly report becomes the home-page feature automatically.
+
+Week numbers follow ISO weeks:
+- 2026 has 53 weeks. W52 is 21–27 Dec and W53 is 28 Dec – 3 Jan.
+- 2027 starts at W1 on 4–10 Jan.
+
+Last Sunday of the month: the tag becomes `"Weekly Report · WNN (Monthly: <Month>)"`. The report adds:
+- the month section;
+- the month's forecast scorecard (count right and wrong, Brier score for the month, and a calibration chart).
+
+## Research note: every Wednesday, rotating series, plus extra notes when a result is strong
+- Week A: Options Risk, Explained (No. 2, 3, …).
+- Week B: On-chain check (an outside claim from Deep Search, tested against a second source).
+- Week C: Macro note.
+
+The order runs A, B, C. No. 1 was Options Risk, Explained (19 Dec). The schedule starts Wed 23 Dec 2026 with Options Risk, Explained No. 2.
+
+Steps: build the PDF, pass the gate, then run `add_doc.py` with `kind` "research" and `rel` "research/YYYY-MM-DD-<slug>/", then rebuild and push. Strong extra results go out the same way on any day.

@@ -1,0 +1,24 @@
+{
+ "rel": "reports/2026-w50/",
+ "key": "w50",
+ "kind": "report",
+ "iso": "2026-12-13",
+ "tag": "Weekly Report · W50",
+ "title": "Fed priced in. Fear deflated. Leverage stayed.",
+ "dek": "The Fed hiked, CPI came in on target, and ETH implied volatility still dropped 18 points in a week.",
+ "date": "13 December 2026",
+ "pdf": "DefiUp_Weekly_Report_W50_2026.pdf",
+ "read": "8 min read",
+ "summary": [
+  "Price: ETH +3.5% to $1,474, BTC +3.1% to $47,942. The Fed-day high ($1,509) did not hold.",
+  "Volatility: Deribit's ETH DVOL fell from 90.5 to 72.8. Options had priced a move of about 3.2% in ETH for CPI; the 6-hour move was about 0.7%. Event risk was over-priced.",
+  "ETF flows (Farside Investors): BTC +$571M, the first inflow week after six weeks of outflows. ETH −$21.7M, an 11th straight outflow week, but the smallest of the streak."
+ ],
+ "points": [
+  "Skew: crash insurance is still expensive. 10-delta puts near the 91st percentile of their range, upside calls near the 3rd.",
+  "Leverage: ETH open interest only about 5% below its 30-day high and funding stayed positive. No flush yet.",
+  "On-chain: ETH about 36% below CryptoQuant's realized price, and the Coinbase premium negative every day.",
+  "Read: fear has deflated, but a bottom is not confirmed. That takes leverage clearing out and US spot demand coming back."
+ ],
+ "sources": "TradingView, Coinbase, Deribit, Farside Investors, CryptoQuant, Coinalyze, Federal Reserve, BLS."
+}

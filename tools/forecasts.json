@@ -1,0 +1,311 @@
+[
+ {
+  "id": "F-2026-W49-1",
+  "logged": "6 Dec",
+  "statement": "At least one ETH daily close (00:00 UTC, Coinbase) below $1,242 by 13 Dec",
+  "date": "13 Dec",
+  "p": 0.3,
+  "outcome": 0,
+  "evidence": "Scored in Weekly Report W50 (13 Dec 2026)"
+ },
+ {
+  "id": "F-2026-W49-2",
+  "logged": "6 Dec",
+  "statement": "At least one ETH daily close above $1,540 by 13 Dec",
+  "date": "13 Dec",
+  "p": 0.2,
+  "outcome": 0,
+  "evidence": "Scored in Weekly Report W50 (13 Dec 2026)"
+ },
+ {
+  "id": "F-2026-W49-3",
+  "logged": "6 Dec",
+  "statement": "Deribit ETH index at or below $1,178.25 by 13 Dec",
+  "date": "13 Dec",
+  "p": 0.15,
+  "outcome": 0,
+  "evidence": "Scored in Weekly Report W50 (13 Dec 2026)"
+ },
+ {
+  "id": "F-2026-W49-4",
+  "logged": "6 Dec",
+  "statement": "The Fed raises its rate by 0.25 points on 9 Dec",
+  "date": "9 Dec",
+  "p": 0.93,
+  "outcome": 1,
+  "evidence": "Scored in Weekly Report W50 (13 Dec 2026)"
+ },
+ {
+  "id": "F-2026-W49-5",
+  "logged": "6 Dec",
+  "statement": "ETH moves at least 3.83% (either way) in the 24 hours after the FOMC decision",
+  "date": "10 Dec",
+  "p": 0.55,
+  "outcome": 0,
+  "evidence": "Scored in Weekly Report W50 (13 Dec 2026)"
+ },
+ {
+  "id": "F-2026-W49-6",
+  "logged": "6 Dec",
+  "statement": "Weekly net flow into ETH spot ETFs (Farside, 7 to 11 Dec) is positive",
+  "date": "11 Dec",
+  "p": 0.1,
+  "outcome": 0,
+  "evidence": "Scored in Weekly Report W50 (13 Dec 2026)"
+ },
+ {
+  "id": "F-2026-W49-8",
+  "logged": "6 Dec",
+  "statement": "ETH DVOL closes below 80 on 13 Dec",
+  "date": "13 Dec",
+  "p": 0.35,
+  "outcome": 1,
+  "evidence": "Scored in Weekly Report W50 (13 Dec 2026)"
+ },
+ {
+  "id": "F-2026-11-1",
+  "logged": "6 Dec",
+  "statement": "At least one ETH daily close below $1,178 by 31 Dec",
+  "date": "31 Dec",
+  "p": 0.3,
+  "outcome": null
+ },
+ {
+  "id": "F-2026-11-2",
+  "logged": "6 Dec",
+  "statement": "ETH daily close on 31 Dec above $1,540",
+  "date": "31 Dec",
+  "p": 0.25,
+  "outcome": null
+ },
+ {
+  "id": "F-2026-11-3",
+  "logged": "6 Dec",
+  "statement": "The deleveraging flag (7-day open interest 10% below its 30-day high, funding ≤ 0) turns on at least one day by 31 Dec",
+  "date": "31 Dec",
+  "p": 0.35,
+  "outcome": null
+ },
+ {
+  "id": "F-2026-11-4",
+  "logged": "6 Dec",
+  "statement": "At least one of four recovery signals turns on by 3 Jan (weekly ETF inflow; 30-day stablecoin growth ≥ 0; 90-day DXY change < 0; Coinbase premium > 0 for 3 days)",
+  "date": "3 Jan",
+  "p": 0.35,
+  "outcome": null
+ },
+ {
+  "id": "F-2026-11-6",
+  "logged": "6 Dec",
+  "statement": "At least one BTC weekly close above $54,000 by 3 Jan",
+  "date": "3 Jan",
+  "p": 0.15,
+  "outcome": null
+ },
+ {
+  "id": "F-2026-W50-1",
+  "logged": "13 Dec",
+  "statement": "At least one ETH daily close below $1,400 by 20 Dec",
+  "date": "20 Dec",
+  "p": 0.3,
+  "outcome": 1,
+  "evidence": "Scored in Weekly Report W51 (20 Dec 2026)"
+ },
+ {
+  "id": "F-2026-W50-2",
+  "logged": "13 Dec",
+  "statement": "At least one ETH daily close above $1,560 by 20 Dec",
+  "date": "20 Dec",
+  "p": 0.2,
+  "outcome": 1,
+  "evidence": "Scored in Weekly Report W51 (20 Dec 2026)"
+ },
+ {
+  "id": "F-2026-W50-3",
+  "logged": "13 Dec",
+  "statement": "Deribit ETH index at or below $1,178.25 by 20 Dec",
+  "date": "20 Dec",
+  "p": 0.07,
+  "outcome": null
+ },
+ {
+  "id": "F-2026-W50-4",
+  "logged": "13 Dec",
+  "statement": "Weekly net flow into ETH spot ETFs (Farside, 14 to 18 Dec) is positive",
+  "date": "18 Dec",
+  "p": 0.3,
+  "outcome": 1,
+  "evidence": "Scored in Weekly Report W51 (20 Dec 2026)"
+ },
+ {
+  "id": "F-2026-W50-5",
+  "logged": "13 Dec",
+  "statement": "ETH DVOL below 70 at the 23:00 UTC bar on 20 Dec",
+  "date": "20 Dec",
+  "p": 0.45,
+  "outcome": null
+ },
+ {
+  "id": "F-2026-W50-6",
+  "logged": "13 Dec",
+  "statement": "BTC weekly close (21 Dec 00:00 UTC) above $51,700",
+  "date": "21 Dec",
+  "p": 0.15,
+  "outcome": null
+ },
+ {
+  "id": "F-2026-W50-8",
+  "logged": "13 Dec",
+  "statement": "The deleveraging flag turns on at least one day by 20 Dec",
+  "date": "20 Dec",
+  "p": 0.12,
+  "outcome": null
+ },
+ {
+  "id": "F-2026-W50-9",
+  "logged": "13 Dec",
+  "statement": "The Coinbase premium is positive on at least one day by 20 Dec",
+  "date": "20 Dec",
+  "p": 0.25,
+  "outcome": null
+ },
+ {
+  "id": "F-2026-W51-1",
+  "logged": "20 Dec",
+  "statement": "The Bank of Japan raises its policy rate on 18 Dec",
+  "date": "18 Dec",
+  "p": 0.65,
+  "outcome": 1,
+  "evidence": "Scored in Weekly Report W51 (20 Dec 2026)"
+ },
+ {
+  "id": "F-2026-W51-2",
+  "logged": "20 Dec",
+  "statement": "USD/JPY daily close on 18 Dec below 158.60 (2% under the 14 Dec close)",
+  "date": "18 Dec",
+  "p": 0.25,
+  "outcome": 0,
+  "evidence": "Scored in Weekly Report W51 (20 Dec 2026)"
+ },
+ {
+  "id": "F-2026-W51-3",
+  "logged": "20 Dec",
+  "statement": "ETH daily close on 19 Dec below $1,314",
+  "date": "19 Dec",
+  "p": 0.28,
+  "outcome": 0,
+  "evidence": "Scored in Weekly Report W51 (20 Dec 2026)"
+ },
+ {
+  "id": "F-2026-W51-4",
+  "logged": "20 Dec",
+  "statement": "7-day average ETH taker buy volume on Binance (CryptoQuant) below $4.5B in the reading for 21 Dec",
+  "date": "21 Dec",
+  "p": 0.85,
+  "outcome": null
+ },
+ {
+  "id": "F-2026-W51-5",
+  "logged": "20 Dec",
+  "statement": "The dollar index (DXY) does not close above 107 on any day through 31 Dec",
+  "date": "31 Dec",
+  "p": 0.6,
+  "outcome": null
+ },
+ {
+  "id": "F-2026-W51-6",
+  "logged": "20 Dec",
+  "statement": "The whale-ratio divergence between Coinbase and Binance does not survive to 22 Dec",
+  "date": "23 Dec",
+  "p": 0.6,
+  "outcome": null
+ },
+ {
+  "id": "F-2026-W51-7",
+  "logged": "20 Dec",
+  "statement": "Every BTC daily close from 18 to 24 Dec stays above $43,018",
+  "date": "24 Dec",
+  "p": 0.65,
+  "outcome": null
+ },
+ {
+  "id": "F-2026-W51-8",
+  "logged": "20 Dec",
+  "statement": "ETH open interest z-score (coin terms) falls below +2 by 24 Dec",
+  "date": "24 Dec",
+  "p": 0.35,
+  "outcome": null
+ },
+ {
+  "id": "F-2026-W51-9",
+  "logged": "20 Dec",
+  "statement": "ETH daily close on 22 Dec (Coin Metrics) above $1,500",
+  "date": "22 Dec",
+  "p": 0.6,
+  "outcome": null
+ },
+ {
+  "id": "F-2026-W51-10",
+  "logged": "20 Dec",
+  "statement": "ETH daily close on 21 Dec (00:00 UTC, Coinbase) above $1,538",
+  "date": "21 Dec",
+  "p": 0.65,
+  "outcome": null
+ },
+ {
+  "id": "F-2026-W51-11",
+  "logged": "20 Dec",
+  "statement": "Deribit settlement price of the 25 Dec quarterly expiry below $1,770",
+  "date": "25 Dec",
+  "p": 0.85,
+  "outcome": null
+ },
+ {
+  "id": "F-2026-W51-12",
+  "logged": "20 Dec",
+  "statement": "No BTC daily close below $41,000 from 20 to 27 Dec",
+  "date": "27 Dec",
+  "p": 0.8,
+  "outcome": null
+ },
+ {
+  "id": "F-2026-W52-1",
+  "logged": "20 Dec",
+  "statement": "At least one ETH daily close above $1,588.60 by 27 Dec",
+  "date": "27 Dec",
+  "p": 0.5,
+  "outcome": null
+ },
+ {
+  "id": "F-2026-W52-2",
+  "logged": "20 Dec",
+  "statement": "At least one ETH daily close below $1,450 by 27 Dec",
+  "date": "27 Dec",
+  "p": 0.3,
+  "outcome": null
+ },
+ {
+  "id": "F-2026-W52-3",
+  "logged": "20 Dec",
+  "statement": "Net flow into ETH spot ETFs (Farside) from 21 to 24 Dec is positive",
+  "date": "24 Dec",
+  "p": 0.55,
+  "outcome": null
+ },
+ {
+  "id": "F-2026-W52-4",
+  "logged": "20 Dec",
+  "statement": "ETH DVOL below 70 at the 23:00 UTC bar on 27 Dec",
+  "date": "27 Dec",
+  "p": 0.45,
+  "outcome": null
+ },
+ {
+  "id": "F-2026-W52-5",
+  "logged": "20 Dec",
+  "statement": "Binance ETH perp open interest below 2.8M ETH at the 23:00 UTC bar on 27 Dec",
+  "date": "27 Dec",
+  "p": 0.4,
+  "outcome": null
+ }
+]

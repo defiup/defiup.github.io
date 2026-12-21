@@ -1,0 +1,22 @@
+{
+ "rel": "research/2026-12-18-weekly-macro-note-w51/",
+ "key": "macro1218",
+ "kind": "research",
+ "iso": "2026-12-18",
+ "tag": "Weekly Macro Note · W51",
+ "title": "Central banks split, stocks rallied, ETH outran BTC",
+ "dek": "Three of the four big central banks hiked within ten days. Stocks rallied anyway, and ETH beat BTC over the week.",
+ "date": "18 December 2026",
+ "pdf": "DefiUp_Weekly_Macro_Note_W51_2026-12-18.pdf",
+ "read": "4 min read",
+ "summary": [
+  "The Fed hiked on 9 December, the ECB by 0.25 to 2.75% on 17 December and the Bank of Japan by 0.25 to 1.50% on 18 December. The Bank of England held at 4.00%, but only by 5 votes to 4. The yen barely moved after the Bank of Japan (USD/JPY 161.0 to 161.3): no carry-trade unwind.",
+  "Bond map: 10-year yields at 5.04% in the UK, 4.99% in the US, 2.66% in Japan and 1.49% in China, a record low. US bonds (AGG, total return) have now spent 76 months below their August 2020 peak.",
+  "Risk appetite: on Thursday the S&P 500 rose 3.2%, the Nasdaq 4.1% and chip stocks 8.7%, and credit confirmed the move. In crypto, ETH gained 3.8% over 7 days while BTC lost 2.2%; Bitcoin ETFs lost $1.11B in 5 days but outflows were shrinking, and Ether ETFs took in $49M on 17 December."
+ ],
+ "points": [
+  "Next week: US PCE and Q3 GDP on Wednesday 23 December, Deribit's quarterly expiry on Christmas Day, thin holiday liquidity.",
+  "What I am watching: an ETH daily close above $1,510, and the US 10-year yield above 5%."
+ ],
+ "sources": "Bank of England, ECB, FXStreet, CNBC, Eastmoney, Yahoo Finance, Zacks, Coinbase, Farside Investors."
+}

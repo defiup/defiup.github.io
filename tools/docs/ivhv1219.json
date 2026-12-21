@@ -1,0 +1,25 @@
+{
+ "rel": "research/2026-12-19-eth-options-iv-vs-hv/",
+ "key": "ivhv1219",
+ "kind": "research",
+ "iso": "2026-12-19",
+ "tag": "Options Risk, Explained · No. 1",
+ "title": "Are ETH options cheap? One day says yes",
+ "dek": "Implied against realized volatility, and why a single crash day can make options look cheap for a month.",
+ "date": "19 December 2026",
+ "pdf": "DefiUp_Options_Risk_Explained_01_IV_vs_HV.pdf",
+ "read": "5 min read",
+ "summary": [
+  "Implied volatility (Deribit's DVOL) is what options charge for the next 30 days of movement. Realized volatility (HV30) is how much ETH actually moved over the last 30 days.",
+  "On 19 December at 00:00 UTC, DVOL was 70.6 and 30-day realized volatility was 86.4: a ratio of 0.82, so options priced about 18% less movement than ETH had just delivered. Take out one session, the −14.8% day of 5 December, and realized volatility drops to 70.4, almost exactly where DVOL sits. The ratio goes to 1.00.",
+  "Close-to-close volatility squares every return, so one crash day dominates the month. It also leaves the window on a fixed date: 5 December drops out on 4 January, and the −8.2% day of 21 November on 21 December. Unless new large moves arrive, the 'cheap options' signal fades on its own, with no change in option prices."
+ ],
+ "points": [
+  "Match the horizon: 30-day implied against 30-day realized.",
+  "Recompute realized volatility without the largest day.",
+  "Mark the dates when big days leave the window.",
+  "Check the calendar: US PCE and GDP on 23 December, Deribit's quarterly expiry on 25 December.",
+  "Size so that being wrong is survivable."
+ ],
+ "sources": "Deribit DVOL and Coinbase ETH-USD (TradingView feed), DefiUp calculations."
+}
