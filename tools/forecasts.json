@@ -322,5 +322,21 @@
   "date": "25 Dec",
   "p": 0.55,
   "outcome": null
+ },
+ {
+  "id": "F-2026-W52-7",
+  "logged": "22 Dec",
+  "statement": "Every BTC daily close (UTC) from 22 to 27 Dec is between $41,000 and $51,000",
+  "date": "27 Dec",
+  "p": 0.85,
+  "outcome": null
+ },
+ {
+  "id": "F-2026-W52-8",
+  "logged": "22 Dec",
+  "statement": "Deribit settlement price of the 25 Dec quarterly ETH expiry between $1,380 and $1,560",
+  "date": "25 Dec",
+  "p": 0.75,
+  "outcome": null
  }
 ]

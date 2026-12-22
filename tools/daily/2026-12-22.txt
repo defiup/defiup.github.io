@@ -1,0 +1,58 @@
+📊 DefiUp Daily | Tuesday, 22 December 2026
+
+🧊 Tech stocks slid, crypto held. ETH $1,472 (−0.1% in 24h), BTC $45,180 (+0.9%), on a day when the Nasdaq-100 was down 2.0% at midday. US PCE inflation comes tomorrow.
+Price: Coinbase, 19:08 UTC | ETH/BTC 0.03257 (−1.0%)
+24h range (Coinbase): ETH $1,444 to $1,513
+7 days (Coinbase): ETH +5.0%, BTC −0.3%
+
+📰 What moved the market (UTC)
+• Dec 21, late: the US House passed a chip export bill 331-0 and sent it to the president. By midday Dec 22 the chip index was down 5.8% (TheStreet). Since 14:00: ETH +0.4%, BTC +0.2%
+• Dec 22, 17:39: S&P cut Nvidia's credit rating to AA− with a negative outlook (Yahoo Finance). 18:00 to 19:00: ETH +1.0%, BTC +0.6%
+• Dec 22: a tanker was hit at Iraq's Basra port and Brent oil topped $93 a barrel, up 3% (The National)
+• Dec 21, 16:45: Bitmine reached 5% of ETH supply and says it is done buying (CoinDesk). ETH loses a steady weekly buyer
+
+💵 Spot ETF flows (Farside Investors, $M, BTC | ETH)
+Dec 15: −251 | +14
+Dec 16: −282 | −12
+Dec 17: −89 | +49
+Dec 18: +13 | +43
+Dec 21: −217 | +27
+5 days: −826 | +121
+ETH funds: third trading day of inflows in a row.
+
+📈 Derivatives and options
+• ETH perp open interest (4 exchanges) 5.97M ETH, −2.1% in 24h; 1-year z-score +3.0 (Dec 20): leverage eased a little, still high
+• ETH DVOL 71.0 (24h ago 74.0)
+• 25 Dec at-the-money IV fell to 62.8 from 76.3 yesterday (Deribit): the market expects a small PCE
+• Expected ETH move to Thursday 08:00 UTC: about ±$61
+• Put premium over calls (25-delta skew, Laevitas): ETH 6.8, BTC 10.9 points: crash protection costs more in BTC
+• 25 Dec quarterly expiry: 46% of ETH options open interest, max pain $1,770, too far above the price to act as a magnet
+
+🏦 Ethereum DeFi (DefiLlama, 06:15 UTC)
+• Aave USDC: borrow 4.52%, supply 3.47%, utilisation 85.5% (83.0% yesterday)
+• Aave WETH: borrow 1.94%, supply 1.37%
+• stETH trades 0.24% below ETH (0.06% yesterday): a small, normal gap
+• ETH share of the Uniswap USDC-WETH 0.3% pool: 65% (62% yesterday): traders sold ETH into the pool
+
+🔗 On-chain check
+• 193K ETH left exchanges today (day not final), but 166K of it came from Bitfinex alone, while Binance took in 31K (CryptoQuant). It may be an internal or single-holder move, not broad buying
+• BTC short-term holder SOPR 0.94 on Dec 21 (CryptoQuant): recent buyers still sell at a loss
+• BTC MVRV Z-score −0.16; Crypto Fear & Greed 12 (LookIntoBitcoin)
+• MVRV ETH 0.79, BTC 0.91 (Coin Metrics): a value zone, not a timing signal
+• USDT + USDC supply: −$4.0B in 30 days (CoinGecko): no fresh dollars yet
+
+🌍 Global macro (Dec 21 closes)
+• 10-year yields: US 5.02%, Japan 2.71%, China 1.52%
+• US bond market (AGG): 76 months below its peak
+• Dollar index 106.2; USD/JPY 161.65
+• Fed, 27 Jan: 82.7% odds of a hike (CME FedWatch)
+• Next: US PCE inflation and Q3 GDP, Wed 23 Dec, 13:30 UTC. Core PCE forecast: 0.2% on the month, 3.3% on the year (Trading Economics). A core reading of 0.4% or more would be a negative surprise
+• Fri 25 Dec, 08:00 UTC: Deribit quarterly expiry; US markets closed
+
+🧭 Key ETH levels: 1,488–1,502 and 1,538 above | 1,442–1,456 and 1,407–1,412 below
+BTC: the $41,000 to $51,000 range since the early-December crash.
+
+Bottom line: crypto did not follow stocks down today, and ETH funds keep taking in money. But leverage is high, stablecoin supply is shrinking and one day is not a trend. Short term cautious, long term constructive.
+
+Analysis, not trading advice.
+@defiupchannel
