@@ -210,9 +210,10 @@ def docs():
     for rel, k, tag, title, dek, date, pdf, read, paras, keys, srcs in DOCS:
         pages = sorted((ROOT / "assets/img/docs").glob(f"{k}_p-*.jpg"), key=lambda f: int(f.stem.split("-")[-1]))
         n = len(pages)
+        hero = f"{k}_hero.jpg" if (ROOT / f"assets/img/docs/{k}_hero.jpg").exists() else "evprem1223_hero.jpg"   # never the cover page: its title would show behind ours
         figs = "".join(f'<figure><img src="../../assets/img/docs/{f.name}" alt="Page {j} of {n}" loading="lazy"><figcaption>Page {j} of {n}</figcaption></figure>' for j, f in enumerate(pages, 1))
         active = "Research" if rel.startswith("research") else "Weekly Reports"
-        body = f"""<div class="ahero"><img src="../../assets/img/docs/{pages[0].name}" alt="" style="object-position:center 20%">
+        body = f"""<div class="ahero"><img src="../../assets/img/docs/{hero}" alt="">
 <div class="wrap"><span class="tag">{tag}</span>
 <h1>{H.escape(title)}</h1>
 <p class="sub">{H.escape(dek)}</p>
