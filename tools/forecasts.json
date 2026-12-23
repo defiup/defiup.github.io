@@ -338,5 +338,21 @@
   "date": "25 Dec",
   "p": 0.75,
   "outcome": null
+ },
+ {
+  "id": "F-2026-W52-9",
+  "logged": "23 Dec",
+  "statement": "ETH daily close (Coin Metrics, UTC) on 23 Dec above $1,495",
+  "date": "23 Dec",
+  "p": 0.62,
+  "outcome": null
+ },
+ {
+  "id": "F-2026-W52-10",
+  "logged": "23 Dec",
+  "statement": "Net flow into ETH spot ETFs (Farside) on 23 Dec is positive",
+  "date": "23 Dec",
+  "p": 0.52,
+  "outcome": null
  }
 ]
