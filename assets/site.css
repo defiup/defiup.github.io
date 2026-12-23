@@ -133,6 +133,7 @@ td.v,th.v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;whi
 /* footer */
 footer.site{background:#060E24;color:#9FB0CF;margin-top:56px;padding:44px 0 26px;font-size:14px}
 footer.site .cols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:28px}
+footer.site .cols a.logo{display:flex;color:#fff;font-weight:800;font-size:19px;margin:0}footer.site .cols a.logo .chip{flex:none}
 footer.site h4{color:#fff;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 10px}
 footer.site a{color:#C9D3E6;display:block;padding:3px 0}
 footer.site .legal{border-top:1px solid rgba(255,255,255,.08);margin-top:28px;padding-top:18px;font-size:12.5px;color:#6F7FA3}
