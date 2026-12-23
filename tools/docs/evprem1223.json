@@ -1,0 +1,25 @@
+{
+ "rel": "research/2026-12-23-event-premium/",
+ "key": "evprem1223",
+ "kind": "research",
+ "iso": "2026-12-23",
+ "tag": "Options Risk, Explained · No. 2",
+ "title": "What does one day of risk cost?",
+ "dek": "How to read the event premium in ETH options, which US releases really move ETH, and why a correct guess about the move can still lose money.",
+ "date": "23 December 2026",
+ "read": "6 min read",
+ "summary": [
+  "Options that expire soon after a known event carry extra implied volatility. On 23 December at 08:34 UTC, five hours before the US PCE report, at-the-money ETH volatility on Deribit was 67.2 for 24 December, 64.5 for 25 December and 59.9 for 26 December. Split into single days, that is 67.2 for the PCE day, 61.7 for the next day and 49.6 for Christmas Day. The report itself was priced at about ±1.4%, or ±$21.",
+  "History says events are not equal. From January 2024 to mid-December 2026, CPI moved ETH a median 1.5% in the first hour, almost four times an ordinary hour. Fed decisions moved it 3.8% in 24 hours against 2.6% normally. PCE days were quieter than ordinary days in both windows.",
+  "A straddle bought that morning at the 1,520 strike was down about 3% at 14:45 UTC, although ETH had moved 2%. Time and lower implied volatility took more than the move gave."
+ ],
+ "points": [
+  "Isolate the event day: compare the expiry that contains it with the next one, in variance.",
+  "Divide IV by 19.1 to get the daily move in percent.",
+  "Compare with the same event over the same window.",
+  "Price the exit: what is the position worth if IV falls and the price does not move?",
+  "Respect the tail: one PCE day in ten moved ETH about 4.5% or more."
+ ],
+ "sources": "Deribit ETH options metrics and DVOL, Coinbase ETH-USD, ALFRED/FRED and Federal Reserve calendars, DefiUp calculations.",
+ "pdf": "DefiUp_Options_Risk_Explained_02_Event_Premium.pdf"
+}
