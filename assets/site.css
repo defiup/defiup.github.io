@@ -150,3 +150,13 @@ span.pos{color:var(--grn);font-weight:600}span.neg{color:var(--red);font-weight:
 @media(max-width:700px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}.pn{flex-direction:column}.pn a{max-width:100%}}
 .filt{display:flex;gap:6px;flex-wrap:wrap}.filt button{font:inherit;font-size:13px;font-weight:600;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:20px;padding:5px 12px;cursor:pointer}.filt button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
 table.tr{margin-top:8px}
+.vbox{display:flex;gap:20px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 26px;color:inherit;text-decoration:none;transition:border-color .15s,transform .15s}
+.vbox:hover{border-color:var(--grn);transform:translateY(-1px)}
+.vbox .vimg{position:relative;flex:0 0 46%;max-width:360px;border-radius:10px;overflow:hidden;display:block;line-height:0}
+.vbox .vimg img{width:100%;height:auto;display:block}
+.vbox .vplay{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(6,14,36,.78);border:2px solid #fff}
+.vbox .vplay:after{content:"";position:absolute;left:25px;top:18px;border-style:solid;border-width:13px 0 13px 21px;border-color:transparent transparent transparent #fff}
+.vbox .vtxt{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.vbox .vtxt b{font-size:19px;line-height:1.25}
+.btn.ghost2{background:transparent;color:var(--grn);border:1.5px solid var(--grn);margin-top:10px}
+@media(max-width:640px){.vbox{flex-direction:column;align-items:stretch}.vbox .vimg{flex:none;max-width:none}}

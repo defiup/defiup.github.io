@@ -62,3 +62,10 @@ Last Sunday of the month: the tag becomes `"Weekly Report · WNN (Monthly: <Mont
 The order runs A, B, C. No. 1 was Options Risk, Explained (19 Dec). The schedule starts Wed 23 Dec 2026 with Options Risk, Explained No. 2.
 
 Steps: build the PDF, pass the gate, then run `add_doc.py` with `kind` "research" and `rel` "research/YYYY-MM-DD-<slug>/", then rebuild and push. Strong extra results go out the same way on any day.
+
+## Report videos (standing rule, user 2026-12-23)
+After each weekly video is public on YouTube, the same day:
+1. Copy the video's cover (1280x720) to `assets/img/video/<week>.jpg` (for example `2026-w52.jpg`).
+2. Add one entry to `tools/videos.json`: key = the report's path (`reports/2026-wNN/`), with `url` (https://youtu.be/<id>), `img`, `title` ("Watch this report as a video"), `note` (length and one line) and `date`.
+3. `python3 tools/build_site.py` (the check verifies the link, the image and the page), push, and look at the live page.
+The page then shows a video box at the top of the report, a "Watch the video" button under Download PDF, and "▶ video" on the report's card. Works for any report or research page built by `add_doc.py`.

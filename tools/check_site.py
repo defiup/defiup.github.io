@@ -44,6 +44,12 @@ for f in ROOT.rglob("*.html"):
 
 # 4. Forecasts: valid probabilities, outcomes only after the date has passed.
 today = datetime.datetime.now(datetime.timezone.utc).date()
+for rel, v in json.loads((ROOT / "tools/videos.json").read_text(encoding="utf-8")).items():   # report videos
+    page = ROOT / rel / "index.html"
+    if not page.exists(): fails.append(f"video: no page {rel}")
+    elif v["url"] not in page.read_text(encoding="utf-8"): fails.append(f"video: link missing on {rel}")
+    if not re.fullmatch(r"https://(youtu\.be/|www\.youtube\.com/watch\?v=)[\w-]{11}", v["url"]): fails.append(f"video: bad link {v['url']}")
+    if not (ROOT / v["img"]).exists(): fails.append(f"video: no image {v['img']}")
 for fc in json.loads((ROOT / "tools/forecasts.json").read_text(encoding="utf-8")):
     d, mth = fc["date"].split()
     when = datetime.date(2027 if mth == "Jan" else 2026, {"Dec": 12, "Jan": 1}[mth], int(d))

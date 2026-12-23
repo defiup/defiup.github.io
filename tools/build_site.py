@@ -64,6 +64,14 @@ def page(n, sec, h1, body, src):
     SECTIONS.append((sid, sec, h1, body, src))
 exec((ROOT / "tools/w51_content.py").read_text(encoding="utf-8"))
 
+VIDEOS = json.loads((pathlib.Path(__file__).resolve().parent / "videos.json").read_text(encoding="utf-8"))
+def vbox(rel):
+    """the report's own video (tools/videos.json): one click to YouTube"""
+    v = VIDEOS.get(rel)
+    if not v: return ""
+    up = "../" * rel.strip("/").count("/") + "../"
+    return f'''<a class="vbox" id="video" href="{v["url"]}" target="_blank" rel="noopener"><span class="vimg"><img src="{up}{v["img"]}" alt=""><span class="vplay"></span></span><span class="vtxt"><b>{H.escape(v["title"])}</b><span class="disc">{H.escape(v["note"])}</span><span class="btn">Watch on YouTube</span></span></a>'''
+def vlink(rel): return f'<a class="btn ghost2" href="{VIDEOS[rel]["url"]}" target="_blank" rel="noopener">Watch the video</a>' if rel in VIDEOS else ""
 def w51():
     toc = "".join(f'<a href="#{s[0]}">{s[1]}</a>' for s in SECTIONS)
     secs = "".join(f'<section id="{sid}"><div class="sec">{sec}</div><h2>{h1}</h2>{body}<div class="srcs">Sources: {src}</div></section>' for sid, sec, h1, body, src in SECTIONS)
@@ -72,8 +80,9 @@ def w51():
 <h1>ETH climbed out of the storm. The fuel is partly borrowed.</h1>
 <p class="sub">Ether gained 5.9% while Bitcoin lost 1.4%, after a panic low on 16 December. ETF money came back to ETH, but leverage rebuilt faster than US spot demand, and option buyers are paying up for downside protection.</p>
 <div class="byline"><img src="https://github.com/defiup.png" alt=""><span><b>Mahdi Eskandari</b> · 20 December 2026 · 12 min read</span></div></div></div>
-<div class="wrap alayout"><aside class="toc"><h4>Contents</h4>{toc}<div class="dl"><a class="btn" href="../DefiUp_Weekly_Report_W51_2026.pdf">Download PDF</a></div></aside>
+<div class="wrap alayout"><aside class="toc"><h4>Contents</h4>{toc}<div class="dl"><a class="btn" href="../DefiUp_Weekly_Report_W51_2026.pdf">Download PDF</a>{vlink("reports/2026-w51/")}</div></aside>
 <article>
+{vbox("reports/2026-w51/")}
 <div class="keys"><h3>Key takeaways</h3><ul>
 <li>ETH/BTC rose 7.5%, from 0.03083 to 0.03313 (Coinbase, Monday to Saturday close).</li>
 <li>ETH spot ETFs took in $47.7M, their first weekly inflow in 12 weeks; BTC ETFs lost $902.4M (Farside Investors).</li>
@@ -218,8 +227,9 @@ def docs():
 <h1>{H.escape(title)}</h1>
 <p class="sub">{H.escape(dek)}</p>
 <div class="byline"><img src="https://github.com/defiup.png" alt=""><span><b>Mahdi Eskandari</b> · {date} · {read}</span></div></div></div>
-<div class="wrap alayout"><aside class="toc"><h4>Contents</h4><a href="#summary">Summary</a><a href="#points">Key points</a><a href="#pages">The full note ({n} pages)</a><div class="dl"><a class="btn" href="{pdf}">Download PDF</a></div></aside>
+<div class="wrap alayout"><aside class="toc"><h4>Contents</h4><a href="#summary">Summary</a><a href="#points">Key points</a><a href="#pages">The full note ({n} pages)</a><div class="dl"><a class="btn" href="{pdf}">Download PDF</a>{vlink(rel)}</div></aside>
 <article>
+{vbox(rel)}
 <section id="summary"><h2>Summary</h2>{"".join(f"<p>{colour(x)}</p>" for x in paras)}</section>
 <div class="keys" id="points"><h3>Key points</h3><ul>{"".join(f"<li>{colour(x)}</li>" for x in keys)}</ul></div>
 <section id="pages"><h2>The full note</h2>{figs}</section>
@@ -250,7 +260,7 @@ METHOD = [("reports/2026-w51/#06-method", "assets/charts/iv_chart_atm30_dvol.png
 
 def card(c, p):
     href, th, tag, t, d, m = c
-    return f'<a class="card" href="{p}{href}"><div class="th"><img src="{p}{th}" alt="" loading="lazy"></div><div class="bd"><span class="tag dark">{tag}</span><h3>{t}</h3><p>{d}</p><div class="mt">{m}</div></div></a>'
+    return f'<a class="card" href="{p}{href}"><div class="th"><img src="{p}{th}" alt="" loading="lazy"></div><div class="bd"><span class="tag dark">{tag}</span><h3>{t}</h3><p>{d}</p><div class="mt">{m}{" · ▶ video" if href in VIDEOS else ""}</div></div></a>'
 
 def listing(rel, title, intro, items, active):
     body = f'<div class="pagehead"><div class="wrap"><span class="tag">DefiUp Research</span><h1>{title}</h1><p>{intro}</p></div></div><div class="wrap"><div class="cards" style="margin-top:30px">{"".join(card(c, "../") for c in items)}</div></div>'
