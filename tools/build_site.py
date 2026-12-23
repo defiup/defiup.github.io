@@ -29,7 +29,7 @@ def layout(title, desc, body, depth, active, og="assets/img/w51_thumb.jpg", url=
 <div><a class="logo" href="{p}"><span class="chip"><img src="{p}assets/icon.png" alt=""></span><span>DefiUp<small>RESEARCH</small></span></a>
 <p style="margin-top:14px;max-width:360px">Data-checked research on ETH options, DeFi and on-chain flows. Every number carries its source.</p></div>
 <div><h4>Research</h4><a href="{p}daily/">Daily notes</a><a href="{p}reports/">Weekly reports</a><a href="{p}research/">Research notes</a><a href="{p}track-record/">Track record</a></div>
-<div><h4>Follow</h4><a href="https://x.com/DefiUpX">X</a><a href="https://t.me/defiupchannel">Telegram</a><a href="https://www.instagram.com/defiup/">Instagram</a><a href="https://www.tradingview.com/u/defiup/">TradingView</a><a href="https://coinmarketcap.com/community/profile/defiup/">CoinMarketCap</a></div>
+<div><h4>Follow</h4><a href="https://x.com/DefiUpX">X</a><a href="https://t.me/defiupchannel">Telegram</a><a href="https://www.instagram.com/defiup/">Instagram</a><a href="https://www.youtube.com/@defiup">YouTube</a><a href="https://www.tradingview.com/u/defiup/">TradingView</a><a href="https://coinmarketcap.com/community/profile/defiup/">CoinMarketCap</a></div>
 <div><h4>Contact</h4><a href="mailto:defiupmail@gmail.com">defiupmail@gmail.com</a><a href="{p}about/">About</a><a href="{p}cv/Mahdi_Eskandari_CV.pdf">CV (PDF)</a></div>
 </div><div class="legal">© 2026 DefiUp Research. Analysis, not investment advice. Nothing on this site is an offer or a recommendation to buy or sell any asset.</div></div></footer>
 <script src="{p}assets/site.js?v={VER}"></script></body></html>"""
@@ -325,7 +325,7 @@ def about():
 <tr><td>Sunday</td><td><a href="../reports/">Weekly report</a> with new forecasts logged on the <a href="../track-record/">track record</a> before the outcome is known.</td></tr>
 <tr><td>Last Sunday of each month</td><td>The weekly report doubles as the monthly review, marked "Monthly" in its title, with the month's forecast scorecard.</td></tr></table>
 <p>Published notes are never rewritten. If later data confirms or contradicts a note, a dated update is added at the top and linked to the newer work.</p>
-<p><b>Contact:</b> <a href="mailto:defiupmail@gmail.com">defiupmail@gmail.com</a> · <a href="https://x.com/DefiUpX">X</a> · <a href="https://t.me/defiupchannel">Telegram</a> · <a href="https://www.instagram.com/defiup/">Instagram</a> · <a href="https://www.tradingview.com/u/defiup/">TradingView</a> · <a href="https://coinmarketcap.com/community/profile/defiup/">CoinMarketCap</a> · <a href="https://github.com/defiup">GitHub</a></p>
+<p><b>Contact:</b> <a href="mailto:defiupmail@gmail.com">defiupmail@gmail.com</a> · <a href="https://x.com/DefiUpX">X</a> · <a href="https://t.me/defiupchannel">Telegram</a> · <a href="https://www.instagram.com/defiup/">Instagram</a> · <a href="https://www.youtube.com/@defiup">YouTube</a> · <a href="https://www.tradingview.com/u/defiup/">TradingView</a> · <a href="https://coinmarketcap.com/community/profile/defiup/">CoinMarketCap</a> · <a href="https://github.com/defiup">GitHub</a></p>
 </article></div></div>"""
     write("about/index.html", layout("About | DefiUp Research", "Mahdi Eskandari: crypto market research, ETH options, DeFi and on-chain analysis.", body, 1, "About", url="about/"))
 
@@ -358,7 +358,7 @@ def home(brier, nscored, hits):
 <div class="card"><span class="n">03</span><h3>Calls on the record</h3><p>Forecasts are logged with a probability before the outcome is known and scored afterwards. <a href="track-record/">See the track record</a>.</p></div>
 </div>
 <div class="join"><div><h3>Get the daily brief</h3><p>ETH and BTC every day: price, ETF flows, options, DeFi rates and macro, with sources.</p></div>
-<div class="btns"><a class="btn" href="https://t.me/defiupchannel">Telegram</a><a class="btn ghost" href="https://www.instagram.com/defiup/">Instagram</a><a class="btn ghost" href="https://x.com/DefiUpX">X</a></div></div>
+<div class="btns"><a class="btn" href="https://t.me/defiupchannel">Telegram</a><a class="btn ghost" href="https://www.instagram.com/defiup/">Instagram</a><a class="btn ghost" href="https://www.youtube.com/@defiup">YouTube</a><a class="btn ghost" href="https://x.com/DefiUpX">X</a></div></div>
 </div>"""
     write("index.html", layout("DefiUp Research | ETH options, DeFi and on-chain research",
         "Data-checked research on ETH options, DeFi and on-chain flows: weekly reports, research notes and a public track record.", body, 0, "Home"))
