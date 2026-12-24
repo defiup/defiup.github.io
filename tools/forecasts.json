@@ -345,7 +345,8 @@
   "statement": "ETH daily close (Coin Metrics, UTC) on 23 Dec above $1,495",
   "date": "23 Dec",
   "p": 0.62,
-  "outcome": null
+  "outcome": 1,
+  "evidence": "ETH daily close 23 Dec (Coin Metrics, UTC) $1,523: above $1,495"
  },
  {
   "id": "F-2026-W52-10",
@@ -353,6 +354,23 @@
   "statement": "Net flow into ETH spot ETFs (Farside) on 23 Dec is positive",
   "date": "23 Dec",
   "p": 0.52,
+  "outcome": 0,
+  "evidence": "ETH spot ETF net flow on 23 Dec (Farside Investors) -$13.7M: not positive"
+ },
+ {
+  "id": "F-2026-W52-11",
+  "logged": "24 Dec",
+  "statement": "Deribit settlement price of the 25 Dec quarterly ETH expiry at or above $1,550",
+  "date": "25 Dec",
+  "p": 0.62,
+  "outcome": null
+ },
+ {
+  "id": "F-2026-W52-12",
+  "logged": "24 Dec",
+  "statement": "ETH implied volatility index (Deribit DVOL) on 26 Dec at 08:00 UTC below 69.6",
+  "date": "26 Dec",
+  "p": 0.62,
   "outcome": null
  }
 ]

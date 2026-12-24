@@ -1,0 +1,60 @@
+📊 DefiUp Daily | Thursday, 24 December 2026
+
+⏳ $11 billion on paper, $0.64 billion in reality. The biggest crypto options expiry of the quarter lands on Christmas morning, and ETH just touched $1,602.
+
+ETH $1,579 (+6.2% in 24h), BTC $49,270 (+6.5%)
+Price: Coinbase, 15:38 UTC | ETH/BTC 0.03205 (−0.3%)
+Up from Wednesday's low: ETH +6.6%, BTC +6.9%
+7 days: ETH +8.1%, BTC +8.7%
+
+📰 What moved the market (UTC)
+• Dec 24, 14:45 to 15:15: a squeeze lifted ETH to $1,602 and BTC to $49,874. $102M of leveraged positions closed in one hour, 89% of them shorts (CoinGlass). No single cause is proven
+• Dec 23, evening: the US and China extended their trade truce by six months, to July 10, 2027 (AP). China confirmed it today
+• US stocks: S&P 500 +0.6% in early trading after +0.8% yesterday (Yahoo Finance). Early close today at 18:00 UTC
+• WTI oil is near $81 after a 3.6% drop yesterday. Trump says he has no immediate plans to attack Iran
+
+🎯 The expiry: Friday 25 Dec, 08:00 UTC, Deribit (BTC | ETH)
+• Size on paper: $9.63B | $1.37B, about 40% of all open BTC and ETH options
+• What the contracts are worth now: $567M | $76M. That is about 6 cents per dollar, and 95% of it sits in puts
+• Calls: 84% of BTC calls sit at 60,000 or higher, 78% of ETH calls at 2,000 or higher. Old hopes with an end date
+• Puts: 50% of BTC puts and 44% of ETH puts are in the money
+• Max pain is 60,000 and 1,770, too far away (21.8% and 12.1%) to pull the price in one day
+• Saturday's trap: ETH's put/call ratio will jump from about 0.58 to 0.75. That is not new fear; old calls simply leave the book
+
+📈 Derivatives
+• ETH open interest is up 5.2% today, measured in ETH (CryptoQuant): shorts were hit, but new positions are being opened
+• $303M liquidated in 24h, 86% shorts (CoinGlass)
+• DVOL: ETH 70.8, BTC 63.8 (Deribit)
+• ETH at-the-money IV: 59.8 for 25 Dec, 52.0 for 27 Dec. Options expect a calm weekend
+• Expected ETH move to Friday 08:00 UTC: about ±$41
+• Put premium over calls (25-delta skew, Laevitas): ETH 5.0, BTC 9.3 points
+
+💵 Spot ETF flows (Farside Investors, $M, BTC | ETH)
+Dec 17: −89 | +49
+Dec 18: +13 | +43
+Dec 21: −217 | +27
+Dec 22: −77 | −33
+Dec 23: +20 | −14
+5 days: −351 | +73
+
+🔗 On-chain and DeFi
+• Coinbase premium index for ETH −0.126 on Dec 23 (CryptoQuant): US spot buyers have not confirmed the rise
+• 56K ETH moved onto exchanges on Dec 23, net (CryptoQuant)
+• BTC short-term holder SOPR 0.944 on Dec 23 (CryptoQuant): recent buyers were still selling at a loss
+• MVRV ETH 0.80, BTC 0.95 (Coin Metrics); Crypto Fear & Greed 13, yesterday 10 (LookIntoBitcoin)
+• Aave borrow rates: USDC 4.56%, WETH 1.91%; stETH vs ETH −0.07% (DefiLlama, 06:24 UTC)
+
+🌍 Global macro (Dec 23 closes)
+• 10-year yields: US 5.03%, Japan 2.73%, China 1.52%
+• US bond market (AGG): 76 months below its peak
+• Fed, 27 Jan: 85.0% odds of a hike (CME FedWatch, 15:41 UTC)
+• S&P 500 +0.8%, Nasdaq +1.1%; VIX 15.7
+• Dollar index 106.4; USD/JPY 161.83
+• Next: US markets are closed on Friday
+
+🧭 Key ETH levels: 1,589 (range top), 1,602–1,609, then 1,618–1,630 above | 1,552, then 1,490 below
+
+Bottom line: the move is real, but leverage is leading and spot is not confirming yet. A daily close above 1,589 would change the picture. From Saturday, watch where new money goes in January, not the put/call ratio. Short term cautiously positive, long term constructive.
+
+Analysis, not trading advice.
+@defiupchannel
