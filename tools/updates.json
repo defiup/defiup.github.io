@@ -1,0 +1,6 @@
+{
+ "reports/2026-w51/": {
+  "date": "24 December 2026",
+  "text": "Hours in the first version were one hour late, because our price feed labels each hourly close one hour after it happened. Corrected values, Monday 14 December 00:00 to Sunday 20 December 00:00 UTC, Coinbase and Deribit: ETH $1,469.06 to $1,563.08, +6.4% (first version +5.9%); BTC $47,568 to $47,045, -1.1% (first version -1.4%); ETH/BTC 0.03088 to 0.03322, +7.6%. The ETH low of $1,311 and the volatility peak came in the hour to 17:00 UTC on 16 December, the BTC low of $42,641 in the hour to 18:00, and the ETH high of $1,575 in the hour to 08:00 on 19 December. DVOL went from 71.6 to 72.8 for ETH and from 66.2 to 66.9 for BTC. Highs, lows and the conclusions do not change. The PDF and the video still show the first version."
+ }
+}

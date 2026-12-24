@@ -71,6 +71,10 @@ def vbox(rel):
     if not v: return ""
     up = "../" * rel.strip("/").count("/") + "../"
     return f'''<a class="vbox" id="video" href="{v["url"]}" target="_blank" rel="noopener"><span class="vimg"><img src="{up}{v["img"]}" alt=""><span class="vplay"></span></span><span class="vtxt"><b>{H.escape(v["title"])}</b><span class="disc">{H.escape(v["note"])}</span><span class="btn">Watch on YouTube</span></span></a>'''
+UPDATES = json.loads((pathlib.Path(__file__).resolve().parent / "updates.json").read_text(encoding="utf-8"))
+def ubox(rel):
+    """a dated correction at the top of a published page (tools/updates.json); the page itself is never rewritten"""
+    return f'<div class="take" id="correction"><div class="t">CORRECTION · {H.escape(UPDATES[rel]["date"].upper())}</div><div class="b">{H.escape(UPDATES[rel]["text"])}</div></div>' if rel in UPDATES else ""
 def vlink(rel): return f'<a class="btn ghost2" href="{VIDEOS[rel]["url"]}" target="_blank" rel="noopener">Watch the video</a>' if rel in VIDEOS else ""
 def w51():
     toc = "".join(f'<a href="#{s[0]}">{s[1]}</a>' for s in SECTIONS)
@@ -82,7 +86,7 @@ def w51():
 <div class="byline"><img src="https://github.com/defiup.png" alt=""><span><b>Mahdi Eskandari</b> · 20 December 2026 · 12 min read</span></div></div></div>
 <div class="wrap alayout"><aside class="toc"><h4>Contents</h4>{toc}<div class="dl"><a class="btn" href="../DefiUp_Weekly_Report_W51_2026.pdf">Download PDF</a>{vlink("reports/2026-w51/")}</div></aside>
 <article>
-{vbox("reports/2026-w51/")}
+{ubox("reports/2026-w51/")}{vbox("reports/2026-w51/")}
 <div class="keys"><h3>Key takeaways</h3><ul>
 <li>ETH/BTC rose 7.5%, from 0.03083 to 0.03313 (Coinbase, Monday to Saturday close).</li>
 <li>ETH spot ETFs took in $47.7M, their first weekly inflow in 12 weeks; BTC ETFs lost $902.4M (Farside Investors).</li>
@@ -229,7 +233,7 @@ def docs():
 <div class="byline"><img src="https://github.com/defiup.png" alt=""><span><b>Mahdi Eskandari</b> · {date} · {read}</span></div></div></div>
 <div class="wrap alayout"><aside class="toc"><h4>Contents</h4><a href="#summary">Summary</a><a href="#points">Key points</a><a href="#pages">The full note ({n} pages)</a><div class="dl"><a class="btn" href="{pdf}">Download PDF</a>{vlink(rel)}</div></aside>
 <article>
-{vbox(rel)}
+{ubox(rel)}{vbox(rel)}
 <section id="summary"><h2>Summary</h2>{"".join(f"<p>{colour(x)}</p>" for x in paras)}</section>
 <div class="keys" id="points"><h3>Key points</h3><ul>{"".join(f"<li>{colour(x)}</li>" for x in keys)}</ul></div>
 <section id="pages"><h2>The full note</h2>{figs}</section>
