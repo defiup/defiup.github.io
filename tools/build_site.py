@@ -7,6 +7,16 @@ import hashlib
 VER = hashlib.md5((ROOT / "assets/site.css").read_bytes() + (ROOT / "assets/site.js").read_bytes()).hexdigest()[:8]
 NAV = [("Home", ""), ("Daily Notes", "daily/"), ("Weekly Reports", "reports/"), ("Research", "research/"), ("Track Record", "track-record/"), ("About", "about/")]
 
+# ---------- contact icons (user, 2026-12-25): icons only, no names; the name stays as a tooltip and for screen readers ----------
+ICONS = json.loads((ROOT / "tools/icons.json").read_text(encoding="utf-8"))   # simple-icons, CC0
+MAIL = "M2 4h20a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm10 9.2L2.6 6.6v1.9L12 15.1l9.4-6.6V6.6z"
+SOCIAL = [("mail", "Email: defiupmail@gmail.com", "mailto:defiupmail@gmail.com"), ("telegram", "Telegram", "https://t.me/defiupchannel"),
+    ("x", "X", "https://x.com/DefiUpX"), ("instagram", "Instagram", "https://www.instagram.com/defiup/"), ("youtube", "YouTube", "https://www.youtube.com/@defiup"),
+    ("substack", "Substack", "https://defiup.substack.com"), ("tradingview", "TradingView", "https://www.tradingview.com/u/defiup/"),
+    ("coinmarketcap", "CoinMarketCap", "https://coinmarketcap.com/community/profile/defiup/")]
+def social():
+    return '<div class="soc">' + "".join(f'<a class="i-{k}" href="{u}" title="{n}" aria-label="{n}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{MAIL if k == "mail" else ICONS[k]["path"]}"/></svg></a>' for k, n, u in SOCIAL) + '</div>'
+
 def layout(title, desc, body, depth, active, og="assets/img/w51_thumb.jpg", url=""):
     p = "../" * depth
     nav = "".join(f'<a href="{p}{h}" class="{"on" if n == active else ""}">{n}</a>' for n, h in NAV)
@@ -28,9 +38,8 @@ def layout(title, desc, body, depth, active, og="assets/img/w51_thumb.jpg", url=
 <footer class="site"><div class="wrap"><div class="cols">
 <div><a class="logo" href="{p}"><span class="chip"><img src="{p}assets/icon.png" alt=""></span><span>DefiUp<small>RESEARCH</small></span></a>
 <p style="margin-top:14px;max-width:360px">Data-checked research on ETH options, DeFi and on-chain flows. Every number carries its source.</p></div>
-<div><h4>Research</h4><a href="{p}daily/">Daily notes</a><a href="{p}reports/">Weekly reports</a><a href="{p}research/">Research notes</a><a href="{p}track-record/">Track record</a></div>
-<div><h4>Follow</h4><a href="https://defiup.substack.com">Substack letter</a><a href="https://x.com/DefiUpX">X</a><a href="https://t.me/defiupchannel">Telegram</a><a href="https://www.instagram.com/defiup/">Instagram</a><a href="https://www.youtube.com/@defiup">YouTube</a><a href="https://www.tradingview.com/u/defiup/">TradingView</a><a href="https://coinmarketcap.com/community/profile/defiup/">CoinMarketCap</a></div>
-<div><h4>Contact</h4><a href="mailto:defiupmail@gmail.com">defiupmail@gmail.com</a><a href="{p}about/">About</a></div>
+<div><h4>Explore</h4><a href="{p}daily/">Daily notes</a><a href="{p}reports/">Weekly reports</a><a href="{p}research/">Research notes</a><a href="{p}track-record/">Track record</a><a href="{p}about/">About</a></div>
+<div><h4>Contact</h4>{social()}</div>
 </div><div class="legal">© 2026 DefiUp Research. Analysis, not investment advice. Nothing on this site is an offer or a recommendation to buy or sell any asset.</div></div></footer>
 <script src="{p}assets/site.js?v={VER}"></script></body></html>"""
 
@@ -361,7 +370,7 @@ def about(nscored):
 <tr><td>Sunday</td><td><a href="../reports/">Weekly report</a>, with new forecasts for the week ahead, a video version on <a href="https://www.youtube.com/@defiup">YouTube</a> and a one-page volatility letter on <a href="https://defiup.substack.com">Substack</a>.</td></tr>
 <tr><td>Last Sunday of the month</td><td>The weekly report is also the monthly review, with the month's forecast scorecard.</td></tr></table>
 <div class="join"><div><h3>Get in touch</h3><p>Questions, corrections, data and collaboration are all welcome.</p></div>
-<div class="btns"><a class="btn" href="mailto:defiupmail@gmail.com">defiupmail@gmail.com</a><a class="btn ghost" href="https://defiup.substack.com">Substack</a><a class="btn ghost" href="https://t.me/defiupchannel">Telegram</a><a class="btn ghost" href="https://x.com/DefiUpX">X</a><a class="btn ghost" href="https://www.youtube.com/@defiup">YouTube</a></div></div>
+{social()}</div>
 <div class="founder"><img src="https://github.com/defiup.png" alt="Mahdi Eskandari" width="104" height="104"><div><b>Mahdi Eskandari</b><span>Founder &amp; Head of Research</span></div></div>
 </div>"""
     write("about/index.html", layout("About DefiUp | Independent crypto research", "DefiUp is an independent research publisher for Ethereum and Bitcoin: options and volatility, DeFi, on-chain data, ETF flows and macro, with a public track record.", body, 1, "About", url="about/"))
@@ -395,7 +404,7 @@ def home(brier, nscored, hits):
 <div class="card"><span class="n">03</span><h3>Calls on the record</h3><p>Forecasts are logged with a probability before the outcome is known and scored afterwards. <a href="track-record/">See the track record</a>.</p></div>
 </div>
 <div class="join"><div><h3>Get the daily brief</h3><p>ETH and BTC every day: price, ETF flows, options, DeFi rates and macro, with sources.</p></div>
-<div class="btns"><a class="btn" href="https://t.me/defiupchannel">Telegram</a><a class="btn ghost" href="https://www.instagram.com/defiup/">Instagram</a><a class="btn ghost" href="https://www.youtube.com/@defiup">YouTube</a><a class="btn ghost" href="https://x.com/DefiUpX">X</a></div></div>
+{social()}</div>
 </div>"""
     write("index.html", layout("DefiUp Research | ETH options, DeFi and on-chain research",
         "Data-checked research on ETH options, DeFi and on-chain flows: weekly reports, research notes and a public track record.", body, 0, "Home"))

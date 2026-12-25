@@ -74,3 +74,6 @@ The page then shows a video box at the top of the report, a "Watch the video" bu
 - It is the company page: what DefiUp does, its standards and its schedule. The founder appears only at the very end: small photo, name, "Founder & Head of Research". No biography.
 - No CV on the site, neither a file nor a link; `check_site.py` fails the build if one comes back. CVs go only as attachments to applications.
 - The forecast counts on the page are filled in by the build, so they never go stale.
+
+## Contact blocks (user, 2026-12-25)
+Icons only, no names, everywhere a contact appears (footer, About, home). One list, `SOCIAL` in `build_site.py`; the paths are in `tools/icons.json` (simple-icons, CC0). The name stays as a tooltip and for screen readers. A new account = one line in `SOCIAL`.
