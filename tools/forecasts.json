@@ -224,7 +224,8 @@
   "statement": "The whale-ratio divergence between Coinbase and Binance does not survive to 22 Dec",
   "date": "23 Dec",
   "p": 0.6,
-  "outcome": null
+  "outcome": 0,
+  "evidence": "7-day average for 16 to 22 Dec (CryptoQuant): Coinbase whale ratio 0.513, Binance 0.363. The divergence survived"
  },
  {
   "id": "F-2026-W51-7",
@@ -232,7 +233,8 @@
   "statement": "Every BTC daily close from 18 to 24 Dec stays above $43,018",
   "date": "24 Dec",
   "p": 0.65,
-  "outcome": null
+  "outcome": 1,
+  "evidence": "Lowest BTC daily close from 18 to 24 Dec (Coinbase, UTC) $44,996 on 21 Dec: above $43,018"
  },
  {
   "id": "F-2026-W51-8",
@@ -240,7 +242,8 @@
   "statement": "ETH open interest z-score (coin terms) falls below +2 by 24 Dec",
   "date": "24 Dec",
   "p": 0.35,
-  "outcome": null
+  "outcome": 0,
+  "evidence": "ETH open interest z-score (coin terms, Coinalyze) never fell below +2.50; latest +2.56 on 23 Dec"
  },
  {
   "id": "F-2026-W51-9",
@@ -248,7 +251,8 @@
   "statement": "ETH daily close on 22 Dec (Coin Metrics) above $1,500",
   "date": "22 Dec",
   "p": 0.6,
-  "outcome": null
+  "outcome": 1,
+  "evidence": "ETH daily close 22 Dec (Coin Metrics, UTC) $1,549: above $1,500"
  },
  {
   "id": "F-2026-W51-10",
@@ -265,7 +269,8 @@
   "statement": "Deribit settlement price of the 25 Dec quarterly expiry below $1,770",
   "date": "25 Dec",
   "p": 0.85,
-  "outcome": null
+  "outcome": 1,
+  "evidence": "Deribit settlement of the 25 Dec quarterly ETH expiry (08:00 UTC) $1,572.20: below $1,770"
  },
  {
   "id": "F-2026-W51-12",
@@ -297,7 +302,8 @@
   "statement": "Net flow into ETH spot ETFs (Farside) from 21 to 24 Dec is positive",
   "date": "24 Dec",
   "p": 0.55,
-  "outcome": null
+  "outcome": 1,
+  "evidence": "ETH spot ETF net flow 21 to 24 Dec (Farside Investors) +$16.8M: positive"
  },
  {
   "id": "F-2026-W52-4",
@@ -321,7 +327,8 @@
   "statement": "Deribit settlement price of the 25 Dec quarterly ETH expiry below $1,500",
   "date": "25 Dec",
   "p": 0.55,
-  "outcome": null
+  "outcome": 0,
+  "evidence": "Deribit settlement of the 25 Dec quarterly ETH expiry (08:00 UTC) $1,572.20: not below $1,500"
  },
  {
   "id": "F-2026-W52-7",
@@ -337,7 +344,8 @@
   "statement": "Deribit settlement price of the 25 Dec quarterly ETH expiry between $1,380 and $1,560",
   "date": "25 Dec",
   "p": 0.75,
-  "outcome": null
+  "outcome": 0,
+  "evidence": "Deribit settlement of the 25 Dec quarterly ETH expiry (08:00 UTC) $1,572.20: above the $1,380 to $1,560 range"
  },
  {
   "id": "F-2026-W52-9",
@@ -363,7 +371,8 @@
   "statement": "Deribit settlement price of the 25 Dec quarterly ETH expiry at or above $1,550",
   "date": "25 Dec",
   "p": 0.62,
-  "outcome": null
+  "outcome": 1,
+  "evidence": "Deribit settlement of the 25 Dec quarterly ETH expiry (08:00 UTC) $1,572.20: at or above $1,550"
  },
  {
   "id": "F-2026-W52-12",
@@ -371,6 +380,22 @@
   "statement": "ETH implied volatility index (Deribit DVOL) on 26 Dec at 08:00 UTC below 69.6",
   "date": "26 Dec",
   "p": 0.62,
+  "outcome": null
+ },
+ {
+  "id": "F-2026-W52-13",
+  "logged": "25 Dec",
+  "statement": "ETH daily close on 27 Dec (Coinbase, UTC) below $1,606",
+  "date": "27 Dec",
+  "p": 0.6,
+  "outcome": null
+ },
+ {
+  "id": "F-2026-W52-14",
+  "logged": "25 Dec",
+  "statement": "Net flow into BTC spot ETFs (Farside) on 28 Dec is positive",
+  "date": "28 Dec",
+  "p": 0.55,
   "outcome": null
  }
 ]
