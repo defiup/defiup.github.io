@@ -30,6 +30,11 @@ for f in ROOT.rglob("*.html"):
             if "kept private" in ctx: continue   # the track-record privacy note is allowed
             fails.append(f"{f.relative_to(ROOT)}: banned term '{m.group(0)}' … {ctx.strip()}")
 
+# 2b. No CV on the site (user, 2026-12-25): no file, no link.
+if (ROOT / "cv").exists() or list(ROOT.rglob("*_CV*.pdf")): fails.append("a CV file is in the site; the user removed it on 2026-12-25")
+for f in ROOT.rglob("*.html"):
+    if ".git" not in f.parts and re.search(r'href="[^"]*(cv/|_CV)[^"]*"', f.read_text(encoding="utf-8")): fails.append(f"{f.relative_to(ROOT)}: link to a CV")
+
 # 3. Every local link and image must exist.
 for f in ROOT.rglob("*.html"):
     if ".git" in f.parts: continue

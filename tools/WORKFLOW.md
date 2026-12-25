@@ -69,3 +69,8 @@ After each weekly video is public on YouTube, the same day:
 2. Add one entry to `tools/videos.json`: key = the report's path (`reports/2026-wNN/`), with `url` (https://youtu.be/<id>), `img`, `title` ("Watch this report as a video"), `note` (length and one line) and `date`.
 3. `python3 tools/build_site.py` (the check verifies the link, the image and the page), push, and look at the live page.
 The page then shows a video box at the top of the report, a "Watch the video" button under Download PDF, and "▶ video" on the report's card. Works for any report or research page built by `add_doc.py`.
+
+## About page (user, 2026-12-25)
+- It is the company page: what DefiUp does, its standards and its schedule. The founder appears only at the very end: small photo, name, "Founder & Head of Research". No biography.
+- No CV on the site, neither a file nor a link; `check_site.py` fails the build if one comes back. CVs go only as attachments to applications.
+- The forecast counts on the page are filled in by the build, so they never go stale.
