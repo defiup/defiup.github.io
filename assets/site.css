@@ -166,3 +166,5 @@ table.tr{margin-top:8px}
 .founder{display:flex;align-items:center;gap:20px;margin:40px 0 0;padding-top:30px;border-top:1px solid var(--line)}.founder img{width:104px;height:104px;border-radius:50%;border:1px solid var(--line);flex:none}.founder b{display:block;font-size:21px;letter-spacing:-.01em}.founder span{color:var(--mut);font-size:15.5px}
 @media(max-width:700px){.std{grid-template-columns:1fr}.about .intro p.big{font-size:19px}.founder img{width:84px;height:84px}}
 @media(min-width:900px){.about .join .btns{flex:none}}
+/* small tablets: the menu folds into the burger before it runs off the page */
+@media(max-width:860px){nav.main{display:none;position:absolute;top:68px;left:0;right:0;background:var(--navy);flex-direction:column;padding:10px 16px}nav.main.open{display:flex}.burger{display:block;margin-left:auto}.cta{display:none}}
