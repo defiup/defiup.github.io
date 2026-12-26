@@ -1,0 +1,63 @@
+📊 DefiUp Daily | Saturday, 26 December 2026
+
+🚧 For the second day in a row, ETH traded above $1,600 and closed below it. Two hack stories hit a thin holiday market, and Bitcoin gave back $50,000. The bigger story sits in the calendar: three dates in four days at the end of January.
+
+ETH $1,573 (−2.3% in 24h), BTC $49,337 (−2.1%)
+Price: Coinbase, 10:55 UTC | ETH/BTC 0.03189 (−0.2%)
+7 days: ETH +0.3%, BTC +4.7%
+
+🗺 ETH technical map (Coinbase, daily)
+• 1,624: yesterday's high. A daily close above it breaks upward
+• 1,663: 50-day average, the first stop after a break
+• 1,457 to 1,477: weak support, the busiest price of the last 30 days
+• 1,476: 20-day average, now inside the support zone
+• 1,241: December low. A drop below ends this rebound
+The short trend still points up; a daily close below 1,520 would break it
+
+📰 What moved the market (UTC)
+• Dec 25, 10:00 to 11:00: BTC tops out at $50,681. Today it traded as low as $48,620 (Coinbase)
+• Dec 25: Coinbase confirms a theft of company funds. Analysts put it at $80M to $86M; Coinbase gave no figure and says customer funds are safe. ETH fell from $1,607 to $1,563 between 13:00 and 16:00. The cause is not proven
+• Dec 26, 02:23: a second North Korean group had breached the computers of at least five Binance employees before the $6B theft in October (WSJ). ETH slid from $1,589 to $1,551 before 05:00
+• Dec 25: China's central bank warns about "irrational trading" in its bond market (Bloomberg). The 10-year yield closed at a record low of 1.49% on Dec 15; it is 1.55% now
+• Dec 25: a militia in Iraq claims an attack on a US base in Kuwait (Reuters). The claim is not verified. Oil markets are closed until Sunday night
+
+📅 January: three dates in four days
+• Tue 26 Jan, 14:40 UTC: Ethereum's Glamsterdam upgrade. Core developers confirmed the date on 17 December; it can still slip
+• Wed 27 Jan: Fed meeting, 85.0% odds of a hike (CME FedWatch)
+• Fri 29 Jan, 08:00 UTC: monthly options expiry
+• ETH implied vol (Deribit, 10:43 UTC): 47.4 for Sunday, 57.7 for 1 Jan, 62.9 for 29 Jan
+• The biggest ETH position on Deribit sits right there: 28.3K puts at 1,400 for 29 Jan
+
+🎯 Options and derivatives
+• The biggest ETH block of the day, 1,500 each, all 29 Jan puts: bought 1,400 and 1,000, sold 1,300 and 1,200. It pays most if ETH ends between 1,200 and 1,300, and starts to lose below about 1,100. A bet on a limited fall, not on a crash
+• Put/call ratio: ETH 0.77, BTC 0.78. Max pain for 29 Jan: 1,700 | 52,000
+• DVOL: ETH 66.7, BTC 61.4 (Deribit, 10:34 and 08:25 UTC)
+• ETH open interest in coins: −1.1% in a day, −3.4% in a week (Coinalyze, 05:50 UTC)
+• Liquidation clusters: 1,618 to 1,626 above, 1,501 to 1,516 below (CoinGlass, this morning)
+
+💵 Spot ETF flows (Farside Investors, $M, BTC | ETH)
+Thursday 24 Dec: +282 | +36
+Last 5 trading days: +20 | +60
+December, to the 24th: −1,699 | −191
+November: −6,204 | −1,488
+November was the worst month for Bitcoin ETFs since launch, with outflows on 18 of 20 trading days
+ETH ETFs hold 5.03M ETH at an average entry of $2,892. That is 46% under water (CryptoETF)
+
+🔗 On-chain and DeFi
+• BTC closed at $49,873 on Dec 25, its first close above the average holder cost ($49,514) in three weeks, and is already back below it. Of 8 earlier returns like this, 5 failed within 30 days (LookIntoBitcoin data, DefiUp test)
+• Yesterday we wrote that the US buyer was coming back. One day later the balance moved back: Coinbase premium for ETH −0.058 to −0.074, Korea premium for BTC 0.68 to 1.15 (CryptoQuant)
+• 288K ETH left exchanges on Dec 25, 240K of it from Bitfinex alone (CryptoQuant). It looks like an internal move, not a wave of buying. Not proven
+• Crypto Fear & Greed: 15 (LookIntoBitcoin)
+• Aave borrow rates: USDC 4.56%, WETH 1.91% (DefiLlama, 06:27 UTC)
+
+🌍 Global macro (US: Dec 24 close; Japan, China, Germany: Dec 25)
+• 10-year yields: US 5.04%, Germany 3.26%, Japan 2.72%, China 1.55%
+• Change in 5 sessions: +0.05, +0.08, +0.03, +0.04
+• US bond market (AGG): 76 months below its peak
+• VIX 14.8; dollar index 106.4; USD/JPY 161.92
+• Next: Fed minutes on Wednesday 30 Dec, 19:00 UTC
+
+Bottom line: no new money came in, and none ran away. Short term neutral while ETH stays between 1,520 and 1,624. Long term constructive. Monday shows whether US funds buy again.
+
+Analysis, not trading advice.
+@defiupchannel | Instagram: @defiup

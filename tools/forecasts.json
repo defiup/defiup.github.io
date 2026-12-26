@@ -397,5 +397,21 @@
   "date": "28 Dec",
   "p": 0.55,
   "outcome": null
+ },
+ {
+  "id": "F-2026-W52-16",
+  "logged": "26 Dec",
+  "statement": "ETH daily close on 28 Dec (Coinbase, UTC) between $1,500 and $1,640",
+  "date": "28 Dec",
+  "p": 0.7,
+  "outcome": null
+ },
+ {
+  "id": "F-2026-W52-18",
+  "logged": "26 Dec",
+  "statement": "Ethereum activates the Glamsterdam upgrade on mainnet on 26 Jan 2027, without a delay",
+  "date": "26 Jan",
+  "p": 0.8,
+  "outcome": null
  }
 ]
