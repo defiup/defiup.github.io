@@ -462,5 +462,13 @@
   "date": "27 Jan",
   "p": 0.87,
   "outcome": null
+ },
+ {
+  "id": "F-2026-W53-7",
+  "logged": "27 Dec",
+  "statement": "ETH realised volatility (Coinbase hourly closes, 28 Dec 00:00 to 1 Jan 08:00 UTC) below 58.7%, this morning's price of the 1 Jan option",
+  "date": "1 Jan",
+  "p": 0.7,
+  "outcome": null
  }
 ]
