@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" data-build="7d49eab052"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>What does one day of risk cost? | DefiUp Research</title><meta name="description" content="How to read the event premium in ETH options, which US releases really move ETH, and why a correct guess about the move can still lose money.">
-<meta property="og:title" content="What does one day of risk cost? | DefiUp Research"><meta property="og:description" content="How to read the event premium in ETH options, which US releases really move ETH, and why a correct guess about the move can still lose money.">
-<meta property="og:image" content="https://defiup.github.io/assets/img/docs/evprem1223_thumb.jpg"><meta property="og:url" content="https://defiup.github.io/research/2026-12-23-event-premium/"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="../../assets/favicon.png"><link rel="stylesheet" href="../../assets/site.css?v=749e7fbd"></head>
+<html lang="en" data-build="9142fc8bb2"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What does one day of risk cost? | DefiUp Options Risk, Explained · No. 2</title><meta name="description" content="How to read the event premium in ETH options, which US releases really move ETH, and why a correct guess about the move can still lose money.">
+<meta property="og:title" content="What does one day of risk cost? | DefiUp Options Risk, Explained · No. 2"><meta property="og:description" content="How to read the event premium in ETH options, which US releases really move ETH, and why a correct guess about the move can still lose money.">
+<meta property="og:image" content="https://defiup.github.io/assets/img/research/evprem1223_thumb.jpg"><meta property="og:url" content="https://defiup.github.io/research/2026-12-23-event-premium/"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.png"><link rel="stylesheet" href="../../assets/site.css?v=e62aaadf"></head>
 <body>
 <div class="ticker"><div class="wrap" id="tick"><span><b>DefiUp Research</b>ETH options · DeFi · On-chain data</span></div></div>
 <header class="top"><div class="wrap">
@@ -12,19 +12,786 @@
 <a class="cta" href="https://t.me/defiupchannel">Daily brief on Telegram</a>
 <button class="burger" aria-label="Menu">&#9776;</button>
 </div></header>
-<div class="ahero"><img src="../../assets/img/docs/evprem1223_hero.jpg" alt="">
+<div class="ahero"><img src="../../assets/img/research/evprem1223_hero.jpg" alt="">
 <div class="wrap"><span class="tag">Options Risk, Explained · No. 2</span>
 <h1>What does one day of risk cost?</h1>
 <p class="sub">How to read the event premium in ETH options, which US releases really move ETH, and why a correct guess about the move can still lose money.</p>
 <div class="byline"><img src="https://github.com/defiup.png" alt=""><span><b>Mahdi Eskandari</b> · 23 December 2026 · 6 min read</span></div></div></div>
-<div class="wrap alayout"><aside class="toc"><h4>Contents</h4><a href="#summary">Summary</a><a href="#points">Key points</a><a href="#pages">The full note (6 pages)</a><div class="dl"><a class="btn" href="../DefiUp_Options_Risk_Explained_02_Event_Premium.pdf">Download PDF</a></div></aside>
-<article>
-
-<section id="summary"><h2>Summary</h2><p>Options that expire soon after a known event carry extra implied volatility. On 23 December at 08:34 UTC, five hours before the US PCE report, at-the-money ETH volatility on Deribit was 67.2 for 24 December, 64.5 for 25 December and 59.9 for 26 December. Split into single days, that is 67.2 for the PCE day, 61.7 for the next day and 49.6 for Christmas Day. The report itself was priced at about ±1.4%, or ±$21.</p><p>History says events are not equal. From January 2024 to mid-December 2026, CPI moved ETH a median 1.5% in the first hour, almost four times an ordinary hour. Fed decisions moved it 3.8% in 24 hours against 2.6% normally. PCE days were quieter than ordinary days in both windows.</p><p>A straddle bought that morning at the 1,520 strike was down about 3% at 14:45 UTC, although ETH had moved 2%. Time and lower implied volatility took more than the move gave.</p></section>
-<div class="keys" id="points"><h3>Key points</h3><ul><li>Isolate the event day: compare the expiry that contains it with the next one, in variance.</li><li>Divide IV by 19.1 to get the daily move in percent.</li><li>Compare with the same event over the same window.</li><li>Price the exit: what is the position worth if IV falls and the price does not move?</li><li>Respect the tail: one PCE day in ten moved ETH about 4.5% or more.</li></ul></div>
-<section id="pages"><h2>The full note</h2><figure><img src="../../assets/img/docs/evprem1223_p-1.jpg" alt="Page 1 of 6" loading="lazy"><figcaption>Page 1 of 6</figcaption></figure><figure><img src="../../assets/img/docs/evprem1223_p-2.jpg" alt="Page 2 of 6" loading="lazy"><figcaption>Page 2 of 6</figcaption></figure><figure><img src="../../assets/img/docs/evprem1223_p-3.jpg" alt="Page 3 of 6" loading="lazy"><figcaption>Page 3 of 6</figcaption></figure><figure><img src="../../assets/img/docs/evprem1223_p-4.jpg" alt="Page 4 of 6" loading="lazy"><figcaption>Page 4 of 6</figcaption></figure><figure><img src="../../assets/img/docs/evprem1223_p-5.jpg" alt="Page 5 of 6" loading="lazy"><figcaption>Page 5 of 6</figcaption></figure><figure><img src="../../assets/img/docs/evprem1223_p-6.jpg" alt="Page 6 of 6" loading="lazy"><figcaption>Page 6 of 6</figcaption></figure></section>
-<div class="dlbox"><div><b>The original 6-page note</b><div class="disc">Every number with its source, as a PDF.</div></div><a class="btn" href="../DefiUp_Options_Risk_Explained_02_Event_Premium.pdf">Download PDF</a></div>
-<p class="disc">Sources: Deribit ETH options metrics and DVOL, Coinbase ETH-USD, ALFRED/FRED and Federal Reserve calendars, DefiUp calculations. Analysis, not investment advice.</p>
+<div class="wrap alayout"><aside class="toc"><h4>Contents</h4><a href="#01-reading-the-event-premium">01 Reading the event premium</a><a href="#02-which-events-really-move-eth">02 Which events really move ETH</a><a href="#03-what-happens-to-implied-volatility">03 What happens to implied volatility</a><a href="#04-right-about-the-move-still-losing">04 Right about the move, still losing</a><a href="#05-a-five-point-checklist">05 A five-point checklist</a><div class="dl"><a class="btn" href="../DefiUp_Options_Risk_Explained_02_Event_Premium.pdf">Download PDF</a></div></aside>
+<article class="std-article">
+<div class="take" id="correction"><div class="t">CORRECTION · 27 DECEMBER 2026</div><div class="b">Section 04 used −14.8% for the fall of 5 December, from a price feed that was one hour late. The corrected close-to-close fall is 12.3%, so a day like that would cost the seller of this straddle about $186 at expiry, not $224, against $58 collected. Nothing else changes.</div></div>
+<div class="keys"><h3>Key takeaways</h3><ul><li>The event premium is the gap between one day and its neighbours: 67.2 for the PCE day, 61.7 for the next day and 49.6 for Christmas Day.</li><li>The PCE report itself was priced at about ±1.4%, or ±$21 on ETH.</li><li>Events are not equal: CPI is the first-hour event, the Fed the 24-hour event, PCE usually neither.</li><li>A straddle bought that morning lost about 3% although ETH moved 2%: time and lower implied volatility took more than the move gave.</li></ul></div>
+<section id="01-reading-the-event-premium"><div class="sec">01 Reading the event premium</div><h2>A near expiry hides one day's price. Take it out.</h2><figure><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="100%" viewBox="0 0 460.8 180" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ 
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="evprem1223c_dayssvg-figure_1">
+  <g id="evprem1223c_dayssvg-patch_1">
+   <path d="M 0 180 
+L 460.8 180 
+L 460.8 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="evprem1223c_dayssvg-axes_1">
+   <g id="evprem1223c_dayssvg-patch_2">
+    <path d="M 43.101523 141.500703 
+L 451.08 141.500703 
+L 451.08 10.698887 
+L 43.101523 10.698887 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="evprem1223c_dayssvg-matplotlib.axis_1">
+    <g id="evprem1223c_dayssvg-xtick_1">
+     <g id="evprem1223c_dayssvg-line2d_1">
+      <defs>
+       <path id="evprem1223c_dayssvg-mcaf231f12a" d="M 0 0 
+L 0 3.5 
+" style="stroke: #5a6478; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#evprem1223c_dayssvg-mcaf231f12a" x="101.64389" y="141.500703" style="fill: #5a6478; stroke: #5a6478; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="evprem1223c_dayssvg-text_1">
+      <text style="font-size: 9px; font-family: 'Inter'; fill: #5a6478" transform="translate(55.187015 157.219453)">To Thu 24 Dec, 08:00</text>
+      <text style="font-size: 9px; font-family: 'Inter'; fill: #5a6478" transform="translate(64.720686 168.109102)">PCE report inside</text>
+     </g>
+    </g>
+    <g id="evprem1223c_dayssvg-xtick_2">
+     <g id="evprem1223c_dayssvg-line2d_2">
+      <g>
+       <use xlink:href="#evprem1223c_dayssvg-mcaf231f12a" x="247.090762" y="141.500703" style="fill: #5a6478; stroke: #5a6478; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="evprem1223c_dayssvg-text_2">
+      <text style="font-size: 9px; font-family: 'Inter'; fill: #5a6478" transform="translate(203.527949 157.219453)">Thu 24 to Fri 25 Dec</text>
+      <text style="font-size: 9px; font-family: 'Inter'; fill: #5a6478" transform="translate(211.156855 168.109102)">short US session</text>
+     </g>
+    </g>
+    <g id="evprem1223c_dayssvg-xtick_3">
+     <g id="evprem1223c_dayssvg-line2d_3">
+      <g>
+       <use xlink:href="#evprem1223c_dayssvg-mcaf231f12a" x="392.537634" y="141.500703" style="fill: #5a6478; stroke: #5a6478; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="evprem1223c_dayssvg-text_3">
+      <text style="font-size: 9px; font-family: 'Inter'; fill: #5a6478" transform="translate(350.359978 157.219453)">Fri 25 to Sat 26 Dec</text>
+      <text style="font-size: 9px; font-family: 'Inter'; fill: #5a6478" transform="translate(352.628259 168.109102)">US markets closed</text>
+     </g>
+    </g>
+   </g>
+   <g id="evprem1223c_dayssvg-matplotlib.axis_2">
+    <g id="evprem1223c_dayssvg-ytick_1">
+     <g id="evprem1223c_dayssvg-line2d_4">
+      <path d="M 43.101523 141.500703 
+L 451.08 141.500703 
+" clip-path="url(#evprem1223c_dayssvg-pac6ce112b6)" style="fill: none; stroke: #e6eaf0; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="evprem1223c_dayssvg-line2d_5">
+      <defs>
+       <path id="evprem1223c_dayssvg-m1e76deed06" d="M 0 0 
+L -3.5 0 
+" style="stroke: #5a6478; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#evprem1223c_dayssvg-m1e76deed06" x="43.101523" y="141.500703" style="fill: #5a6478; stroke: #5a6478; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="evprem1223c_dayssvg-text_4">
+      <text style="font-size: 9px; font-family: 'Inter'; text-anchor: end; fill: #5a6478" x="36.101523" y="145.860078" transform="rotate(-0 36.101523 145.860078)">0</text>
+     </g>
+    </g>
+    <g id="evprem1223c_dayssvg-ytick_2">
+     <g id="evprem1223c_dayssvg-line2d_6">
+      <path d="M 43.101523 109.597821 
+L 451.08 109.597821 
+" clip-path="url(#evprem1223c_dayssvg-pac6ce112b6)" style="fill: none; stroke: #e6eaf0; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="evprem1223c_dayssvg-line2d_7">
+      <g>
+       <use xlink:href="#evprem1223c_dayssvg-m1e76deed06" x="43.101523" y="109.597821" style="fill: #5a6478; stroke: #5a6478; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="evprem1223c_dayssvg-text_5">
+      <text style="font-size: 9px; font-family: 'Inter'; text-anchor: end; fill: #5a6478" x="36.101523" y="113.957196" transform="rotate(-0 36.101523 113.957196)">20</text>
+     </g>
+    </g>
+    <g id="evprem1223c_dayssvg-ytick_3">
+     <g id="evprem1223c_dayssvg-line2d_8">
+      <path d="M 43.101523 77.694939 
+L 451.08 77.694939 
+" clip-path="url(#evprem1223c_dayssvg-pac6ce112b6)" style="fill: none; stroke: #e6eaf0; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="evprem1223c_dayssvg-line2d_9">
+      <g>
+       <use xlink:href="#evprem1223c_dayssvg-m1e76deed06" x="43.101523" y="77.694939" style="fill: #5a6478; stroke: #5a6478; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="evprem1223c_dayssvg-text_6">
+      <text style="font-size: 9px; font-family: 'Inter'; text-anchor: end; fill: #5a6478" x="36.101523" y="82.054314" transform="rotate(-0 36.101523 82.054314)">40</text>
+     </g>
+    </g>
+    <g id="evprem1223c_dayssvg-ytick_4">
+     <g id="evprem1223c_dayssvg-line2d_10">
+      <path d="M 43.101523 45.792057 
+L 451.08 45.792057 
+" clip-path="url(#evprem1223c_dayssvg-pac6ce112b6)" style="fill: none; stroke: #e6eaf0; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="evprem1223c_dayssvg-line2d_11">
+      <g>
+       <use xlink:href="#evprem1223c_dayssvg-m1e76deed06" x="43.101523" y="45.792057" style="fill: #5a6478; stroke: #5a6478; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="evprem1223c_dayssvg-text_7">
+      <text style="font-size: 9px; font-family: 'Inter'; text-anchor: end; fill: #5a6478" x="36.101523" y="50.151432" transform="rotate(-0 36.101523 50.151432)">60</text>
+     </g>
+    </g>
+    <g id="evprem1223c_dayssvg-ytick_5">
+     <g id="evprem1223c_dayssvg-line2d_12">
+      <path d="M 43.101523 13.889175 
+L 451.08 13.889175 
+" clip-path="url(#evprem1223c_dayssvg-pac6ce112b6)" style="fill: none; stroke: #e6eaf0; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="evprem1223c_dayssvg-line2d_13">
+      <g>
+       <use xlink:href="#evprem1223c_dayssvg-m1e76deed06" x="43.101523" y="13.889175" style="fill: #5a6478; stroke: #5a6478; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="evprem1223c_dayssvg-text_8">
+      <text style="font-size: 9px; font-family: 'Inter'; text-anchor: end; fill: #5a6478" x="36.101523" y="18.24855" transform="rotate(-0 36.101523 18.24855)">80</text>
+     </g>
+    </g>
+    <g id="evprem1223c_dayssvg-text_9">
+     <text style="font-size: 9px; font-family: 'Inter'; text-anchor: middle; fill: #5a6478" x="18.43875" y="76.099795" transform="rotate(-90 18.43875 76.099795)">Implied vol of that day</text>
+    </g>
+   </g>
+   <g id="evprem1223c_dayssvg-patch_3">
+    <path d="M 61.646 141.500703 
+L 141.641779 141.500703 
+L 141.641779 34.30702 
+L 61.646 34.30702 
+z
+" clip-path="url(#evprem1223c_dayssvg-pac6ce112b6)" style="fill: #3b5ba9"/>
+   </g>
+   <g id="evprem1223c_dayssvg-patch_4">
+    <path d="M 207.092872 141.500703 
+L 287.088652 141.500703 
+L 287.088652 43.080312 
+L 207.092872 43.080312 
+z
+" clip-path="url(#evprem1223c_dayssvg-pac6ce112b6)" style="fill: #b9c2d0"/>
+   </g>
+   <g id="evprem1223c_dayssvg-patch_5">
+    <path d="M 352.539744 141.500703 
+L 432.535524 141.500703 
+L 432.535524 62.381556 
+L 352.539744 62.381556 
+z
+" clip-path="url(#evprem1223c_dayssvg-pac6ce112b6)" style="fill: #b9c2d0"/>
+   </g>
+   <g id="evprem1223c_dayssvg-patch_6">
+    <path d="M 43.101523 141.500703 
+L 43.101523 10.698887 
+" style="fill: none; stroke: #b8c0cc; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="evprem1223c_dayssvg-patch_7">
+    <path d="M 43.101523 141.500703 
+L 451.08 141.500703 
+" style="fill: none; stroke: #b8c0cc; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="evprem1223c_dayssvg-text_10">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Inter'; text-anchor: middle; fill: #14203c" x="101.64389" y="30.30702" transform="rotate(-0 101.64389 30.30702)">67.2  (±3.5% a day)</text>
+   </g>
+   <g id="evprem1223c_dayssvg-text_11">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Inter'; text-anchor: middle; fill: #14203c" x="247.090762" y="39.080312" transform="rotate(-0 247.090762 39.080312)">61.7  (±3.2% a day)</text>
+   </g>
+   <g id="evprem1223c_dayssvg-text_12">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Inter'; text-anchor: middle; fill: #14203c" x="392.537634" y="58.381556" transform="rotate(-0 392.537634 58.381556)">49.6  (±2.6% a day)</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="evprem1223c_dayssvg-pac6ce112b6">
+   <rect x="43.101523" y="10.698887" width="407.978477" height="130.801816"/>
+  </clipPath>
+ </defs>
+</svg></figure><p>Options that expire soon after a known event carry extra implied volatility (IV), because one jump can decide their value. On 23 December at 08:34 UTC, five hours before the US PCE inflation report, Deribit's at-the-money ETH options were quoted at 67.2 for 24 December, 64.5 for 25 December and 59.9 for 26 December.</p><p>Each number is an average over the option's whole life. Subtract one from the next (in variance, not in volatility) and you get the price of each single day, shown in the chart.</p><p>The PCE day cost more than the day after it, and much more than Christmas Day. If 24 December is treated as an ordinary day, the report itself was priced at about ±1.4%, or ±$21 on ETH at $1,521.5. The full move priced to Thursday 08:00 UTC was ±$53 (one standard deviation).</p><div class="take"><div class="t">TAKEAWAY</div><div class="b">The event premium is the gap between one day and its neighbours, not the headline IV.</div></div><div class="srcs">Sources: Deribit ETH options metrics page (at-the-money IV by expiry), read 23 Dec 2026, 08:34 UTC; the day-by-day split is a DefiUp calculation.</div></section><section id="02-which-events-really-move-eth"><div class="sec">02 Which events really move ETH</div><h2>CPI is the first-hour event. The Fed is the 24-hour event. PCE is usually neither.</h2><figure><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="100%" viewBox="0 0 460.8 187.2" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ 
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="evprem1223c_eventssvg-figure_1">
+  <g id="evprem1223c_eventssvg-patch_1">
+   <path d="M 0 187.2 
+L 460.8 187.2 
+L 460.8 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="evprem1223c_eventssvg-axes_1">
+   <g id="evprem1223c_eventssvg-patch_2">
+    <path d="M 50.768398 160.800313 
+L 239.656074 160.800313 
+L 239.656074 24.923125 
+L 50.768398 24.923125 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="evprem1223c_eventssvg-matplotlib.axis_1">
+    <g id="evprem1223c_eventssvg-xtick_1">
+     <g id="evprem1223c_eventssvg-line2d_1">
+      <defs>
+       <path id="evprem1223c_eventssvg-m1aa27700e6" d="M 0 0 
+L 0 3.5 
+" style="stroke: #5a6478; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#evprem1223c_eventssvg-m1aa27700e6" x="73.364509" y="160.800313" style="fill: #5a6478; stroke: #5a6478; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="evprem1223c_eventssvg-text_1">
+      <text style="font-size: 8px; font-family: 'Inter'; text-anchor: middle; fill: #5a6478" x="73.364509" y="175.550313" transform="rotate(-0 73.364509 175.550313)">FOMC</text>
+     </g>
+    </g>
+    <g id="evprem1223c_eventssvg-xtick_2">
+     <g id="evprem1223c_eventssvg-line2d_2">
+      <g>
+       <use xlink:href="#evprem1223c_eventssvg-m1aa27700e6" x="109.288373" y="160.800313" style="fill: #5a6478; stroke: #5a6478; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="evprem1223c_eventssvg-text_2">
+      <text style="font-size: 8px; font-family: 'Inter'; text-anchor: middle; fill: #5a6478" x="109.288373" y="175.550313" transform="rotate(-0 109.288373 175.550313)">CPI</text>
+     </g>
+    </g>
+    <g id="evprem1223c_eventssvg-xtick_3">
+     <g id="evprem1223c_eventssvg-line2d_3">
+      <g>
+       <use xlink:href="#evprem1223c_eventssvg-m1aa27700e6" x="145.212236" y="160.800313" style="fill: #5a6478; stroke: #5a6478; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="evprem1223c_eventssvg-text_3">
+      <text style="font-size: 8px; font-family: 'Inter'; text-anchor: middle; fill: #5a6478" x="145.212236" y="175.550313" transform="rotate(-0 145.212236 175.550313)">NFP</text>
+     </g>
+    </g>
+    <g id="evprem1223c_eventssvg-xtick_4">
+     <g id="evprem1223c_eventssvg-line2d_4">
+      <g>
+       <use xlink:href="#evprem1223c_eventssvg-m1aa27700e6" x="181.1361" y="160.800313" style="fill: #5a6478; stroke: #5a6478; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="evprem1223c_eventssvg-text_4">
+      <text style="font-size: 8px; font-family: 'Inter'; text-anchor: middle; fill: #5a6478" x="181.1361" y="175.550313" transform="rotate(-0 181.1361 175.550313)">PPI</text>
+     </g>
+    </g>
+    <g id="evprem1223c_eventssvg-xtick_5">
+     <g id="evprem1223c_eventssvg-line2d_5">
+      <g>
+       <use xlink:href="#evprem1223c_eventssvg-m1aa27700e6" x="217.059964" y="160.800313" style="fill: #5a6478; stroke: #5a6478; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="evprem1223c_eventssvg-text_5">
+      <text style="font-size: 8px; font-family: 'Inter'; text-anchor: middle; fill: #5a6478" x="217.059964" y="175.550313" transform="rotate(-0 217.059964 175.550313)">PCE</text>
+     </g>
+    </g>
+   </g>
+   <g id="evprem1223c_eventssvg-matplotlib.axis_2">
+    <g id="evprem1223c_eventssvg-ytick_1">
+     <g id="evprem1223c_eventssvg-line2d_6">
+      <path d="M 50.768398 160.800313 
+L 239.656074 160.800313 
+" clip-path="url(#evprem1223c_eventssvg-p0a509b9b2a)" style="fill: none; stroke: #e6eaf0; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="evprem1223c_eventssvg-line2d_7">
+      <defs>
+       <path id="evprem1223c_eventssvg-m32ae8fb3b1" d="M 0 0 
+L -3.5 0 
+" style="stroke: #5a6478; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#evprem1223c_eventssvg-m32ae8fb3b1" x="50.768398" y="160.800313" style="fill: #5a6478; stroke: #5a6478; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="evprem1223c_eventssvg-text_6">
+      <text style="font-size: 9px; font-family: 'Inter'; text-anchor: end; fill: #5a6478" x="43.768398" y="165.159688" transform="rotate(-0 43.768398 165.159688)">0.0</text>
+     </g>
+    </g>
+    <g id="evprem1223c_eventssvg-ytick_2">
+     <g id="evprem1223c_eventssvg-line2d_8">
+      <path d="M 50.768398 125.415628 
+L 239.656074 125.415628 
+" clip-path="url(#evprem1223c_eventssvg-p0a509b9b2a)" style="fill: none; stroke: #e6eaf0; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="evprem1223c_eventssvg-line2d_9">
+      <g>
+       <use xlink:href="#evprem1223c_eventssvg-m32ae8fb3b1" x="50.768398" y="125.415628" style="fill: #5a6478; stroke: #5a6478; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="evprem1223c_eventssvg-text_7">
+      <text style="font-size: 9px; font-family: 'Inter'; text-anchor: end; fill: #5a6478" x="43.768398" y="129.775003" transform="rotate(-0 43.768398 129.775003)">0.5</text>
+     </g>
+    </g>
+    <g id="evprem1223c_eventssvg-ytick_3">
+     <g id="evprem1223c_eventssvg-line2d_10">
+      <path d="M 50.768398 90.030944 
+L 239.656074 90.030944 
+" clip-path="url(#evprem1223c_eventssvg-p0a509b9b2a)" style="fill: none; stroke: #e6eaf0; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="evprem1223c_eventssvg-line2d_11">
+      <g>
+       <use xlink:href="#evprem1223c_eventssvg-m32ae8fb3b1" x="50.768398" y="90.030944" style="fill: #5a6478; stroke: #5a6478; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="evprem1223c_eventssvg-text_8">
+      <text style="font-size: 9px; font-family: 'Inter'; text-anchor: end; fill: #5a6478" x="43.768398" y="94.390319" transform="rotate(-0 43.768398 94.390319)">1.0</text>
+     </g>
+    </g>
+    <g id="evprem1223c_eventssvg-ytick_4">
+     <g id="evprem1223c_eventssvg-line2d_12">
+      <path d="M 50.768398 54.64626 
+L 239.656074 54.64626 
+" clip-path="url(#evprem1223c_eventssvg-p0a509b9b2a)" style="fill: none; stroke: #e6eaf0; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="evprem1223c_eventssvg-line2d_13">
+      <g>
+       <use xlink:href="#evprem1223c_eventssvg-m32ae8fb3b1" x="50.768398" y="54.64626" style="fill: #5a6478; stroke: #5a6478; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="evprem1223c_eventssvg-text_9">
+      <text style="font-size: 9px; font-family: 'Inter'; text-anchor: end; fill: #5a6478" x="43.768398" y="59.005635" transform="rotate(-0 43.768398 59.005635)">1.5</text>
+     </g>
+    </g>
+    <g id="evprem1223c_eventssvg-text_10">
+     <text style="font-size: 9px; font-family: 'Inter'; text-anchor: middle; fill: #5a6478" x="24.103125" y="92.861719" transform="rotate(-90 24.103125 92.861719)">Median move, %</text>
+    </g>
+   </g>
+   <g id="evprem1223c_eventssvg-patch_3">
+    <path d="M 59.354202 160.800313 
+L 73.00527 160.800313 
+L 73.00527 104.184818 
+L 59.354202 104.184818 
+z
+" clip-path="url(#evprem1223c_eventssvg-p0a509b9b2a)" style="fill: #3b5ba9"/>
+   </g>
+   <g id="evprem1223c_eventssvg-patch_4">
+    <path d="M 95.278066 160.800313 
+L 108.929134 160.800313 
+L 108.929134 54.64626 
+L 95.278066 54.64626 
+z
+" clip-path="url(#evprem1223c_eventssvg-p0a509b9b2a)" style="fill: #3b5ba9"/>
+   </g>
+   <g id="evprem1223c_eventssvg-patch_5">
+    <path d="M 131.201929 160.800313 
+L 144.852998 160.800313 
+L 144.852998 125.415628 
+L 131.201929 125.415628 
+z
+" clip-path="url(#evprem1223c_eventssvg-p0a509b9b2a)" style="fill: #3b5ba9"/>
+   </g>
+   <g id="evprem1223c_eventssvg-patch_6">
+    <path d="M 167.125793 160.800313 
+L 180.776861 160.800313 
+L 180.776861 132.492565 
+L 167.125793 132.492565 
+z
+" clip-path="url(#evprem1223c_eventssvg-p0a509b9b2a)" style="fill: #3b5ba9"/>
+   </g>
+   <g id="evprem1223c_eventssvg-patch_7">
+    <path d="M 203.049657 160.800313 
+L 216.700725 160.800313 
+L 216.700725 139.569502 
+L 203.049657 139.569502 
+z
+" clip-path="url(#evprem1223c_eventssvg-p0a509b9b2a)" style="fill: #3b5ba9"/>
+   </g>
+   <g id="evprem1223c_eventssvg-patch_8">
+    <path d="M 73.723747 160.800313 
+L 87.374816 160.800313 
+L 87.374816 139.569502 
+L 73.723747 139.569502 
+z
+" clip-path="url(#evprem1223c_eventssvg-p0a509b9b2a)" style="fill: #b9c2d0"/>
+   </g>
+   <g id="evprem1223c_eventssvg-patch_9">
+    <path d="M 109.647611 160.800313 
+L 123.298679 160.800313 
+L 123.298679 132.492565 
+L 109.647611 132.492565 
+z
+" clip-path="url(#evprem1223c_eventssvg-p0a509b9b2a)" style="fill: #b9c2d0"/>
+   </g>
+   <g id="evprem1223c_eventssvg-patch_10">
+    <path d="M 145.571475 160.800313 
+L 159.222543 160.800313 
+L 159.222543 125.415628 
+L 145.571475 125.415628 
+z
+" clip-path="url(#evprem1223c_eventssvg-p0a509b9b2a)" style="fill: #b9c2d0"/>
+   </g>
+   <g id="evprem1223c_eventssvg-patch_11">
+    <path d="M 181.495339 160.800313 
+L 195.146407 160.800313 
+L 195.146407 132.492565 
+L 181.495339 132.492565 
+z
+" clip-path="url(#evprem1223c_eventssvg-p0a509b9b2a)" style="fill: #b9c2d0"/>
+   </g>
+   <g id="evprem1223c_eventssvg-patch_12">
+    <path d="M 217.419203 160.800313 
+L 231.070271 160.800313 
+L 231.070271 125.415628 
+L 217.419203 125.415628 
+z
+" clip-path="url(#evprem1223c_eventssvg-p0a509b9b2a)" style="fill: #b9c2d0"/>
+   </g>
+   <g id="evprem1223c_eventssvg-patch_13">
+    <path d="M 50.768398 160.800313 
+L 50.768398 24.923125 
+" style="fill: none; stroke: #b8c0cc; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="evprem1223c_eventssvg-patch_14">
+    <path d="M 50.768398 160.800313 
+L 239.656074 160.800313 
+" style="fill: none; stroke: #b8c0cc; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="evprem1223c_eventssvg-text_11">
+    <text style="font-size: 7px; font-family: 'Inter'; text-anchor: middle; fill: #14203c" x="66.179736" y="102.184818" transform="rotate(-0 66.179736 102.184818)">0.8</text>
+   </g>
+   <g id="evprem1223c_eventssvg-text_12">
+    <text style="font-size: 7px; font-family: 'Inter'; text-anchor: middle; fill: #14203c" x="102.1036" y="52.64626" transform="rotate(-0 102.1036 52.64626)">1.5</text>
+   </g>
+   <g id="evprem1223c_eventssvg-text_13">
+    <text style="font-size: 7px; font-family: 'Inter'; text-anchor: middle; fill: #14203c" x="138.027464" y="123.415628" transform="rotate(-0 138.027464 123.415628)">0.5</text>
+   </g>
+   <g id="evprem1223c_eventssvg-text_14">
+    <text style="font-size: 7px; font-family: 'Inter'; text-anchor: middle; fill: #14203c" x="173.951327" y="130.492565" transform="rotate(-0 173.951327 130.492565)">0.4</text>
+   </g>
+   <g id="evprem1223c_eventssvg-text_15">
+    <text style="font-size: 7px; font-family: 'Inter'; text-anchor: middle; fill: #14203c" x="209.875191" y="137.569502" transform="rotate(-0 209.875191 137.569502)">0.3</text>
+   </g>
+   <g id="evprem1223c_eventssvg-text_16">
+    <text style="font-size: 7px; font-family: 'Inter'; text-anchor: middle; fill: #14203c" x="80.549282" y="137.569502" transform="rotate(-0 80.549282 137.569502)">0.3</text>
+   </g>
+   <g id="evprem1223c_eventssvg-text_17">
+    <text style="font-size: 7px; font-family: 'Inter'; text-anchor: middle; fill: #14203c" x="116.473145" y="130.492565" transform="rotate(-0 116.473145 130.492565)">0.4</text>
+   </g>
+   <g id="evprem1223c_eventssvg-text_18">
+    <text style="font-size: 7px; font-family: 'Inter'; text-anchor: middle; fill: #14203c" x="152.397009" y="123.415628" transform="rotate(-0 152.397009 123.415628)">0.5</text>
+   </g>
+   <g id="evprem1223c_eventssvg-text_19">
+    <text style="font-size: 7px; font-family: 'Inter'; text-anchor: middle; fill: #14203c" x="188.320873" y="130.492565" transform="rotate(-0 188.320873 130.492565)">0.4</text>
+   </g>
+   <g id="evprem1223c_eventssvg-text_20">
+    <text style="font-size: 7px; font-family: 'Inter'; text-anchor: middle; fill: #14203c" x="224.244737" y="123.415628" transform="rotate(-0 224.244737 123.415628)">0.5</text>
+   </g>
+   <g id="evprem1223c_eventssvg-text_21">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'Inter'; text-anchor: start; fill: #14203c" x="50.768398" y="18.923125" transform="rotate(-0 50.768398 18.923125)">First hour after the release</text>
+   </g>
+  </g>
+  <g id="evprem1223c_eventssvg-axes_2">
+   <g id="evprem1223c_eventssvg-patch_15">
+    <path d="M 262.192324 160.800313 
+L 451.08 160.800313 
+L 451.08 24.923125 
+L 262.192324 24.923125 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="evprem1223c_eventssvg-matplotlib.axis_3">
+    <g id="evprem1223c_eventssvg-xtick_6">
+     <g id="evprem1223c_eventssvg-line2d_14">
+      <g>
+       <use xlink:href="#evprem1223c_eventssvg-m1aa27700e6" x="284.788435" y="160.800313" style="fill: #5a6478; stroke: #5a6478; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="evprem1223c_eventssvg-text_22">
+      <text style="font-size: 8px; font-family: 'Inter'; text-anchor: middle; fill: #5a6478" x="284.788435" y="175.550313" transform="rotate(-0 284.788435 175.550313)">FOMC</text>
+     </g>
+    </g>
+    <g id="evprem1223c_eventssvg-xtick_7">
+     <g id="evprem1223c_eventssvg-line2d_15">
+      <g>
+       <use xlink:href="#evprem1223c_eventssvg-m1aa27700e6" x="320.712298" y="160.800313" style="fill: #5a6478; stroke: #5a6478; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="evprem1223c_eventssvg-text_23">
+      <text style="font-size: 8px; font-family: 'Inter'; text-anchor: middle; fill: #5a6478" x="320.712298" y="175.550313" transform="rotate(-0 320.712298 175.550313)">CPI</text>
+     </g>
+    </g>
+    <g id="evprem1223c_eventssvg-xtick_8">
+     <g id="evprem1223c_eventssvg-line2d_16">
+      <g>
+       <use xlink:href="#evprem1223c_eventssvg-m1aa27700e6" x="356.636162" y="160.800313" style="fill: #5a6478; stroke: #5a6478; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="evprem1223c_eventssvg-text_24">
+      <text style="font-size: 8px; font-family: 'Inter'; text-anchor: middle; fill: #5a6478" x="356.636162" y="175.550313" transform="rotate(-0 356.636162 175.550313)">NFP</text>
+     </g>
+    </g>
+    <g id="evprem1223c_eventssvg-xtick_9">
+     <g id="evprem1223c_eventssvg-line2d_17">
+      <g>
+       <use xlink:href="#evprem1223c_eventssvg-m1aa27700e6" x="392.560026" y="160.800313" style="fill: #5a6478; stroke: #5a6478; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="evprem1223c_eventssvg-text_25">
+      <text style="font-size: 8px; font-family: 'Inter'; text-anchor: middle; fill: #5a6478" x="392.560026" y="175.550313" transform="rotate(-0 392.560026 175.550313)">PPI</text>
+     </g>
+    </g>
+    <g id="evprem1223c_eventssvg-xtick_10">
+     <g id="evprem1223c_eventssvg-line2d_18">
+      <g>
+       <use xlink:href="#evprem1223c_eventssvg-m1aa27700e6" x="428.48389" y="160.800313" style="fill: #5a6478; stroke: #5a6478; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="evprem1223c_eventssvg-text_26">
+      <text style="font-size: 8px; font-family: 'Inter'; text-anchor: middle; fill: #5a6478" x="428.48389" y="175.550313" transform="rotate(-0 428.48389 175.550313)">PCE</text>
+     </g>
+    </g>
+   </g>
+   <g id="evprem1223c_eventssvg-matplotlib.axis_4">
+    <g id="evprem1223c_eventssvg-ytick_5">
+     <g id="evprem1223c_eventssvg-line2d_19">
+      <path d="M 262.192324 160.800313 
+L 451.08 160.800313 
+" clip-path="url(#evprem1223c_eventssvg-pe21157be40)" style="fill: none; stroke: #e6eaf0; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="evprem1223c_eventssvg-line2d_20">
+      <g>
+       <use xlink:href="#evprem1223c_eventssvg-m32ae8fb3b1" x="262.192324" y="160.800313" style="fill: #5a6478; stroke: #5a6478; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="evprem1223c_eventssvg-text_27">
+      <text style="font-size: 9px; font-family: 'Inter'; text-anchor: end; fill: #5a6478" x="255.192324" y="165.159688" transform="rotate(-0 255.192324 165.159688)">0</text>
+     </g>
+    </g>
+    <g id="evprem1223c_eventssvg-ytick_6">
+     <g id="evprem1223c_eventssvg-line2d_21">
+      <path d="M 262.192324 132.865035 
+L 451.08 132.865035 
+" clip-path="url(#evprem1223c_eventssvg-pe21157be40)" style="fill: none; stroke: #e6eaf0; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="evprem1223c_eventssvg-line2d_22">
+      <g>
+       <use xlink:href="#evprem1223c_eventssvg-m32ae8fb3b1" x="262.192324" y="132.865035" style="fill: #5a6478; stroke: #5a6478; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="evprem1223c_eventssvg-text_28">
+      <text style="font-size: 9px; font-family: 'Inter'; text-anchor: end; fill: #5a6478" x="255.192324" y="137.22441" transform="rotate(-0 255.192324 137.22441)">1</text>
+     </g>
+    </g>
+    <g id="evprem1223c_eventssvg-ytick_7">
+     <g id="evprem1223c_eventssvg-line2d_23">
+      <path d="M 262.192324 104.929758 
+L 451.08 104.929758 
+" clip-path="url(#evprem1223c_eventssvg-pe21157be40)" style="fill: none; stroke: #e6eaf0; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="evprem1223c_eventssvg-line2d_24">
+      <g>
+       <use xlink:href="#evprem1223c_eventssvg-m32ae8fb3b1" x="262.192324" y="104.929758" style="fill: #5a6478; stroke: #5a6478; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="evprem1223c_eventssvg-text_29">
+      <text style="font-size: 9px; font-family: 'Inter'; text-anchor: end; fill: #5a6478" x="255.192324" y="109.289133" transform="rotate(-0 255.192324 109.289133)">2</text>
+     </g>
+    </g>
+    <g id="evprem1223c_eventssvg-ytick_8">
+     <g id="evprem1223c_eventssvg-line2d_25">
+      <path d="M 262.192324 76.994481 
+L 451.08 76.994481 
+" clip-path="url(#evprem1223c_eventssvg-pe21157be40)" style="fill: none; stroke: #e6eaf0; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="evprem1223c_eventssvg-line2d_26">
+      <g>
+       <use xlink:href="#evprem1223c_eventssvg-m32ae8fb3b1" x="262.192324" y="76.994481" style="fill: #5a6478; stroke: #5a6478; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="evprem1223c_eventssvg-text_30">
+      <text style="font-size: 9px; font-family: 'Inter'; text-anchor: end; fill: #5a6478" x="255.192324" y="81.353856" transform="rotate(-0 255.192324 81.353856)">3</text>
+     </g>
+    </g>
+    <g id="evprem1223c_eventssvg-ytick_9">
+     <g id="evprem1223c_eventssvg-line2d_27">
+      <path d="M 262.192324 49.059204 
+L 451.08 49.059204 
+" clip-path="url(#evprem1223c_eventssvg-pe21157be40)" style="fill: none; stroke: #e6eaf0; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="evprem1223c_eventssvg-line2d_28">
+      <g>
+       <use xlink:href="#evprem1223c_eventssvg-m32ae8fb3b1" x="262.192324" y="49.059204" style="fill: #5a6478; stroke: #5a6478; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="evprem1223c_eventssvg-text_31">
+      <text style="font-size: 9px; font-family: 'Inter'; text-anchor: end; fill: #5a6478" x="255.192324" y="53.418579" transform="rotate(-0 255.192324 53.418579)">4</text>
+     </g>
+    </g>
+   </g>
+   <g id="evprem1223c_eventssvg-patch_16">
+    <path d="M 270.778128 160.800313 
+L 284.429196 160.800313 
+L 284.429196 54.64626 
+L 270.778128 54.64626 
+z
+" clip-path="url(#evprem1223c_eventssvg-pe21157be40)" style="fill: #3b5ba9"/>
+   </g>
+   <g id="evprem1223c_eventssvg-patch_17">
+    <path d="M 306.701991 160.800313 
+L 320.35306 160.800313 
+L 320.35306 104.929758 
+L 306.701991 104.929758 
+z
+" clip-path="url(#evprem1223c_eventssvg-pe21157be40)" style="fill: #3b5ba9"/>
+   </g>
+   <g id="evprem1223c_eventssvg-patch_18">
+    <path d="M 342.625855 160.800313 
+L 356.276923 160.800313 
+L 356.276923 116.103869 
+L 342.625855 116.103869 
+z
+" clip-path="url(#evprem1223c_eventssvg-pe21157be40)" style="fill: #3b5ba9"/>
+   </g>
+   <g id="evprem1223c_eventssvg-patch_19">
+    <path d="M 378.549719 160.800313 
+L 392.200787 160.800313 
+L 392.200787 104.929758 
+L 378.549719 104.929758 
+z
+" clip-path="url(#evprem1223c_eventssvg-pe21157be40)" style="fill: #3b5ba9"/>
+   </g>
+   <g id="evprem1223c_eventssvg-patch_20">
+    <path d="M 414.473583 160.800313 
+L 428.124651 160.800313 
+L 428.124651 116.103869 
+L 414.473583 116.103869 
+z
+" clip-path="url(#evprem1223c_eventssvg-pe21157be40)" style="fill: #3b5ba9"/>
+   </g>
+   <g id="evprem1223c_eventssvg-patch_21">
+    <path d="M 285.147673 160.800313 
+L 298.798741 160.800313 
+L 298.798741 88.168592 
+L 285.147673 88.168592 
+z
+" clip-path="url(#evprem1223c_eventssvg-pe21157be40)" style="fill: #b9c2d0"/>
+   </g>
+   <g id="evprem1223c_eventssvg-patch_22">
+    <path d="M 321.071537 160.800313 
+L 334.722605 160.800313 
+L 334.722605 107.723286 
+L 321.071537 107.723286 
+z
+" clip-path="url(#evprem1223c_eventssvg-pe21157be40)" style="fill: #b9c2d0"/>
+   </g>
+   <g id="evprem1223c_eventssvg-patch_23">
+    <path d="M 356.995401 160.800313 
+L 370.646469 160.800313 
+L 370.646469 107.723286 
+L 356.995401 107.723286 
+z
+" clip-path="url(#evprem1223c_eventssvg-pe21157be40)" style="fill: #b9c2d0"/>
+   </g>
+   <g id="evprem1223c_eventssvg-patch_24">
+    <path d="M 392.919265 160.800313 
+L 406.570333 160.800313 
+L 406.570333 107.723286 
+L 392.919265 107.723286 
+z
+" clip-path="url(#evprem1223c_eventssvg-pe21157be40)" style="fill: #b9c2d0"/>
+   </g>
+   <g id="evprem1223c_eventssvg-patch_25">
+    <path d="M 428.843128 160.800313 
+L 442.494197 160.800313 
+L 442.494197 107.723286 
+L 428.843128 107.723286 
+z
+" clip-path="url(#evprem1223c_eventssvg-pe21157be40)" style="fill: #b9c2d0"/>
+   </g>
+   <g id="evprem1223c_eventssvg-patch_26">
+    <path d="M 262.192324 160.800313 
+L 262.192324 24.923125 
+" style="fill: none; stroke: #b8c0cc; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="evprem1223c_eventssvg-patch_27">
+    <path d="M 262.192324 160.800313 
+L 451.08 160.800313 
+" style="fill: none; stroke: #b8c0cc; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="evprem1223c_eventssvg-text_32">
+    <text style="font-size: 7px; font-family: 'Inter'; text-anchor: middle; fill: #14203c" x="277.603662" y="52.64626" transform="rotate(-0 277.603662 52.64626)">3.8</text>
+   </g>
+   <g id="evprem1223c_eventssvg-text_33">
+    <text style="font-size: 7px; font-family: 'Inter'; text-anchor: middle; fill: #14203c" x="313.527526" y="102.929758" transform="rotate(-0 313.527526 102.929758)">2.0</text>
+   </g>
+   <g id="evprem1223c_eventssvg-text_34">
+    <text style="font-size: 7px; font-family: 'Inter'; text-anchor: middle; fill: #14203c" x="349.451389" y="114.103869" transform="rotate(-0 349.451389 114.103869)">1.6</text>
+   </g>
+   <g id="evprem1223c_eventssvg-text_35">
+    <text style="font-size: 7px; font-family: 'Inter'; text-anchor: middle; fill: #14203c" x="385.375253" y="102.929758" transform="rotate(-0 385.375253 102.929758)">2.0</text>
+   </g>
+   <g id="evprem1223c_eventssvg-text_36">
+    <text style="font-size: 7px; font-family: 'Inter'; text-anchor: middle; fill: #14203c" x="421.299117" y="114.103869" transform="rotate(-0 421.299117 114.103869)">1.6</text>
+   </g>
+   <g id="evprem1223c_eventssvg-text_37">
+    <text style="font-size: 7px; font-family: 'Inter'; text-anchor: middle; fill: #14203c" x="291.973207" y="86.168592" transform="rotate(-0 291.973207 86.168592)">2.6</text>
+   </g>
+   <g id="evprem1223c_eventssvg-text_38">
+    <text style="font-size: 7px; font-family: 'Inter'; text-anchor: middle; fill: #14203c" x="327.897071" y="105.723286" transform="rotate(-0 327.897071 105.723286)">1.9</text>
+   </g>
+   <g id="evprem1223c_eventssvg-text_39">
+    <text style="font-size: 7px; font-family: 'Inter'; text-anchor: middle; fill: #14203c" x="363.820935" y="105.723286" transform="rotate(-0 363.820935 105.723286)">1.9</text>
+   </g>
+   <g id="evprem1223c_eventssvg-text_40">
+    <text style="font-size: 7px; font-family: 'Inter'; text-anchor: middle; fill: #14203c" x="399.744799" y="105.723286" transform="rotate(-0 399.744799 105.723286)">1.9</text>
+   </g>
+   <g id="evprem1223c_eventssvg-text_41">
+    <text style="font-size: 7px; font-family: 'Inter'; text-anchor: middle; fill: #14203c" x="435.668662" y="105.723286" transform="rotate(-0 435.668662 105.723286)">1.9</text>
+   </g>
+   <g id="evprem1223c_eventssvg-text_42">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'Inter'; text-anchor: start; fill: #14203c" x="262.192324" y="18.923125" transform="rotate(-0 262.192324 18.923125)">First 24 hours</text>
+   </g>
+   <g id="evprem1223c_eventssvg-legend_1">
+    <g id="evprem1223c_eventssvg-patch_28">
+     <path d="M 372.77625 39.873125 
+L 388.77625 39.873125 
+L 388.77625 34.273125 
+L 372.77625 34.273125 
+z
+" style="fill: #3b5ba9; stroke: #3b5ba9; stroke-linejoin: miter"/>
+    </g>
+    <g id="evprem1223c_eventssvg-text_43">
+     <text style="font-size: 8px; font-family: 'Inter'; text-anchor: start" x="395.17625" y="39.873125" transform="rotate(-0 395.17625 39.873125)">Event day</text>
+    </g>
+    <g id="evprem1223c_eventssvg-patch_29">
+     <path d="M 372.77625 53.552813 
+L 388.77625 53.552813 
+L 388.77625 47.952813 
+L 372.77625 47.952813 
+z
+" style="fill: #b9c2d0; stroke: #b9c2d0; stroke-linejoin: miter"/>
+    </g>
+    <g id="evprem1223c_eventssvg-text_44">
+     <text style="font-size: 8px; font-family: 'Inter'; text-anchor: start" x="395.17625" y="53.552813" transform="rotate(-0 395.17625 53.552813)">Ordinary day</text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="evprem1223c_eventssvg-p0a509b9b2a">
+   <rect x="50.768398" y="24.923125" width="188.887676" height="135.877187"/>
+  </clipPath>
+  <clipPath id="evprem1223c_eventssvg-pe21157be40">
+   <rect x="262.192324" y="24.923125" width="188.887676" height="135.877187"/>
+  </clipPath>
+ </defs>
+</svg></figure><p>The bars show the median size of ETH's move, up or down, in percent, against ordinary days with the same weekday and hour. January 2024 to mid-December 2026: 24 Fed decisions and 35 releases each of CPI, jobs (NFP), PPI and PCE.</p><p>CPI moved ETH 1.5% in the first hour, almost four times an ordinary hour, but over 24 hours it was close to a normal day. Fed decisions moved it 3.8% in 24 hours against 2.6% normally. PCE days were quieter than ordinary days in both windows. Much of PCE can be estimated from CPI and PPI, which come out earlier.</p><p>Medians hide the tail. One PCE day in ten moved ETH about 4.5% or more, and one Fed day in ten about 7.3% or more.</p><div class="take"><div class="t">TAKEAWAY</div><div class="b">"Big event" is not one category. Ask which event, and over which window.</div></div><div class="srcs">Sources: ETH price at release time, three events rechecked against Coinbase minute data; release calendars: ALFRED/FRED, Federal Reserve. 13 of the 35 PCE releases came together with GDP. DefiUp calculation.</div></section><section id="03-what-happens-to-implied-volatility"><div class="sec">03 What happens to implied volatility</div><h2>After the news, volatility usually slips. Not always.</h2><div class="tw"><table><tr><th class="">DVOL, 24 hours after the event</th><th class="v">Median change, points</th><th class="v">Share of events with a fall</th></tr><tr><td class="">Fed decision</td><td class="v neg">−1.4</td><td class="v">62%</td></tr><tr><td class="">PCE</td><td class="v neg">−0.8</td><td class="v">63%</td></tr><tr><td class="">Jobs (NFP)</td><td class="v neg">−0.5</td><td class="v">60%</td></tr><tr><td class="">CPI</td><td class="v neg">−0.2</td><td class="v">60%</td></tr><tr><td class="">PPI</td><td class="v neg">−0.2</td><td class="v">51%</td></tr><tr><td class="">Ordinary day</td><td class="v neg">−0.2</td><td class="v">about 55%</td></tr></table></div><p>The popular rule says "IV gets crushed after the event". In DVOL, a 30-day index, the effect is clearest for the Fed and, more weakly, PCE. A 30-day option barely notices one day.</p><p>The crush lives in the shortest expiries. On 23 December the 25 December IV fell from 64.5 in the morning to 61.4 at 14:45 UTC, about 75 minutes after the PCE report. Over the same hours DVOL went up, from 71.8 to 72.9, as ETH fell. So one report did two things at once: it removed the event premium from the front expiry, and the falling price lifted the 30-day index.</p><div class="take"><div class="t">TAKEAWAY</div><div class="b">If you trade the event premium, look at the expiry that contains the event. DVOL is the wrong thermometer.</div></div><div class="srcs">Sources: Deribit DVOL around each release, January 2024 to mid-December 2026 (same events as section 02); Deribit ETH options metrics page, 23 Dec 2026, 08:34 and 14:45 UTC. DefiUp calculation.</div></section><section id="04-right-about-the-move-still-losing"><div class="sec">04 Right about the move, still losing</div><h2>ETH moved 2%. The straddle buyer still lost.</h2><div class="tw"><table><tr><th class="">1,520 straddle, model value per 1 ETH</th><th class="v">Dollars</th></tr><tr><td class="">Paid at 08:34 UTC (IV 64.5)</td><td class="v">$57.6</td></tr><tr><td class="">Gain from the price move</td><td class="v pos">+$4.0</td></tr><tr><td class="">Loss from six hours of time</td><td class="v neg">−$3.5</td></tr><tr><td class="">Loss from lower IV (61.4)</td><td class="v neg">−$2.3</td></tr><tr><td class="">Value at 14:45 UTC</td><td class="v">$55.8</td></tr><tr><td class="">Result</td><td class="v neg">−3%</td></tr><tr><td class="">Result if ETH had not moved</td><td class="v neg">−11%</td></tr></table></div><p>A straddle is one call and one put at the same strike: it profits from a move in either direction. Take the 1,520 strike for 25 December, bought in the morning before PCE and valued again at 14:45 UTC, with ETH down from $1,521.5 to $1,491.</p><div class="two"><div><h3>If you buy the event</h3><ul><li>The move must beat time and falling IV together, not only happen.</li><li>At expiry this straddle needs ETH below $1,462 or above $1,578.</li><li>The most you can lose is the premium.</li></ul></div><div><h3>If you sell the event</h3><ul><li>You win on most quiet days and pay on the rare one.</li><li>A day like 5 December (−14.8%) would cost about $224 at expiry against $58 collected.</li><li>Size for that day, not for the median.</li></ul></div></div><div class="take"><div class="t">TAKEAWAY</div><div class="b">Being right about the move is not enough. The move has to be bigger than what you paid for it.</div></div><div class="srcs">Sources: Deribit index and at-the-money IV, 23 Dec 2026, 08:34 and 14:45 UTC. Black-76 model values before fees and bid-ask spread, not traded prices; each value uses the at-the-money IV of that moment. DefiUp calculation.</div></section><section id="05-a-five-point-checklist"><div class="sec">05 A five-point checklist</div><h2>Before you trade an event.</h2><ol><li><b>Isolate the day.</b> Compare the expiry that contains the event with the next one, and take the variance difference.</li><li><b>Turn it into dollars.</b> IV ÷ 19.1 gives the daily move in percent. An IV of 67 means about ±3.5% a day.</li><li><b>Compare with the right history.</b> Use the same event and the same window: CPI for the first hour, the Fed for 24 hours.</li><li><b>Price the exit.</b> Work out what the position is worth if IV returns to its neighbours and the price does not move.</li><li><b>Respect the tail.</b> A quiet median says nothing about the worst day. Decide the loss you accept before the release.</li></ol><p>Limits of this note: 24 to 35 events per type is a small sample, and most of them come from calmer markets than December 2026. The example is one day and one strike. It shows how the pieces work. It is not a trading rule.</p><div class="q">Question for options traders: do you close event trades right after the release, or hold them to expiry?</div><div class="srcs">Sources: Next dates: Deribit quarterly expiry, 25 December 2026, 08:00 UTC; Federal Reserve decision, 27 January 2027.</div></section>
+<div class="dlbox"><div><b>The full 6-page note</b><div class="disc">Charts, tables and sources, as a PDF.</div></div><a class="btn" href="../DefiUp_Options_Risk_Explained_02_Event_Premium.pdf">Download PDF</a></div>
+<div class="share">Share: <a href="https://x.com/intent/tweet?url=https://defiup.github.io/research/2026-12-23-event-premium/&text=What%20does%20one%20day%20of%20risk%20cost?">X</a><a href="https://t.me/share/url?url=https://defiup.github.io/research/2026-12-23-event-premium/">Telegram</a></div>
+<p class="disc">Analysis, not investment advice. Figures as of the times stated in each section. Set in the common layout on 27 December 2026. The numbers are the ones first published.</p>
 </article></div>
 <footer class="site"><div class="wrap"><div class="cols">
 <div><a class="logo" href="../../"><span class="chip"><img src="../../assets/icon.png" alt=""></span><span>DefiUp<small>RESEARCH</small></span></a>
@@ -32,4 +799,4 @@
 <div><h4>Explore</h4><a href="../../daily/">Daily notes</a><a href="../../reports/">Weekly reports</a><a href="../../research/">Research notes</a><a href="../../track-record/">Track record</a><a href="../../about/">About</a></div>
 <div><h4>Contact</h4><div class="soc"><a class="i-mail" href="mailto:defiupmail@gmail.com" title="Email: defiupmail@gmail.com" aria-label="Email: defiupmail@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h20a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm10 9.2L2.6 6.6v1.9L12 15.1l9.4-6.6V6.6z"/></svg></a><a class="i-telegram" href="https://t.me/defiupchannel" title="Telegram" aria-label="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a><a class="i-x" href="https://x.com/DefiUpX" title="X" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg></a><a class="i-instagram" href="https://www.instagram.com/defiup/" title="Instagram" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a><a class="i-youtube" href="https://www.youtube.com/@defiup" title="YouTube" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a><a class="i-substack" href="https://defiup.substack.com" title="Substack" aria-label="Substack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg></a><a class="i-tradingview" href="https://www.tradingview.com/u/defiup/" title="TradingView" aria-label="TradingView"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.8654 8.2789c0 1.3541-1.0978 2.4519-2.452 2.4519-1.354 0-2.4519-1.0978-2.4519-2.452 0-1.354 1.0978-2.4518 2.452-2.4518 1.3541 0 2.4519 1.0977 2.4519 2.4519zM9.75 6H0v4.9038h4.8462v7.2692H9.75Zm8.5962 0H24l-5.1058 12.173h-5.6538z"/></svg></a><a class="i-coinmarketcap" href="https://coinmarketcap.com/community/profile/defiup/" title="CoinMarketCap" aria-label="CoinMarketCap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.738 14.341c-.419.265-.912.298-1.286.087-.476-.27-.738-.898-.738-1.774v-2.618c0-1.264-.5-2.164-1.336-2.407-1.416-.413-2.482 1.32-2.882 1.972l-2.498 4.05v-4.95c-.028-1.14-.398-1.821-1.1-2.027-.466-.135-1.161-.081-1.837.953l-5.597 8.987A9.875 9.875 0 0 1 2.326 12c0-5.414 4.339-9.818 9.672-9.818 5.332 0 9.67 4.404 9.67 9.818.004.018.002.034.003.053.05 1.049-.29 1.883-.933 2.29zm3.08-2.34-.001-.055C23.787 5.353 18.497 0 11.997 0 5.48 0 .177 5.383.177 12c0 6.616 5.303 12 11.82 12 2.991 0 5.846-1.137 8.037-3.2.435-.41.46-1.1.057-1.541a1.064 1.064 0 0 0-1.519-.059 9.56 9.56 0 0 1-6.574 2.618c-2.856 0-5.425-1.263-7.197-3.268l5.048-8.105v3.737c0 1.794.696 2.374 1.28 2.544.584.17 1.476.054 2.413-1.468.998-1.614 2.025-3.297 3.023-4.88v2.276c0 1.678.672 3.02 1.843 3.68 1.056.597 2.384.543 3.465-.14 1.312-.828 2.018-2.354 1.944-4.193z"/></svg></a></div></div>
 </div><div class="legal">© 2026 DefiUp Research. Analysis, not investment advice. Nothing on this site is an offer or a recommendation to buy or sell any asset.</div></div></footer>
-<script src="../../assets/site.js?v=749e7fbd"></script></body></html>
+<script src="../../assets/site.js?v=e62aaadf"></script></body></html>

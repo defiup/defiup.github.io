@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" data-build="7d49eab052"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Are ETH options cheap? One day says yes | DefiUp Research</title><meta name="description" content="Implied against realized volatility, and why a single crash day can make options look cheap for a month.">
-<meta property="og:title" content="Are ETH options cheap? One day says yes | DefiUp Research"><meta property="og:description" content="Implied against realized volatility, and why a single crash day can make options look cheap for a month.">
-<meta property="og:image" content="https://defiup.github.io/assets/img/docs/ivhv1219_thumb.jpg"><meta property="og:url" content="https://defiup.github.io/research/2026-12-19-eth-options-iv-vs-hv/"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="../../assets/favicon.png"><link rel="stylesheet" href="../../assets/site.css?v=749e7fbd"></head>
+<html lang="en" data-build="9142fc8bb2"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Are ETH options cheap? One day says yes | DefiUp Options Risk, Explained · No. 1</title><meta name="description" content="Implied against realized volatility, and why a single crash day can make options look cheap for a month.">
+<meta property="og:title" content="Are ETH options cheap? One day says yes | DefiUp Options Risk, Explained · No. 1"><meta property="og:description" content="Implied against realized volatility, and why a single crash day can make options look cheap for a month.">
+<meta property="og:image" content="https://defiup.github.io/assets/img/research/ivhv1219_thumb.jpg"><meta property="og:url" content="https://defiup.github.io/research/2026-12-19-eth-options-iv-vs-hv/"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.png"><link rel="stylesheet" href="../../assets/site.css?v=e62aaadf"></head>
 <body>
 <div class="ticker"><div class="wrap" id="tick"><span><b>DefiUp Research</b>ETH options · DeFi · On-chain data</span></div></div>
 <header class="top"><div class="wrap">
@@ -12,19 +12,1436 @@
 <a class="cta" href="https://t.me/defiupchannel">Daily brief on Telegram</a>
 <button class="burger" aria-label="Menu">&#9776;</button>
 </div></header>
-<div class="ahero"><img src="../../assets/img/docs/evprem1223_hero.jpg" alt="">
+<div class="ahero"><img src="../../assets/img/research/ivhv1219_hero.jpg" alt="">
 <div class="wrap"><span class="tag">Options Risk, Explained · No. 1</span>
 <h1>Are ETH options cheap? One day says yes</h1>
 <p class="sub">Implied against realized volatility, and why a single crash day can make options look cheap for a month.</p>
 <div class="byline"><img src="https://github.com/defiup.png" alt=""><span><b>Mahdi Eskandari</b> · 19 December 2026 · 5 min read</span></div></div></div>
-<div class="wrap alayout"><aside class="toc"><h4>Contents</h4><a href="#summary">Summary</a><a href="#points">Key points</a><a href="#pages">The full note (6 pages)</a><div class="dl"><a class="btn" href="../DefiUp_Options_Risk_Explained_01_IV_vs_HV.pdf">Download PDF</a></div></aside>
-<article>
-
-<section id="summary"><h2>Summary</h2><p>Implied volatility (Deribit&#x27;s DVOL) is what options charge for the next 30 days of movement. Realized volatility (HV30) is how much ETH actually moved over the last 30 days.</p><p>On 19 December at 00:00 UTC, DVOL was 70.6 and 30-day realized volatility was 86.4: a ratio of 0.82, so options priced about 18% less movement than ETH had just delivered. Take out one session, the <span class="neg">−14.8%</span> day of 5 December, and realized volatility drops to 70.4, almost exactly where DVOL sits. The ratio goes to 1.00.</p><p>Close-to-close volatility squares every return, so one crash day dominates the month. It also leaves the window on a fixed date: 5 December drops out on 4 January, and the <span class="neg">−8.2%</span> day of 21 November on 21 December. Unless new large moves arrive, the &#x27;cheap options&#x27; signal fades on its own, with no change in option prices.</p></section>
-<div class="keys" id="points"><h3>Key points</h3><ul><li>Match the horizon: 30-day implied against 30-day realized.</li><li>Recompute realized volatility without the largest day.</li><li>Mark the dates when big days leave the window.</li><li>Check the calendar: US PCE and GDP on 23 December, Deribit&#x27;s quarterly expiry on 25 December.</li><li>Size so that being wrong is survivable.</li></ul></div>
-<section id="pages"><h2>The full note</h2><figure><img src="../../assets/img/docs/ivhv1219_p-1.jpg" alt="Page 1 of 6" loading="lazy"><figcaption>Page 1 of 6</figcaption></figure><figure><img src="../../assets/img/docs/ivhv1219_p-2.jpg" alt="Page 2 of 6" loading="lazy"><figcaption>Page 2 of 6</figcaption></figure><figure><img src="../../assets/img/docs/ivhv1219_p-3.jpg" alt="Page 3 of 6" loading="lazy"><figcaption>Page 3 of 6</figcaption></figure><figure><img src="../../assets/img/docs/ivhv1219_p-4.jpg" alt="Page 4 of 6" loading="lazy"><figcaption>Page 4 of 6</figcaption></figure><figure><img src="../../assets/img/docs/ivhv1219_p-5.jpg" alt="Page 5 of 6" loading="lazy"><figcaption>Page 5 of 6</figcaption></figure><figure><img src="../../assets/img/docs/ivhv1219_p-6.jpg" alt="Page 6 of 6" loading="lazy"><figcaption>Page 6 of 6</figcaption></figure></section>
-<div class="dlbox"><div><b>The original 6-page note</b><div class="disc">Every number with its source, as a PDF.</div></div><a class="btn" href="../DefiUp_Options_Risk_Explained_01_IV_vs_HV.pdf">Download PDF</a></div>
-<p class="disc">Sources: Deribit DVOL and Coinbase ETH-USD (TradingView feed), DefiUp calculations. Analysis, not investment advice.</p>
+<div class="wrap alayout"><aside class="toc"><h4>Contents</h4><a href="#01-two-volatilities-one-ratio">01 Two volatilities, one ratio</a><a href="#02-eight-weeks-of-eth">02 Eight weeks of ETH</a><a href="#03-the-one-day-trap">03 The one-day trap</a><a href="#04-how-each-side-should-read-it">04 How each side should read it</a><a href="#05-a-five-point-checklist">05 A five-point checklist</a><div class="dl"><a class="btn" href="../DefiUp_Options_Risk_Explained_01_IV_vs_HV.pdf">Download PDF</a></div></aside>
+<article class="std-article">
+<div class="take" id="correction"><div class="t">CORRECTION · 27 DECEMBER 2026</div><div class="b">The hourly price feed behind the first version labelled each close one hour late. With the hours corrected, 19 December 00:00 UTC reads: ETH $1,514.88, DVOL 71.05, HV30 79.8, ratio 0.89 (first version $1,518.75, 70.6, 86.4 and 0.82). Without the largest day HV30 is 66.9 and the ratio 1.06; without the two largest days 61.2 and 1.16. The 5 December fall was 12.3% close to close (log return −13.1%; first version −14.8%). The ratio was 0.95, not 0.87, on 3 December. From mid-November it was below 1 on 18 of 35 days, about half rather than most. In the table of section 04, no start day has a ratio below 0.9, 22 of 36 days between 0.9 and 1.2 moved more than priced, and 7 of 15 above. The conclusion stands and is stronger: one crash day makes options look cheap.</div></div>
+<div class="keys"><h3>Key takeaways</h3><ul><li>On 19 December DVOL was 70.6 and 30-day realized volatility 86.4: options priced about 18% less movement than ETH had just delivered.</li><li>Take out one session, 5 December, and realized volatility drops to 70.4, almost exactly where DVOL sits.</li><li>That day leaves the 30-day window on 4 January. Unless new large moves arrive, the &#x27;cheap options&#x27; signal fades on its own.</li><li>Before calling options cheap, recompute realized volatility without the largest day.</li></ul></div>
+<section id="01-two-volatilities-one-ratio"><div class="sec">01 Two volatilities, one ratio</div><h2>Implied volatility is a price. Realized volatility is a record.</h2><div class="tw"><table><tr><th class="">19 Dec 2026, 00:00 UTC</th><th class="v">Value</th></tr><tr><td class="">ETH price (Coinbase)</td><td class="v">$1,518.75</td></tr><tr><td class="">Implied, DVOL</td><td class="v">70.6</td></tr><tr><td class="">Realized, HV30</td><td class="v">86.4</td></tr><tr><td class="">Ratio, DVOL ÷ HV30</td><td class="v">0.82</td></tr></table></div><p><b>Implied volatility (DVOL)</b> is Deribit's 30-day ETH volatility index, read from option prices. It is what the market charges today for the next 30 days of movement, in annualised percent.</p><p><b>Realized volatility (HV30)</b> is how much ETH actually moved over the last 30 days: the standard deviation of 30 daily close-to-close log returns, times √365.</p><p>Divide the first by the second and you get a simple gauge. Most of the time it sits above 1: option sellers carry the tail risk, so they get paid more than recent movement. Below 1, options are priced for less movement than ETH has just delivered.</p><div class="take"><div class="t">TAKEAWAY</div><div class="b">On the headline numbers, ETH options look about 18% cheap against the movement of the last month. Section 03 shows why that reading is fragile.</div></div><div class="srcs">Sources: Deribit DVOL and Coinbase ETH-USD hourly data (TradingView feed), 00:00 UTC readings; HV30 is a DefiUp calculation.</div></section><section id="02-eight-weeks-of-eth"><div class="sec">02 Eight weeks of ETH</div><h2>In October options were rich. Since mid-November they have mostly been cheap.</h2><figure><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="100%" viewBox="0 0 460.8 295.2" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ 
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="ivhv1219c_ivhvsvg-figure_1">
+  <g id="ivhv1219c_ivhvsvg-patch_1">
+   <path d="M 0 295.2 
+L 460.8 295.2 
+L 460.8 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="ivhv1219c_ivhvsvg-axes_1">
+   <g id="ivhv1219c_ivhvsvg-patch_2">
+    <path d="M 48.985273 148.000633 
+L 416.583847 148.000633 
+L 416.583847 9.72 
+L 48.985273 9.72 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="ivhv1219c_ivhvsvg-matplotlib.axis_1">
+    <g id="ivhv1219c_ivhvsvg-xtick_1">
+     <g id="ivhv1219c_ivhvsvg-line2d_1">
+      <path d="M 85.351977 148.000633 
+L 85.351977 9.72 
+" clip-path="url(#ivhv1219c_ivhvsvg-pe4f6a48485)" style="fill: none; stroke: #e6eaf0; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="ivhv1219c_ivhvsvg-line2d_2">
+      <defs>
+       <path id="ivhv1219c_ivhvsvg-m4dac9ac7e1" d="M 0 0 
+L 0 3.5 
+" style="stroke: #5a6478; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#ivhv1219c_ivhvsvg-m4dac9ac7e1" x="85.351977" y="148.000633" style="fill: #5a6478; stroke: #5a6478; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="ivhv1219c_ivhvsvg-xtick_2">
+     <g id="ivhv1219c_ivhvsvg-line2d_3">
+      <path d="M 166.295356 148.000633 
+L 166.295356 9.72 
+" clip-path="url(#ivhv1219c_ivhvsvg-pe4f6a48485)" style="fill: none; stroke: #e6eaf0; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="ivhv1219c_ivhvsvg-line2d_4">
+      <g>
+       <use xlink:href="#ivhv1219c_ivhvsvg-m4dac9ac7e1" x="166.295356" y="148.000633" style="fill: #5a6478; stroke: #5a6478; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="ivhv1219c_ivhvsvg-xtick_3">
+     <g id="ivhv1219c_ivhvsvg-line2d_5">
+      <path d="M 247.238735 148.000633 
+L 247.238735 9.72 
+" clip-path="url(#ivhv1219c_ivhvsvg-pe4f6a48485)" style="fill: none; stroke: #e6eaf0; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="ivhv1219c_ivhvsvg-line2d_6">
+      <g>
+       <use xlink:href="#ivhv1219c_ivhvsvg-m4dac9ac7e1" x="247.238735" y="148.000633" style="fill: #5a6478; stroke: #5a6478; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="ivhv1219c_ivhvsvg-xtick_4">
+     <g id="ivhv1219c_ivhvsvg-line2d_7">
+      <path d="M 328.182114 148.000633 
+L 328.182114 9.72 
+" clip-path="url(#ivhv1219c_ivhvsvg-pe4f6a48485)" style="fill: none; stroke: #e6eaf0; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="ivhv1219c_ivhvsvg-line2d_8">
+      <g>
+       <use xlink:href="#ivhv1219c_ivhvsvg-m4dac9ac7e1" x="328.182114" y="148.000633" style="fill: #5a6478; stroke: #5a6478; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="ivhv1219c_ivhvsvg-xtick_5">
+     <g id="ivhv1219c_ivhvsvg-line2d_9">
+      <path d="M 409.125492 148.000633 
+L 409.125492 9.72 
+" clip-path="url(#ivhv1219c_ivhvsvg-pe4f6a48485)" style="fill: none; stroke: #e6eaf0; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="ivhv1219c_ivhvsvg-line2d_10">
+      <g>
+       <use xlink:href="#ivhv1219c_ivhvsvg-m4dac9ac7e1" x="409.125492" y="148.000633" style="fill: #5a6478; stroke: #5a6478; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+   </g>
+   <g id="ivhv1219c_ivhvsvg-matplotlib.axis_2">
+    <g id="ivhv1219c_ivhvsvg-ytick_1">
+     <g id="ivhv1219c_ivhvsvg-line2d_11">
+      <path d="M 48.985273 131.738192 
+L 416.583847 131.738192 
+" clip-path="url(#ivhv1219c_ivhvsvg-pe4f6a48485)" style="fill: none; stroke: #e6eaf0; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="ivhv1219c_ivhvsvg-line2d_12">
+      <defs>
+       <path id="ivhv1219c_ivhvsvg-m46947b974f" d="M 0 0 
+L -3.5 0 
+" style="stroke: #5a6478; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#ivhv1219c_ivhvsvg-m46947b974f" x="48.985273" y="131.738192" style="fill: #5a6478; stroke: #5a6478; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="ivhv1219c_ivhvsvg-text_1">
+      <text style="font-size: 9px; font-family: 'Inter'; text-anchor: end; fill: #5a6478" x="41.985273" y="136.097567" transform="rotate(-0 41.985273 136.097567)">40</text>
+     </g>
+    </g>
+    <g id="ivhv1219c_ivhvsvg-ytick_2">
+     <g id="ivhv1219c_ivhvsvg-line2d_13">
+      <path d="M 48.985273 96.106201 
+L 416.583847 96.106201 
+" clip-path="url(#ivhv1219c_ivhvsvg-pe4f6a48485)" style="fill: none; stroke: #e6eaf0; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="ivhv1219c_ivhvsvg-line2d_14">
+      <g>
+       <use xlink:href="#ivhv1219c_ivhvsvg-m46947b974f" x="48.985273" y="96.106201" style="fill: #5a6478; stroke: #5a6478; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="ivhv1219c_ivhvsvg-text_2">
+      <text style="font-size: 9px; font-family: 'Inter'; text-anchor: end; fill: #5a6478" x="41.985273" y="100.465576" transform="rotate(-0 41.985273 100.465576)">60</text>
+     </g>
+    </g>
+    <g id="ivhv1219c_ivhvsvg-ytick_3">
+     <g id="ivhv1219c_ivhvsvg-line2d_15">
+      <path d="M 48.985273 60.474209 
+L 416.583847 60.474209 
+" clip-path="url(#ivhv1219c_ivhvsvg-pe4f6a48485)" style="fill: none; stroke: #e6eaf0; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="ivhv1219c_ivhvsvg-line2d_16">
+      <g>
+       <use xlink:href="#ivhv1219c_ivhvsvg-m46947b974f" x="48.985273" y="60.474209" style="fill: #5a6478; stroke: #5a6478; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="ivhv1219c_ivhvsvg-text_3">
+      <text style="font-size: 9px; font-family: 'Inter'; text-anchor: end; fill: #5a6478" x="41.985273" y="64.833584" transform="rotate(-0 41.985273 64.833584)">80</text>
+     </g>
+    </g>
+    <g id="ivhv1219c_ivhvsvg-ytick_4">
+     <g id="ivhv1219c_ivhvsvg-line2d_17">
+      <path d="M 48.985273 24.842217 
+L 416.583847 24.842217 
+" clip-path="url(#ivhv1219c_ivhvsvg-pe4f6a48485)" style="fill: none; stroke: #e6eaf0; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="ivhv1219c_ivhvsvg-line2d_18">
+      <g>
+       <use xlink:href="#ivhv1219c_ivhvsvg-m46947b974f" x="48.985273" y="24.842217" style="fill: #5a6478; stroke: #5a6478; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="ivhv1219c_ivhvsvg-text_4">
+      <text style="font-size: 9px; font-family: 'Inter'; text-anchor: end; fill: #5a6478" x="41.985273" y="29.201592" transform="rotate(-0 41.985273 29.201592)">100</text>
+     </g>
+    </g>
+    <g id="ivhv1219c_ivhvsvg-text_5">
+     <text style="font-size: 9px; font-family: 'Inter'; text-anchor: middle; fill: #5a6478" x="20.797031" y="78.860317" transform="rotate(-90 20.797031 78.860317)">Annualised vol, %</text>
+    </g>
+   </g>
+   <g id="ivhv1219c_ivhvsvg-line2d_19">
+    <path d="M 68.006967 109.913598 
+L 73.788637 109.842334 
+L 79.570307 107.080854 
+L 85.351977 107.27683 
+L 91.133647 108.862454 
+L 96.915317 108.274526 
+L 102.696987 109.307854 
+L 108.478657 100.310776 
+L 114.260327 104.301559 
+L 120.041997 104.141215 
+L 125.823667 105.691207 
+L 131.605337 108.951534 
+L 137.387006 111.036005 
+L 143.168676 111.249797 
+L 148.950346 101.682607 
+L 154.732016 104.479719 
+L 160.513686 103.125703 
+L 166.295356 97.745272 
+L 172.077026 102.234903 
+L 177.858696 103.499839 
+L 183.640366 104.907303 
+L 189.422036 103.125703 
+L 195.203706 104.515351 
+L 200.985375 90.048762 
+L 206.767045 100.880888 
+L 212.548715 99.84756 
+L 218.330385 98.636072 
+L 224.112055 95.999305 
+L 229.893725 94.306785 
+L 235.675395 85.327523 
+L 241.457065 76.579869 
+L 247.238735 77.969517 
+L 253.020405 85.683843 
+L 258.802075 84.205116 
+L 264.583745 84.775227 
+L 270.365414 85.630395 
+L 276.147084 87.109123 
+L 281.928754 84.810859 
+L 287.710424 83.65282 
+L 293.492094 89.03325 
+L 299.273764 94.467129 
+L 305.055434 96.195281 
+L 310.837104 73.37299 
+L 316.618774 16.005483 
+L 322.400444 28.726104 
+L 328.182114 39.896734 
+L 333.963783 56.73285 
+L 339.745453 59.904097 
+L 345.527123 72.001158 
+L 351.308793 68.028191 
+L 357.090463 67.636239 
+L 362.872133 72.695982 
+L 368.653803 74.833902 
+L 374.435473 70.326455 
+L 380.217143 71.056911 
+L 385.998813 61.756961 
+L 391.780483 71.41323 
+L 397.562153 77.256877 
+" clip-path="url(#ivhv1219c_ivhvsvg-pe4f6a48485)" style="fill: none; stroke: #1f8a5b; stroke-width: 1.8; stroke-linecap: square"/>
+   </g>
+   <g id="ivhv1219c_ivhvsvg-line2d_20">
+    <path d="M 68.006967 140.46803 
+L 73.788637 141.53699 
+L 79.570307 141.53699 
+L 85.351977 141.71515 
+L 91.133647 141.53699 
+L 96.915317 140.111711 
+L 102.696987 140.111711 
+L 108.478657 136.904831 
+L 114.260327 136.726671 
+L 120.041997 136.548511 
+L 125.823667 136.548511 
+L 131.605337 136.904831 
+L 137.387006 136.904831 
+L 143.168676 124.968114 
+L 148.950346 108.577398 
+L 154.732016 112.496917 
+L 160.513686 114.991156 
+L 166.295356 110.893477 
+L 172.077026 111.071637 
+L 177.858696 108.933718 
+L 183.640366 109.646358 
+L 189.422036 110.358997 
+L 195.203706 109.290038 
+L 200.985375 95.393561 
+L 206.767045 89.514282 
+L 212.548715 89.514282 
+L 218.330385 89.692442 
+L 224.112055 89.157962 
+L 229.893725 90.583242 
+L 235.675395 83.278684 
+L 241.457065 80.784444 
+L 247.238735 78.824685 
+L 253.020405 78.824685 
+L 258.802075 78.824685 
+L 264.583745 78.646525 
+L 270.365414 79.359165 
+L 276.147084 79.715485 
+L 281.928754 80.606284 
+L 287.710424 80.784444 
+L 293.492094 80.428124 
+L 299.273764 80.428124 
+L 305.055434 80.428124 
+L 310.837104 81.675244 
+L 316.618774 63.146608 
+L 322.400444 67.422447 
+L 328.182114 55.66389 
+L 333.963783 54.41677 
+L 339.745453 56.02021 
+L 345.527123 50.853571 
+L 351.308793 51.031731 
+L 357.090463 51.209891 
+L 362.872133 50.319091 
+L 368.653803 51.744371 
+L 374.435473 57.26733 
+L 380.217143 60.474209 
+L 385.998813 59.583409 
+L 391.780483 53.347811 
+L 397.562153 49.071972 
+" clip-path="url(#ivhv1219c_ivhvsvg-pe4f6a48485)" style="fill: none; stroke: #3b5ba9; stroke-width: 1.8; stroke-linecap: square"/>
+   </g>
+   <g id="ivhv1219c_ivhvsvg-patch_3">
+    <path d="M 48.985273 148.000633 
+L 48.985273 9.72 
+" style="fill: none; stroke: #b8c0cc; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="ivhv1219c_ivhvsvg-patch_4">
+    <path d="M 48.985273 148.000633 
+L 416.583847 148.000633 
+" style="fill: none; stroke: #b8c0cc; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="ivhv1219c_ivhvsvg-text_6">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Inter'; text-anchor: start; fill: #3b5ba9" x="402.562153" y="52.345897" transform="rotate(-0 402.562153 52.345897)">HV30 86.4</text>
+   </g>
+   <g id="ivhv1219c_ivhvsvg-text_7">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Inter'; text-anchor: start; fill: #1f8a5b" x="402.562153" y="80.530803" transform="rotate(-0 402.562153 80.530803)">DVOL 70.6</text>
+   </g>
+   <g id="ivhv1219c_ivhvsvg-legend_1">
+    <g id="ivhv1219c_ivhvsvg-line2d_21">
+     <path d="M 57.085273 23.38875 
+L 66.085273 23.38875 
+L 75.085273 23.38875 
+" style="fill: none; stroke: #1f8a5b; stroke-width: 1.8; stroke-linecap: square"/>
+    </g>
+    <g id="ivhv1219c_ivhvsvg-text_8">
+     <text style="font-size: 9px; font-family: 'Inter'; text-anchor: start" x="82.285273" y="26.53875" transform="rotate(-0 82.285273 26.53875)">Implied (DVOL)</text>
+    </g>
+    <g id="ivhv1219c_ivhvsvg-line2d_22">
+     <path d="M 164.379336 23.38875 
+L 173.379336 23.38875 
+L 182.379336 23.38875 
+" style="fill: none; stroke: #3b5ba9; stroke-width: 1.8; stroke-linecap: square"/>
+    </g>
+    <g id="ivhv1219c_ivhvsvg-text_9">
+     <text style="font-size: 9px; font-family: 'Inter'; text-anchor: start" x="189.579336" y="26.53875" transform="rotate(-0 189.579336 26.53875)">Realized (HV30)</text>
+    </g>
+   </g>
+  </g>
+  <g id="ivhv1219c_ivhvsvg-axes_2">
+   <g id="ivhv1219c_ivhvsvg-patch_5">
+    <path d="M 48.985273 267.590352 
+L 416.583847 267.590352 
+L 416.583847 161.220633 
+L 48.985273 161.220633 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="ivhv1219c_ivhvsvg-matplotlib.axis_3">
+    <g id="ivhv1219c_ivhvsvg-xtick_6">
+     <g id="ivhv1219c_ivhvsvg-line2d_23">
+      <path d="M 85.351977 267.590352 
+L 85.351977 161.220633 
+" clip-path="url(#ivhv1219c_ivhvsvg-p4b3d95fe8f)" style="fill: none; stroke: #e6eaf0; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="ivhv1219c_ivhvsvg-line2d_24">
+      <g>
+       <use xlink:href="#ivhv1219c_ivhvsvg-m4dac9ac7e1" x="85.351977" y="267.590352" style="fill: #5a6478; stroke: #5a6478; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="ivhv1219c_ivhvsvg-text_10">
+      <text style="font-size: 9px; font-family: 'Inter'; text-anchor: middle; fill: #5a6478" x="85.351977" y="283.309102" transform="rotate(-0 85.351977 283.309102)">26 Oct</text>
+     </g>
+    </g>
+    <g id="ivhv1219c_ivhvsvg-xtick_7">
+     <g id="ivhv1219c_ivhvsvg-line2d_25">
+      <path d="M 166.295356 267.590352 
+L 166.295356 161.220633 
+" clip-path="url(#ivhv1219c_ivhvsvg-p4b3d95fe8f)" style="fill: none; stroke: #e6eaf0; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="ivhv1219c_ivhvsvg-line2d_26">
+      <g>
+       <use xlink:href="#ivhv1219c_ivhvsvg-m4dac9ac7e1" x="166.295356" y="267.590352" style="fill: #5a6478; stroke: #5a6478; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="ivhv1219c_ivhvsvg-text_11">
+      <text style="font-size: 9px; font-family: 'Inter'; text-anchor: middle; fill: #5a6478" x="166.295356" y="283.309102" transform="rotate(-0 166.295356 283.309102)">9 Nov</text>
+     </g>
+    </g>
+    <g id="ivhv1219c_ivhvsvg-xtick_8">
+     <g id="ivhv1219c_ivhvsvg-line2d_27">
+      <path d="M 247.238735 267.590352 
+L 247.238735 161.220633 
+" clip-path="url(#ivhv1219c_ivhvsvg-p4b3d95fe8f)" style="fill: none; stroke: #e6eaf0; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="ivhv1219c_ivhvsvg-line2d_28">
+      <g>
+       <use xlink:href="#ivhv1219c_ivhvsvg-m4dac9ac7e1" x="247.238735" y="267.590352" style="fill: #5a6478; stroke: #5a6478; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="ivhv1219c_ivhvsvg-text_12">
+      <text style="font-size: 9px; font-family: 'Inter'; text-anchor: middle; fill: #5a6478" x="247.238735" y="283.309102" transform="rotate(-0 247.238735 283.309102)">23 Nov</text>
+     </g>
+    </g>
+    <g id="ivhv1219c_ivhvsvg-xtick_9">
+     <g id="ivhv1219c_ivhvsvg-line2d_29">
+      <path d="M 328.182114 267.590352 
+L 328.182114 161.220633 
+" clip-path="url(#ivhv1219c_ivhvsvg-p4b3d95fe8f)" style="fill: none; stroke: #e6eaf0; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="ivhv1219c_ivhvsvg-line2d_30">
+      <g>
+       <use xlink:href="#ivhv1219c_ivhvsvg-m4dac9ac7e1" x="328.182114" y="267.590352" style="fill: #5a6478; stroke: #5a6478; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="ivhv1219c_ivhvsvg-text_13">
+      <text style="font-size: 9px; font-family: 'Inter'; text-anchor: middle; fill: #5a6478" x="328.182114" y="283.309102" transform="rotate(-0 328.182114 283.309102)">7 Dec</text>
+     </g>
+    </g>
+    <g id="ivhv1219c_ivhvsvg-xtick_10">
+     <g id="ivhv1219c_ivhvsvg-line2d_31">
+      <path d="M 409.125492 267.590352 
+L 409.125492 161.220633 
+" clip-path="url(#ivhv1219c_ivhvsvg-p4b3d95fe8f)" style="fill: none; stroke: #e6eaf0; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="ivhv1219c_ivhvsvg-line2d_32">
+      <g>
+       <use xlink:href="#ivhv1219c_ivhvsvg-m4dac9ac7e1" x="409.125492" y="267.590352" style="fill: #5a6478; stroke: #5a6478; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="ivhv1219c_ivhvsvg-text_14">
+      <text style="font-size: 9px; font-family: 'Inter'; text-anchor: middle; fill: #5a6478" x="409.125492" y="283.309102" transform="rotate(-0 409.125492 283.309102)">21 Dec</text>
+     </g>
+    </g>
+   </g>
+   <g id="ivhv1219c_ivhvsvg-matplotlib.axis_4">
+    <g id="ivhv1219c_ivhvsvg-ytick_5">
+     <g id="ivhv1219c_ivhvsvg-line2d_33">
+      <path d="M 48.985273 265.368871 
+L 416.583847 265.368871 
+" clip-path="url(#ivhv1219c_ivhvsvg-p4b3d95fe8f)" style="fill: none; stroke: #e6eaf0; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="ivhv1219c_ivhvsvg-line2d_34">
+      <g>
+       <use xlink:href="#ivhv1219c_ivhvsvg-m46947b974f" x="48.985273" y="265.368871" style="fill: #5a6478; stroke: #5a6478; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="ivhv1219c_ivhvsvg-text_15">
+      <text style="font-size: 9px; font-family: 'Inter'; text-anchor: end; fill: #5a6478" x="41.985273" y="269.728246" transform="rotate(-0 41.985273 269.728246)">0.8</text>
+     </g>
+    </g>
+    <g id="ivhv1219c_ivhvsvg-ytick_6">
+     <g id="ivhv1219c_ivhvsvg-line2d_35">
+      <path d="M 48.985273 239.233805 
+L 416.583847 239.233805 
+" clip-path="url(#ivhv1219c_ivhvsvg-p4b3d95fe8f)" style="fill: none; stroke: #e6eaf0; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="ivhv1219c_ivhvsvg-line2d_36">
+      <g>
+       <use xlink:href="#ivhv1219c_ivhvsvg-m46947b974f" x="48.985273" y="239.233805" style="fill: #5a6478; stroke: #5a6478; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="ivhv1219c_ivhvsvg-text_16">
+      <text style="font-size: 9px; font-family: 'Inter'; text-anchor: end; fill: #5a6478" x="41.985273" y="243.59318" transform="rotate(-0 41.985273 243.59318)">1.0</text>
+     </g>
+    </g>
+    <g id="ivhv1219c_ivhvsvg-ytick_7">
+     <g id="ivhv1219c_ivhvsvg-line2d_37">
+      <path d="M 48.985273 213.098739 
+L 416.583847 213.098739 
+" clip-path="url(#ivhv1219c_ivhvsvg-p4b3d95fe8f)" style="fill: none; stroke: #e6eaf0; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="ivhv1219c_ivhvsvg-line2d_38">
+      <g>
+       <use xlink:href="#ivhv1219c_ivhvsvg-m46947b974f" x="48.985273" y="213.098739" style="fill: #5a6478; stroke: #5a6478; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="ivhv1219c_ivhvsvg-text_17">
+      <text style="font-size: 9px; font-family: 'Inter'; text-anchor: end; fill: #5a6478" x="41.985273" y="217.458114" transform="rotate(-0 41.985273 217.458114)">1.2</text>
+     </g>
+    </g>
+    <g id="ivhv1219c_ivhvsvg-ytick_8">
+     <g id="ivhv1219c_ivhvsvg-line2d_39">
+      <path d="M 48.985273 186.963673 
+L 416.583847 186.963673 
+" clip-path="url(#ivhv1219c_ivhvsvg-p4b3d95fe8f)" style="fill: none; stroke: #e6eaf0; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="ivhv1219c_ivhvsvg-line2d_40">
+      <g>
+       <use xlink:href="#ivhv1219c_ivhvsvg-m46947b974f" x="48.985273" y="186.963673" style="fill: #5a6478; stroke: #5a6478; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="ivhv1219c_ivhvsvg-text_18">
+      <text style="font-size: 9px; font-family: 'Inter'; text-anchor: end; fill: #5a6478" x="41.985273" y="191.323048" transform="rotate(-0 41.985273 191.323048)">1.4</text>
+     </g>
+    </g>
+    <g id="ivhv1219c_ivhvsvg-text_19">
+     <text style="font-size: 9px; font-family: 'Inter'; text-anchor: middle; fill: #5a6478" x="22.405781" y="214.405493" transform="rotate(-90 22.405781 214.405493)">DVOL ÷ HV30</text>
+    </g>
+   </g>
+   <g id="ivhv1219c_ivhvsvg-patch_6">
+    <path d="M 65.694299 239.233805 
+L 70.319635 239.233805 
+L 70.319635 175.202894 
+L 65.694299 175.202894 
+z
+" clip-path="url(#ivhv1219c_ivhvsvg-p4b3d95fe8f)" style="fill: #1f8a5b"/>
+   </g>
+   <g id="ivhv1219c_ivhvsvg-patch_7">
+    <path d="M 71.475969 239.233805 
+L 76.101305 239.233805 
+L 76.101305 171.282634 
+L 71.475969 171.282634 
+z
+" clip-path="url(#ivhv1219c_ivhvsvg-p4b3d95fe8f)" style="fill: #1f8a5b"/>
+   </g>
+   <g id="ivhv1219c_ivhvsvg-patch_8">
+    <path d="M 77.257639 239.233805 
+L 81.882975 239.233805 
+L 81.882975 166.055621 
+L 77.257639 166.055621 
+z
+" clip-path="url(#ivhv1219c_ivhvsvg-p4b3d95fe8f)" style="fill: #1f8a5b"/>
+   </g>
+   <g id="ivhv1219c_ivhvsvg-patch_9">
+    <path d="M 83.039309 239.233805 
+L 87.664645 239.233805 
+L 87.664645 166.055621 
+L 83.039309 166.055621 
+z
+" clip-path="url(#ivhv1219c_ivhvsvg-p4b3d95fe8f)" style="fill: #1f8a5b"/>
+   </g>
+   <g id="ivhv1219c_ivhvsvg-patch_10">
+    <path d="M 88.820979 239.233805 
+L 93.446315 239.233805 
+L 93.446315 169.975881 
+L 88.820979 169.975881 
+z
+" clip-path="url(#ivhv1219c_ivhvsvg-p4b3d95fe8f)" style="fill: #1f8a5b"/>
+   </g>
+   <g id="ivhv1219c_ivhvsvg-patch_11">
+    <path d="M 94.602649 239.233805 
+L 99.227985 239.233805 
+L 99.227985 172.589387 
+L 94.602649 172.589387 
+z
+" clip-path="url(#ivhv1219c_ivhvsvg-p4b3d95fe8f)" style="fill: #1f8a5b"/>
+   </g>
+   <g id="ivhv1219c_ivhvsvg-patch_12">
+    <path d="M 100.384319 239.233805 
+L 105.009655 239.233805 
+L 105.009655 175.202894 
+L 100.384319 175.202894 
+z
+" clip-path="url(#ivhv1219c_ivhvsvg-p4b3d95fe8f)" style="fill: #1f8a5b"/>
+   </g>
+   <g id="ivhv1219c_ivhvsvg-patch_13">
+    <path d="M 106.165989 239.233805 
+L 110.791325 239.233805 
+L 110.791325 166.055621 
+L 106.165989 166.055621 
+z
+" clip-path="url(#ivhv1219c_ivhvsvg-p4b3d95fe8f)" style="fill: #1f8a5b"/>
+   </g>
+   <g id="ivhv1219c_ivhvsvg-patch_14">
+    <path d="M 111.947659 239.233805 
+L 116.572995 239.233805 
+L 116.572995 175.202894 
+L 111.947659 175.202894 
+z
+" clip-path="url(#ivhv1219c_ivhvsvg-p4b3d95fe8f)" style="fill: #1f8a5b"/>
+   </g>
+   <g id="ivhv1219c_ivhvsvg-patch_15">
+    <path d="M 117.729329 239.233805 
+L 122.354665 239.233805 
+L 122.354665 175.202894 
+L 117.729329 175.202894 
+z
+" clip-path="url(#ivhv1219c_ivhvsvg-p4b3d95fe8f)" style="fill: #1f8a5b"/>
+   </g>
+   <g id="ivhv1219c_ivhvsvg-patch_16">
+    <path d="M 123.510999 239.233805 
+L 128.136335 239.233805 
+L 128.136335 179.123154 
+L 123.510999 179.123154 
+z
+" clip-path="url(#ivhv1219c_ivhvsvg-p4b3d95fe8f)" style="fill: #1f8a5b"/>
+   </g>
+   <g id="ivhv1219c_ivhvsvg-patch_17">
+    <path d="M 129.292669 239.233805 
+L 133.918004 239.233805 
+L 133.918004 184.350167 
+L 129.292669 184.350167 
+z
+" clip-path="url(#ivhv1219c_ivhvsvg-p4b3d95fe8f)" style="fill: #1f8a5b"/>
+   </g>
+   <g id="ivhv1219c_ivhvsvg-patch_18">
+    <path d="M 135.074338 239.233805 
+L 139.699674 239.233805 
+L 139.699674 188.270427 
+L 135.074338 188.270427 
+z
+" clip-path="url(#ivhv1219c_ivhvsvg-p4b3d95fe8f)" style="fill: #1f8a5b"/>
+   </g>
+   <g id="ivhv1219c_ivhvsvg-patch_19">
+    <path d="M 140.856008 239.233805 
+L 145.481344 239.233805 
+L 145.481344 215.712246 
+L 140.856008 215.712246 
+z
+" clip-path="url(#ivhv1219c_ivhvsvg-p4b3d95fe8f)" style="fill: #1f8a5b"/>
+   </g>
+   <g id="ivhv1219c_ivhvsvg-patch_20">
+    <path d="M 146.637678 239.233805 
+L 151.263014 239.233805 
+L 151.263014 230.086532 
+L 146.637678 230.086532 
+z
+" clip-path="url(#ivhv1219c_ivhvsvg-p4b3d95fe8f)" style="fill: #1f8a5b"/>
+   </g>
+   <g id="ivhv1219c_ivhvsvg-patch_21">
+    <path d="M 152.419348 239.233805 
+L 157.044684 239.233805 
+L 157.044684 227.473025 
+L 152.419348 227.473025 
+z
+" clip-path="url(#ivhv1219c_ivhvsvg-p4b3d95fe8f)" style="fill: #1f8a5b"/>
+   </g>
+   <g id="ivhv1219c_ivhvsvg-patch_22">
+    <path d="M 158.201018 239.233805 
+L 162.826354 239.233805 
+L 162.826354 222.246012 
+L 158.201018 222.246012 
+z
+" clip-path="url(#ivhv1219c_ivhvsvg-p4b3d95fe8f)" style="fill: #1f8a5b"/>
+   </g>
+   <g id="ivhv1219c_ivhvsvg-patch_23">
+    <path d="M 163.982688 239.233805 
+L 168.608024 239.233805 
+L 168.608024 220.939259 
+L 163.982688 220.939259 
+z
+" clip-path="url(#ivhv1219c_ivhvsvg-p4b3d95fe8f)" style="fill: #1f8a5b"/>
+   </g>
+   <g id="ivhv1219c_ivhvsvg-patch_24">
+    <path d="M 169.764358 239.233805 
+L 174.389694 239.233805 
+L 174.389694 226.166272 
+L 169.764358 226.166272 
+z
+" clip-path="url(#ivhv1219c_ivhvsvg-p4b3d95fe8f)" style="fill: #1f8a5b"/>
+   </g>
+   <g id="ivhv1219c_ivhvsvg-patch_25">
+    <path d="M 175.546028 239.233805 
+L 180.171364 239.233805 
+L 180.171364 231.393285 
+L 175.546028 231.393285 
+z
+" clip-path="url(#ivhv1219c_ivhvsvg-p4b3d95fe8f)" style="fill: #1f8a5b"/>
+   </g>
+   <g id="ivhv1219c_ivhvsvg-patch_26">
+    <path d="M 181.327698 239.233805 
+L 185.953034 239.233805 
+L 185.953034 232.700039 
+L 181.327698 232.700039 
+z
+" clip-path="url(#ivhv1219c_ivhvsvg-p4b3d95fe8f)" style="fill: #1f8a5b"/>
+   </g>
+   <g id="ivhv1219c_ivhvsvg-patch_27">
+    <path d="M 187.109368 239.233805 
+L 191.734704 239.233805 
+L 191.734704 228.779779 
+L 187.109368 228.779779 
+z
+" clip-path="url(#ivhv1219c_ivhvsvg-p4b3d95fe8f)" style="fill: #1f8a5b"/>
+   </g>
+   <g id="ivhv1219c_ivhvsvg-patch_28">
+    <path d="M 192.891038 239.233805 
+L 197.516374 239.233805 
+L 197.516374 232.700039 
+L 192.891038 232.700039 
+z
+" clip-path="url(#ivhv1219c_ivhvsvg-p4b3d95fe8f)" style="fill: #1f8a5b"/>
+   </g>
+   <g id="ivhv1219c_ivhvsvg-patch_29">
+    <path d="M 198.672707 239.233805 
+L 203.298043 239.233805 
+L 203.298043 232.700039 
+L 198.672707 232.700039 
+z
+" clip-path="url(#ivhv1219c_ivhvsvg-p4b3d95fe8f)" style="fill: #1f8a5b"/>
+   </g>
+   <g id="ivhv1219c_ivhvsvg-patch_30">
+    <path d="M 204.454377 239.233805 
+L 209.079713 239.233805 
+L 209.079713 252.301338 
+L 204.454377 252.301338 
+z
+" clip-path="url(#ivhv1219c_ivhvsvg-p4b3d95fe8f)" style="fill: #c0392b"/>
+   </g>
+   <g id="ivhv1219c_ivhvsvg-patch_31">
+    <path d="M 210.236047 239.233805 
+L 214.861383 239.233805 
+L 214.861383 250.994585 
+L 210.236047 250.994585 
+z
+" clip-path="url(#ivhv1219c_ivhvsvg-p4b3d95fe8f)" style="fill: #c0392b"/>
+   </g>
+   <g id="ivhv1219c_ivhvsvg-patch_32">
+    <path d="M 216.017717 239.233805 
+L 220.643053 239.233805 
+L 220.643053 249.687831 
+L 216.017717 249.687831 
+z
+" clip-path="url(#ivhv1219c_ivhvsvg-p4b3d95fe8f)" style="fill: #c0392b"/>
+   </g>
+   <g id="ivhv1219c_ivhvsvg-patch_33">
+    <path d="M 221.799387 239.233805 
+L 226.424723 239.233805 
+L 226.424723 247.074325 
+L 221.799387 247.074325 
+z
+" clip-path="url(#ivhv1219c_ivhvsvg-p4b3d95fe8f)" style="fill: #c0392b"/>
+   </g>
+   <g id="ivhv1219c_ivhvsvg-patch_34">
+    <path d="M 227.581057 239.233805 
+L 232.206393 239.233805 
+L 232.206393 243.154065 
+L 227.581057 243.154065 
+z
+" clip-path="url(#ivhv1219c_ivhvsvg-p4b3d95fe8f)" style="fill: #c0392b"/>
+   </g>
+   <g id="ivhv1219c_ivhvsvg-patch_35">
+    <path d="M 233.362727 239.233805 
+L 237.988063 239.233805 
+L 237.988063 241.847312 
+L 233.362727 241.847312 
+z
+" clip-path="url(#ivhv1219c_ivhvsvg-p4b3d95fe8f)" style="fill: #c0392b"/>
+   </g>
+   <g id="ivhv1219c_ivhvsvg-patch_36">
+    <path d="M 239.144397 239.233805 
+L 243.769733 239.233805 
+L 243.769733 235.313545 
+L 239.144397 235.313545 
+z
+" clip-path="url(#ivhv1219c_ivhvsvg-p4b3d95fe8f)" style="fill: #1f8a5b"/>
+   </g>
+   <g id="ivhv1219c_ivhvsvg-patch_37">
+    <path d="M 244.926067 239.233805 
+L 249.551403 239.233805 
+L 249.551403 237.927052 
+L 244.926067 237.927052 
+z
+" clip-path="url(#ivhv1219c_ivhvsvg-p4b3d95fe8f)" style="fill: #1f8a5b"/>
+   </g>
+   <g id="ivhv1219c_ivhvsvg-patch_38">
+    <path d="M 250.707737 239.233805 
+L 255.333073 239.233805 
+L 255.333073 247.074325 
+L 250.707737 247.074325 
+z
+" clip-path="url(#ivhv1219c_ivhvsvg-p4b3d95fe8f)" style="fill: #c0392b"/>
+   </g>
+   <g id="ivhv1219c_ivhvsvg-patch_39">
+    <path d="M 256.489407 239.233805 
+L 261.114743 239.233805 
+L 261.114743 244.460818 
+L 256.489407 244.460818 
+z
+" clip-path="url(#ivhv1219c_ivhvsvg-p4b3d95fe8f)" style="fill: #c0392b"/>
+   </g>
+   <g id="ivhv1219c_ivhvsvg-patch_40">
+    <path d="M 262.271077 239.233805 
+L 266.896412 239.233805 
+L 266.896412 245.767572 
+L 262.271077 245.767572 
+z
+" clip-path="url(#ivhv1219c_ivhvsvg-p4b3d95fe8f)" style="fill: #c0392b"/>
+   </g>
+   <g id="ivhv1219c_ivhvsvg-patch_41">
+    <path d="M 268.052746 239.233805 
+L 272.678082 239.233805 
+L 272.678082 245.767572 
+L 268.052746 245.767572 
+z
+" clip-path="url(#ivhv1219c_ivhvsvg-p4b3d95fe8f)" style="fill: #c0392b"/>
+   </g>
+   <g id="ivhv1219c_ivhvsvg-patch_42">
+    <path d="M 273.834416 239.233805 
+L 278.459752 239.233805 
+L 278.459752 247.074325 
+L 273.834416 247.074325 
+z
+" clip-path="url(#ivhv1219c_ivhvsvg-p4b3d95fe8f)" style="fill: #c0392b"/>
+   </g>
+   <g id="ivhv1219c_ivhvsvg-patch_43">
+    <path d="M 279.616086 239.233805 
+L 284.241422 239.233805 
+L 284.241422 243.154065 
+L 279.616086 243.154065 
+z
+" clip-path="url(#ivhv1219c_ivhvsvg-p4b3d95fe8f)" style="fill: #c0392b"/>
+   </g>
+   <g id="ivhv1219c_ivhvsvg-patch_44">
+    <path d="M 285.397756 239.233805 
+L 290.023092 239.233805 
+L 290.023092 241.847312 
+L 285.397756 241.847312 
+z
+" clip-path="url(#ivhv1219c_ivhvsvg-p4b3d95fe8f)" style="fill: #c0392b"/>
+   </g>
+   <g id="ivhv1219c_ivhvsvg-patch_45">
+    <path d="M 291.179426 239.233805 
+L 295.804762 239.233805 
+L 295.804762 248.381078 
+L 291.179426 248.381078 
+z
+" clip-path="url(#ivhv1219c_ivhvsvg-p4b3d95fe8f)" style="fill: #c0392b"/>
+   </g>
+   <g id="ivhv1219c_ivhvsvg-patch_46">
+    <path d="M 296.961096 239.233805 
+L 301.586432 239.233805 
+L 301.586432 253.608091 
+L 296.961096 253.608091 
+z
+" clip-path="url(#ivhv1219c_ivhvsvg-p4b3d95fe8f)" style="fill: #c0392b"/>
+   </g>
+   <g id="ivhv1219c_ivhvsvg-patch_47">
+    <path d="M 302.742766 239.233805 
+L 307.368102 239.233805 
+L 307.368102 256.221598 
+L 302.742766 256.221598 
+z
+" clip-path="url(#ivhv1219c_ivhvsvg-p4b3d95fe8f)" style="fill: #c0392b"/>
+   </g>
+   <g id="ivhv1219c_ivhvsvg-patch_48">
+    <path d="M 308.524436 239.233805 
+L 313.149772 239.233805 
+L 313.149772 230.086532 
+L 308.524436 230.086532 
+z
+" clip-path="url(#ivhv1219c_ivhvsvg-p4b3d95fe8f)" style="fill: #1f8a5b"/>
+   </g>
+   <g id="ivhv1219c_ivhvsvg-patch_49">
+    <path d="M 314.306106 239.233805 
+L 318.931442 239.233805 
+L 318.931442 194.804193 
+L 314.306106 194.804193 
+z
+" clip-path="url(#ivhv1219c_ivhvsvg-p4b3d95fe8f)" style="fill: #1f8a5b"/>
+   </g>
+   <g id="ivhv1219c_ivhvsvg-patch_50">
+    <path d="M 320.087776 239.233805 
+L 324.713112 239.233805 
+L 324.713112 201.33796 
+L 320.087776 201.33796 
+z
+" clip-path="url(#ivhv1219c_ivhvsvg-p4b3d95fe8f)" style="fill: #1f8a5b"/>
+   </g>
+   <g id="ivhv1219c_ivhvsvg-patch_51">
+    <path d="M 325.869446 239.233805 
+L 330.494782 239.233805 
+L 330.494782 224.859519 
+L 325.869446 224.859519 
+z
+" clip-path="url(#ivhv1219c_ivhvsvg-p4b3d95fe8f)" style="fill: #1f8a5b"/>
+   </g>
+   <g id="ivhv1219c_ivhvsvg-patch_52">
+    <path d="M 331.651116 239.233805 
+L 336.276451 239.233805 
+L 336.276451 241.847312 
+L 331.651116 241.847312 
+z
+" clip-path="url(#ivhv1219c_ivhvsvg-p4b3d95fe8f)" style="fill: #c0392b"/>
+   </g>
+   <g id="ivhv1219c_ivhvsvg-patch_53">
+    <path d="M 337.432785 239.233805 
+L 342.058121 239.233805 
+L 342.058121 243.154065 
+L 337.432785 243.154065 
+z
+" clip-path="url(#ivhv1219c_ivhvsvg-p4b3d95fe8f)" style="fill: #c0392b"/>
+   </g>
+   <g id="ivhv1219c_ivhvsvg-patch_54">
+    <path d="M 343.214455 239.233805 
+L 347.839791 239.233805 
+L 347.839791 257.528351 
+L 343.214455 257.528351 
+z
+" clip-path="url(#ivhv1219c_ivhvsvg-p4b3d95fe8f)" style="fill: #c0392b"/>
+   </g>
+   <g id="ivhv1219c_ivhvsvg-patch_55">
+    <path d="M 348.996125 239.233805 
+L 353.621461 239.233805 
+L 353.621461 253.608091 
+L 348.996125 253.608091 
+z
+" clip-path="url(#ivhv1219c_ivhvsvg-p4b3d95fe8f)" style="fill: #c0392b"/>
+   </g>
+   <g id="ivhv1219c_ivhvsvg-patch_56">
+    <path d="M 354.777795 239.233805 
+L 359.403131 239.233805 
+L 359.403131 253.608091 
+L 354.777795 253.608091 
+z
+" clip-path="url(#ivhv1219c_ivhvsvg-p4b3d95fe8f)" style="fill: #c0392b"/>
+   </g>
+   <g id="ivhv1219c_ivhvsvg-patch_57">
+    <path d="M 360.559465 239.233805 
+L 365.184801 239.233805 
+L 365.184801 258.835104 
+L 360.559465 258.835104 
+z
+" clip-path="url(#ivhv1219c_ivhvsvg-p4b3d95fe8f)" style="fill: #c0392b"/>
+   </g>
+   <g id="ivhv1219c_ivhvsvg-patch_58">
+    <path d="M 366.341135 239.233805 
+L 370.966471 239.233805 
+L 370.966471 258.835104 
+L 366.341135 258.835104 
+z
+" clip-path="url(#ivhv1219c_ivhvsvg-p4b3d95fe8f)" style="fill: #c0392b"/>
+   </g>
+   <g id="ivhv1219c_ivhvsvg-patch_59">
+    <path d="M 372.122805 239.233805 
+L 376.748141 239.233805 
+L 376.748141 250.994585 
+L 372.122805 250.994585 
+z
+" clip-path="url(#ivhv1219c_ivhvsvg-p4b3d95fe8f)" style="fill: #c0392b"/>
+   </g>
+   <g id="ivhv1219c_ivhvsvg-patch_60">
+    <path d="M 377.904475 239.233805 
+L 382.529811 239.233805 
+L 382.529811 248.381078 
+L 377.904475 248.381078 
+z
+" clip-path="url(#ivhv1219c_ivhvsvg-p4b3d95fe8f)" style="fill: #c0392b"/>
+   </g>
+   <g id="ivhv1219c_ivhvsvg-patch_61">
+    <path d="M 383.686145 239.233805 
+L 388.311481 239.233805 
+L 388.311481 240.540558 
+L 383.686145 240.540558 
+z
+" clip-path="url(#ivhv1219c_ivhvsvg-p4b3d95fe8f)" style="fill: #c0392b"/>
+   </g>
+   <g id="ivhv1219c_ivhvsvg-patch_62">
+    <path d="M 389.467815 239.233805 
+L 394.093151 239.233805 
+L 394.093151 254.914845 
+L 389.467815 254.914845 
+z
+" clip-path="url(#ivhv1219c_ivhvsvg-p4b3d95fe8f)" style="fill: #c0392b"/>
+   </g>
+   <g id="ivhv1219c_ivhvsvg-patch_63">
+    <path d="M 395.249485 239.233805 
+L 399.87482 239.233805 
+L 399.87482 262.755364 
+L 395.249485 262.755364 
+z
+" clip-path="url(#ivhv1219c_ivhvsvg-p4b3d95fe8f)" style="fill: #c0392b"/>
+   </g>
+   <g id="ivhv1219c_ivhvsvg-line2d_41">
+    <path d="M 48.985273 239.233805 
+L 416.583847 239.233805 
+" clip-path="url(#ivhv1219c_ivhvsvg-p4b3d95fe8f)" style="fill: none; stroke: #14203c; stroke-linecap: square"/>
+   </g>
+   <g id="ivhv1219c_ivhvsvg-patch_64">
+    <path d="M 48.985273 267.590352 
+L 48.985273 161.220633 
+" style="fill: none; stroke: #b8c0cc; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="ivhv1219c_ivhvsvg-patch_65">
+    <path d="M 48.985273 267.590352 
+L 416.583847 267.590352 
+" style="fill: none; stroke: #b8c0cc; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="ivhv1219c_ivhvsvg-text_20">
+    <text style="font-size: 8px; font-family: 'Inter'; text-anchor: start; fill: #1f8a5b" x="183.640366" y="184.350167" transform="rotate(-0 183.640366 184.350167)">above 1: options price more than ETH just moved</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="ivhv1219c_ivhvsvg-pe4f6a48485">
+   <rect x="48.985273" y="9.72" width="367.598573" height="138.280633"/>
+  </clipPath>
+  <clipPath id="ivhv1219c_ivhvsvg-p4b3d95fe8f">
+   <rect x="48.985273" y="161.220633" width="367.598573" height="106.369718"/>
+  </clipPath>
+ </defs>
+</svg></figure><p>In late October ETH was calm (HV30 near 35) while DVOL sat above 50, so the ratio ran near 1.5. Sellers were well paid. From mid-November realized volatility caught up and the ratio fell below 1 on most days.</p><p>On 3 December it read 0.87. Over the next two days ETH fell 14.8% in a single session and DVOL jumped to 105.</p><div class="take"><div class="t">TAKEAWAY</div><div class="b">Cheap options paid off that time, but one example is not a rule.</div></div><div class="srcs">Sources: Deribit DVOL and Coinbase ETH-USD (TradingView feed), daily 00:00 UTC readings, 23 Oct to 19 Dec 2026; HV30 is a DefiUp calculation.</div></section><section id="03-the-one-day-trap"><div class="sec">03 The one-day trap</div><h2>One session sets the realized number. Take it out and options are fairly priced.</h2><figure><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="100%" viewBox="0 0 460.8 180" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ 
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="ivhv1219c_retssvg-figure_1">
+  <g id="ivhv1219c_retssvg-patch_1">
+   <path d="M 0 180 
+L 460.8 180 
+L 460.8 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="ivhv1219c_retssvg-axes_1">
+   <g id="ivhv1219c_retssvg-patch_2">
+    <path d="M 46.904023 152.390352 
+L 451.08 152.390352 
+L 451.08 9.72 
+L 46.904023 9.72 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="ivhv1219c_retssvg-matplotlib.axis_1">
+    <g id="ivhv1219c_retssvg-xtick_1">
+     <g id="ivhv1219c_retssvg-line2d_1">
+      <path d="M 57.877685 152.390352 
+L 57.877685 9.72 
+" clip-path="url(#ivhv1219c_retssvg-p845d407ed4)" style="fill: none; stroke: #e6eaf0; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="ivhv1219c_retssvg-line2d_2">
+      <defs>
+       <path id="ivhv1219c_retssvg-m88e77d1802" d="M 0 0 
+L 0 3.5 
+" style="stroke: #5a6478; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#ivhv1219c_retssvg-m88e77d1802" x="57.877685" y="152.390352" style="fill: #5a6478; stroke: #5a6478; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="ivhv1219c_retssvg-text_1">
+      <text style="font-size: 9px; font-family: 'Inter'; text-anchor: middle; fill: #5a6478" x="57.877685" y="168.109102" transform="rotate(-0 57.877685 168.109102)">19 Nov</text>
+     </g>
+    </g>
+    <g id="ivhv1219c_retssvg-xtick_2">
+     <g id="ivhv1219c_retssvg-line2d_3">
+      <path d="M 144.187381 152.390352 
+L 144.187381 9.72 
+" clip-path="url(#ivhv1219c_retssvg-p845d407ed4)" style="fill: none; stroke: #e6eaf0; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="ivhv1219c_retssvg-line2d_4">
+      <g>
+       <use xlink:href="#ivhv1219c_retssvg-m88e77d1802" x="144.187381" y="152.390352" style="fill: #5a6478; stroke: #5a6478; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="ivhv1219c_retssvg-text_2">
+      <text style="font-size: 9px; font-family: 'Inter'; text-anchor: middle; fill: #5a6478" x="144.187381" y="168.109102" transform="rotate(-0 144.187381 168.109102)">26 Nov</text>
+     </g>
+    </g>
+    <g id="ivhv1219c_retssvg-xtick_3">
+     <g id="ivhv1219c_retssvg-line2d_5">
+      <path d="M 230.497077 152.390352 
+L 230.497077 9.72 
+" clip-path="url(#ivhv1219c_retssvg-p845d407ed4)" style="fill: none; stroke: #e6eaf0; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="ivhv1219c_retssvg-line2d_6">
+      <g>
+       <use xlink:href="#ivhv1219c_retssvg-m88e77d1802" x="230.497077" y="152.390352" style="fill: #5a6478; stroke: #5a6478; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="ivhv1219c_retssvg-text_3">
+      <text style="font-size: 9px; font-family: 'Inter'; text-anchor: middle; fill: #5a6478" x="230.497077" y="168.109102" transform="rotate(-0 230.497077 168.109102)">3 Dec</text>
+     </g>
+    </g>
+    <g id="ivhv1219c_retssvg-xtick_4">
+     <g id="ivhv1219c_retssvg-line2d_7">
+      <path d="M 316.806773 152.390352 
+L 316.806773 9.72 
+" clip-path="url(#ivhv1219c_retssvg-p845d407ed4)" style="fill: none; stroke: #e6eaf0; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="ivhv1219c_retssvg-line2d_8">
+      <g>
+       <use xlink:href="#ivhv1219c_retssvg-m88e77d1802" x="316.806773" y="152.390352" style="fill: #5a6478; stroke: #5a6478; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="ivhv1219c_retssvg-text_4">
+      <text style="font-size: 9px; font-family: 'Inter'; text-anchor: middle; fill: #5a6478" x="316.806773" y="168.109102" transform="rotate(-0 316.806773 168.109102)">10 Dec</text>
+     </g>
+    </g>
+    <g id="ivhv1219c_retssvg-xtick_5">
+     <g id="ivhv1219c_retssvg-line2d_9">
+      <path d="M 403.116469 152.390352 
+L 403.116469 9.72 
+" clip-path="url(#ivhv1219c_retssvg-p845d407ed4)" style="fill: none; stroke: #e6eaf0; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="ivhv1219c_retssvg-line2d_10">
+      <g>
+       <use xlink:href="#ivhv1219c_retssvg-m88e77d1802" x="403.116469" y="152.390352" style="fill: #5a6478; stroke: #5a6478; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="ivhv1219c_retssvg-text_5">
+      <text style="font-size: 9px; font-family: 'Inter'; text-anchor: middle; fill: #5a6478" x="403.116469" y="168.109102" transform="rotate(-0 403.116469 168.109102)">17 Dec</text>
+     </g>
+    </g>
+   </g>
+   <g id="ivhv1219c_retssvg-matplotlib.axis_2">
+    <g id="ivhv1219c_retssvg-ytick_1">
+     <g id="ivhv1219c_retssvg-line2d_11">
+      <path d="M 46.904023 146.866025 
+L 451.08 146.866025 
+" clip-path="url(#ivhv1219c_retssvg-p845d407ed4)" style="fill: none; stroke: #e6eaf0; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="ivhv1219c_retssvg-line2d_12">
+      <defs>
+       <path id="ivhv1219c_retssvg-m12c81d8cb3" d="M 0 0 
+L -3.5 0 
+" style="stroke: #5a6478; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#ivhv1219c_retssvg-m12c81d8cb3" x="46.904023" y="146.866025" style="fill: #5a6478; stroke: #5a6478; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="ivhv1219c_retssvg-text_6">
+      <text style="font-size: 9px; font-family: 'Inter'; text-anchor: end; fill: #5a6478" x="39.904023" y="151.2254" transform="rotate(-0 39.904023 151.2254)">−15</text>
+     </g>
+    </g>
+    <g id="ivhv1219c_retssvg-ytick_2">
+     <g id="ivhv1219c_retssvg-line2d_13">
+      <path d="M 46.904023 118.10329 
+L 451.08 118.10329 
+" clip-path="url(#ivhv1219c_retssvg-p845d407ed4)" style="fill: none; stroke: #e6eaf0; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="ivhv1219c_retssvg-line2d_14">
+      <g>
+       <use xlink:href="#ivhv1219c_retssvg-m12c81d8cb3" x="46.904023" y="118.10329" style="fill: #5a6478; stroke: #5a6478; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="ivhv1219c_retssvg-text_7">
+      <text style="font-size: 9px; font-family: 'Inter'; text-anchor: end; fill: #5a6478" x="39.904023" y="122.462665" transform="rotate(-0 39.904023 122.462665)">−10</text>
+     </g>
+    </g>
+    <g id="ivhv1219c_retssvg-ytick_3">
+     <g id="ivhv1219c_retssvg-line2d_15">
+      <path d="M 46.904023 89.340555 
+L 451.08 89.340555 
+" clip-path="url(#ivhv1219c_retssvg-p845d407ed4)" style="fill: none; stroke: #e6eaf0; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="ivhv1219c_retssvg-line2d_16">
+      <g>
+       <use xlink:href="#ivhv1219c_retssvg-m12c81d8cb3" x="46.904023" y="89.340555" style="fill: #5a6478; stroke: #5a6478; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="ivhv1219c_retssvg-text_8">
+      <text style="font-size: 9px; font-family: 'Inter'; text-anchor: end; fill: #5a6478" x="39.904023" y="93.69993" transform="rotate(-0 39.904023 93.69993)">−5</text>
+     </g>
+    </g>
+    <g id="ivhv1219c_retssvg-ytick_4">
+     <g id="ivhv1219c_retssvg-line2d_17">
+      <path d="M 46.904023 60.577821 
+L 451.08 60.577821 
+" clip-path="url(#ivhv1219c_retssvg-p845d407ed4)" style="fill: none; stroke: #e6eaf0; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="ivhv1219c_retssvg-line2d_18">
+      <g>
+       <use xlink:href="#ivhv1219c_retssvg-m12c81d8cb3" x="46.904023" y="60.577821" style="fill: #5a6478; stroke: #5a6478; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="ivhv1219c_retssvg-text_9">
+      <text style="font-size: 9px; font-family: 'Inter'; text-anchor: end; fill: #5a6478" x="39.904023" y="64.937196" transform="rotate(-0 39.904023 64.937196)">0</text>
+     </g>
+    </g>
+    <g id="ivhv1219c_retssvg-ytick_5">
+     <g id="ivhv1219c_retssvg-line2d_19">
+      <path d="M 46.904023 31.815086 
+L 451.08 31.815086 
+" clip-path="url(#ivhv1219c_retssvg-p845d407ed4)" style="fill: none; stroke: #e6eaf0; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="ivhv1219c_retssvg-line2d_20">
+      <g>
+       <use xlink:href="#ivhv1219c_retssvg-m12c81d8cb3" x="46.904023" y="31.815086" style="fill: #5a6478; stroke: #5a6478; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="ivhv1219c_retssvg-text_10">
+      <text style="font-size: 9px; font-family: 'Inter'; text-anchor: end; fill: #5a6478" x="39.904023" y="36.174461" transform="rotate(-0 39.904023 36.174461)">5</text>
+     </g>
+    </g>
+    <g id="ivhv1219c_retssvg-text_11">
+     <text style="font-size: 9px; font-family: 'Inter'; text-anchor: middle; fill: #5a6478" x="18.440156" y="81.055176" transform="rotate(-90 18.440156 81.055176)">Daily log return, %</text>
+    </g>
+   </g>
+   <g id="ivhv1219c_retssvg-patch_3">
+    <path d="M 65.275659 60.577821 
+L 75.139624 60.577821 
+L 75.139624 59.602046 
+L 65.275659 59.602046 
+z
+" clip-path="url(#ivhv1219c_retssvg-p845d407ed4)" style="fill: #b9c2d0"/>
+   </g>
+   <g id="ivhv1219c_retssvg-patch_4">
+    <path d="M 77.605615 60.577821 
+L 87.469581 60.577821 
+L 87.469581 107.990842 
+L 77.605615 107.990842 
+z
+" clip-path="url(#ivhv1219c_retssvg-p845d407ed4)" style="fill: #b9c2d0"/>
+   </g>
+   <g id="ivhv1219c_retssvg-patch_5">
+    <path d="M 89.935572 60.577821 
+L 99.799537 60.577821 
+L 99.799537 40.239975 
+L 89.935572 40.239975 
+z
+" clip-path="url(#ivhv1219c_retssvg-p845d407ed4)" style="fill: #b9c2d0"/>
+   </g>
+   <g id="ivhv1219c_retssvg-patch_6">
+    <path d="M 102.265528 60.577821 
+L 112.129494 60.577821 
+L 112.129494 47.416983 
+L 102.265528 47.416983 
+z
+" clip-path="url(#ivhv1219c_retssvg-p845d407ed4)" style="fill: #b9c2d0"/>
+   </g>
+   <g id="ivhv1219c_retssvg-patch_7">
+    <path d="M 114.595485 60.577821 
+L 124.45945 60.577821 
+L 124.45945 62.646203 
+L 114.595485 62.646203 
+z
+" clip-path="url(#ivhv1219c_retssvg-p845d407ed4)" style="fill: #b9c2d0"/>
+   </g>
+   <g id="ivhv1219c_retssvg-patch_8">
+    <path d="M 126.925442 60.577821 
+L 136.789407 60.577821 
+L 136.789407 69.852194 
+L 126.925442 69.852194 
+z
+" clip-path="url(#ivhv1219c_retssvg-p845d407ed4)" style="fill: #b9c2d0"/>
+   </g>
+   <g id="ivhv1219c_retssvg-patch_9">
+    <path d="M 139.255398 60.577821 
+L 149.119363 60.577821 
+L 149.119363 60.044785 
+L 139.255398 60.044785 
+z
+" clip-path="url(#ivhv1219c_retssvg-p845d407ed4)" style="fill: #b9c2d0"/>
+   </g>
+   <g id="ivhv1219c_retssvg-patch_10">
+    <path d="M 151.585355 60.577821 
+L 161.44932 60.577821 
+L 161.44932 58.185254 
+L 151.585355 58.185254 
+z
+" clip-path="url(#ivhv1219c_retssvg-p845d407ed4)" style="fill: #b9c2d0"/>
+   </g>
+   <g id="ivhv1219c_retssvg-patch_11">
+    <path d="M 163.915311 60.577821 
+L 173.779277 60.577821 
+L 173.779277 73.100071 
+L 163.915311 73.100071 
+z
+" clip-path="url(#ivhv1219c_retssvg-p845d407ed4)" style="fill: #b9c2d0"/>
+   </g>
+   <g id="ivhv1219c_retssvg-patch_12">
+    <path d="M 176.245268 60.577821 
+L 186.109233 60.577821 
+L 186.109233 63.714745 
+L 176.245268 63.714745 
+z
+" clip-path="url(#ivhv1219c_retssvg-p845d407ed4)" style="fill: #b9c2d0"/>
+   </g>
+   <g id="ivhv1219c_retssvg-patch_13">
+    <path d="M 188.575224 60.577821 
+L 198.43919 60.577821 
+L 198.43919 63.545722 
+L 188.575224 63.545722 
+z
+" clip-path="url(#ivhv1219c_retssvg-p845d407ed4)" style="fill: #b9c2d0"/>
+   </g>
+   <g id="ivhv1219c_retssvg-patch_14">
+    <path d="M 200.905181 60.577821 
+L 210.769146 60.577821 
+L 210.769146 53.264622 
+L 200.905181 53.264622 
+z
+" clip-path="url(#ivhv1219c_retssvg-p845d407ed4)" style="fill: #b9c2d0"/>
+   </g>
+   <g id="ivhv1219c_retssvg-patch_15">
+    <path d="M 213.235138 60.577821 
+L 223.099103 60.577821 
+L 223.099103 59.396211 
+L 213.235138 59.396211 
+z
+" clip-path="url(#ivhv1219c_retssvg-p845d407ed4)" style="fill: #b9c2d0"/>
+   </g>
+   <g id="ivhv1219c_retssvg-patch_16">
+    <path d="M 225.565094 60.577821 
+L 235.429059 60.577821 
+L 235.429059 62.571677 
+L 225.565094 62.571677 
+z
+" clip-path="url(#ivhv1219c_retssvg-p845d407ed4)" style="fill: #b9c2d0"/>
+   </g>
+   <g id="ivhv1219c_retssvg-patch_17">
+    <path d="M 237.895051 60.577821 
+L 247.759016 60.577821 
+L 247.759016 69.532608 
+L 237.895051 69.532608 
+z
+" clip-path="url(#ivhv1219c_retssvg-p845d407ed4)" style="fill: #b9c2d0"/>
+   </g>
+   <g id="ivhv1219c_retssvg-patch_18">
+    <path d="M 250.225007 60.577821 
+L 260.088973 60.577821 
+L 260.088973 145.905336 
+L 250.225007 145.905336 
+z
+" clip-path="url(#ivhv1219c_retssvg-p845d407ed4)" style="fill: #c0392b"/>
+   </g>
+   <g id="ivhv1219c_retssvg-patch_19">
+    <path d="M 262.554964 60.577821 
+L 272.418929 60.577821 
+L 272.418929 97.098306 
+L 262.554964 97.098306 
+z
+" clip-path="url(#ivhv1219c_retssvg-p845d407ed4)" style="fill: #b9c2d0"/>
+   </g>
+   <g id="ivhv1219c_retssvg-patch_20">
+    <path d="M 274.884921 60.577821 
+L 284.748886 60.577821 
+L 284.748886 16.205016 
+L 274.884921 16.205016 
+z
+" clip-path="url(#ivhv1219c_retssvg-p845d407ed4)" style="fill: #b9c2d0"/>
+   </g>
+   <g id="ivhv1219c_retssvg-patch_21">
+    <path d="M 287.214877 60.577821 
+L 297.078842 60.577821 
+L 297.078842 49.622161 
+L 287.214877 49.622161 
+z
+" clip-path="url(#ivhv1219c_retssvg-p845d407ed4)" style="fill: #b9c2d0"/>
+   </g>
+   <g id="ivhv1219c_retssvg-patch_22">
+    <path d="M 299.544834 60.577821 
+L 309.408799 60.577821 
+L 309.408799 68.008126 
+L 299.544834 68.008126 
+z
+" clip-path="url(#ivhv1219c_retssvg-p845d407ed4)" style="fill: #b9c2d0"/>
+   </g>
+   <g id="ivhv1219c_retssvg-patch_23">
+    <path d="M 311.87479 60.577821 
+L 321.738756 60.577821 
+L 321.738756 31.000103 
+L 311.87479 31.000103 
+z
+" clip-path="url(#ivhv1219c_retssvg-p845d407ed4)" style="fill: #b9c2d0"/>
+   </g>
+   <g id="ivhv1219c_retssvg-patch_24">
+    <path d="M 324.204747 60.577821 
+L 334.068712 60.577821 
+L 334.068712 84.224284 
+L 324.204747 84.224284 
+z
+" clip-path="url(#ivhv1219c_retssvg-p845d407ed4)" style="fill: #b9c2d0"/>
+   </g>
+   <g id="ivhv1219c_retssvg-patch_25">
+    <path d="M 336.534703 60.577821 
+L 346.398669 60.577821 
+L 346.398669 62.176348 
+L 336.534703 62.176348 
+z
+" clip-path="url(#ivhv1219c_retssvg-p845d407ed4)" style="fill: #b9c2d0"/>
+   </g>
+   <g id="ivhv1219c_retssvg-patch_26">
+    <path d="M 348.86466 60.577821 
+L 358.728625 60.577821 
+L 358.728625 51.240643 
+L 348.86466 51.240643 
+z
+" clip-path="url(#ivhv1219c_retssvg-p845d407ed4)" style="fill: #b9c2d0"/>
+   </g>
+   <g id="ivhv1219c_retssvg-patch_27">
+    <path d="M 361.194617 60.577821 
+L 371.058582 60.577821 
+L 371.058582 58.411413 
+L 361.194617 58.411413 
+z
+" clip-path="url(#ivhv1219c_retssvg-p845d407ed4)" style="fill: #b9c2d0"/>
+   </g>
+   <g id="ivhv1219c_retssvg-patch_28">
+    <path d="M 373.524573 60.577821 
+L 383.388538 60.577821 
+L 383.388538 100.694961 
+L 373.524573 100.694961 
+z
+" clip-path="url(#ivhv1219c_retssvg-p845d407ed4)" style="fill: #b9c2d0"/>
+   </g>
+   <g id="ivhv1219c_retssvg-patch_29">
+    <path d="M 385.85453 60.577821 
+L 395.718495 60.577821 
+L 395.718495 49.609439 
+L 385.85453 49.609439 
+z
+" clip-path="url(#ivhv1219c_retssvg-p845d407ed4)" style="fill: #b9c2d0"/>
+   </g>
+   <g id="ivhv1219c_retssvg-patch_30">
+    <path d="M 398.184486 60.577821 
+L 408.048452 60.577821 
+L 408.048452 80.394113 
+L 398.184486 80.394113 
+z
+" clip-path="url(#ivhv1219c_retssvg-p845d407ed4)" style="fill: #b9c2d0"/>
+   </g>
+   <g id="ivhv1219c_retssvg-patch_31">
+    <path d="M 410.514443 60.577821 
+L 420.378408 60.577821 
+L 420.378408 26.739382 
+L 410.514443 26.739382 
+z
+" clip-path="url(#ivhv1219c_retssvg-p845d407ed4)" style="fill: #b9c2d0"/>
+   </g>
+   <g id="ivhv1219c_retssvg-patch_32">
+    <path d="M 422.844399 60.577821 
+L 432.708365 60.577821 
+L 432.708365 28.180236 
+L 422.844399 28.180236 
+z
+" clip-path="url(#ivhv1219c_retssvg-p845d407ed4)" style="fill: #b9c2d0"/>
+   </g>
+   <g id="ivhv1219c_retssvg-line2d_21">
+    <path d="M 46.904023 60.577821 
+L 451.08 60.577821 
+" clip-path="url(#ivhv1219c_retssvg-p845d407ed4)" style="fill: none; stroke: #14203c; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="ivhv1219c_retssvg-patch_33">
+    <path d="M 46.904023 152.390352 
+L 46.904023 9.72 
+" style="fill: none; stroke: #b8c0cc; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="ivhv1219c_retssvg-patch_34">
+    <path d="M 46.904023 152.390352 
+L 451.08 152.390352 
+" style="fill: none; stroke: #b8c0cc; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="ivhv1219c_retssvg-text_12">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'Inter'; text-anchor: start; fill: #c0392b" x="264.15699" y="143.905336" transform="rotate(-0 264.15699 143.905336)">5 Dec −14.8%</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="ivhv1219c_retssvg-p845d407ed4">
+   <rect x="46.904023" y="9.72" width="404.175977" height="142.670352"/>
+  </clipPath>
+ </defs>
+</svg></figure><div class="tw"><table><tr><th class="">Realized volatility over the same 30 days</th><th class="v">HV30</th><th class="v">DVOL 70.6 against it</th></tr><tr><td class="">All 30 days</td><td class="v">86.4</td><td class="v">0.82</td></tr><tr><td class="">Without 5 Dec (−14.8%)</td><td class="v">70.4</td><td class="v">1.00</td></tr><tr><td class="">Without the two largest days</td><td class="v">64.7</td><td class="v">1.09</td></tr></table></div><p>Close-to-close volatility squares each return, so one crash day dominates the whole month. It also leaves on a fixed date: the −8.2% day of 21 November drops out of the 30-day window on 21 December, and 5 December drops out on 4 January. Unless new large moves arrive, HV30 falls by itself and the "cheap" signal disappears without any change in option prices.</p><div class="take"><div class="t">TAKEAWAY</div><div class="b">A low ratio driven by one outlier day says more about the past than about the next 30 days.</div></div><div class="srcs">Sources: Coinbase ETH-USD daily closes at 00:00 UTC (TradingView feed), 19 Nov to 19 Dec 2026; DefiUp calculation.</div></section><section id="04-how-each-side-should-read-it"><div class="sec">04 How each side should read it</div><h2>Same ratio, two different questions.</h2><div class="tw"><table><tr><th class="">DVOL against realized volatility over the following 7 days (51 days)</th><th class="v">Days</th><th class="v">Next 7 days moved more than priced</th></tr><tr><td class="">Ratio below 0.9</td><td class="v">5</td><td class="v">4 of 5</td></tr><tr><td class="">Ratio 0.9 to 1.2</td><td class="v">31</td><td class="v">19 of 31</td></tr><tr><td class="">Ratio 1.2 or higher</td><td class="v">15</td><td class="v">7 of 15</td></tr></table></div><div class="two"><div><h3>If you sell options</h3><ul><li>A ratio below 1 means you are paid less than the movement ETH just delivered.</li><li>Ask whether that movement was one shock or a new regime. One shock fades; a regime does not.</li><li>Your loss comes from the move you did not price, so size for the tail, not for the average day.</li></ul></div><div><h3>If you buy options</h3><ul><li>A low ratio makes movement cheaper to own, not more likely.</li><li>You need realized volatility above the implied you paid, before the option's time value runs out.</li><li>A cheap option can still expire worthless. The premium is the most you can lose; plan for losing it.</li></ul></div></div><div class="take"><div class="t">TAKEAWAY</div><div class="b">Read this table as a description, not a backtest. The five low-ratio days cluster around the 5 December crash, and eight weeks of one asset prove nothing about the next eight.</div></div><div class="srcs">Sources: Deribit DVOL and Coinbase ETH-USD (TradingView feed), start dates 23 Oct to 12 Dec 2026; forward 7-day realized volatility is a DefiUp calculation.</div></section><section id="05-a-five-point-checklist"><div class="sec">05 A five-point checklist</div><h2>Before you call options cheap or expensive.</h2><ol><li><b>Match the horizon.</b> DVOL is a 30-day measure. Compare it with 30-day realized volatility, not 7-day or 90-day.</li><li><b>Look inside the window.</b> Recompute realized volatility without the largest day. If the ratio jumps back to 1, one shock is doing the work.</li><li><b>Mark the drop-out dates.</b> Write down when each big day leaves the window. Here: 21 December and 4 January.</li><li><b>Check the calendar.</b> Known events move implied volatility before they move price: US PCE and Q3 GDP on 23 December, Deribit's quarterly expiry on 25 December, thin holiday liquidity.</li><li><b>Size so that being wrong is survivable.</b> The ratio tells you about price, not direction or timing.</li></ol><div class="q">Question for options traders: for this comparison, do you use close-to-close realized volatility, or a range-based estimator such as Parkinson or Garman-Klass, which reacts less to a single closing print?</div><div class="srcs">Sources: US Bureau of Economic Analysis release schedule; Deribit expiry calendar.</div></section>
+<div class="dlbox"><div><b>The full 5-page note</b><div class="disc">Charts, tables and sources, as a PDF.</div></div><a class="btn" href="../DefiUp_Options_Risk_Explained_01_IV_vs_HV.pdf">Download PDF</a></div>
+<div class="share">Share: <a href="https://x.com/intent/tweet?url=https://defiup.github.io/research/2026-12-19-eth-options-iv-vs-hv/&text=Are%20ETH%20options%20cheap?%20One%20day%20says%20yes">X</a><a href="https://t.me/share/url?url=https://defiup.github.io/research/2026-12-19-eth-options-iv-vs-hv/">Telegram</a></div>
+<p class="disc">Analysis, not investment advice. Figures as of the times stated in each section. Set in the common layout on 27 December 2026. The numbers are the ones first published.</p>
 </article></div>
 <footer class="site"><div class="wrap"><div class="cols">
 <div><a class="logo" href="../../"><span class="chip"><img src="../../assets/icon.png" alt=""></span><span>DefiUp<small>RESEARCH</small></span></a>
@@ -32,4 +1449,4 @@
 <div><h4>Explore</h4><a href="../../daily/">Daily notes</a><a href="../../reports/">Weekly reports</a><a href="../../research/">Research notes</a><a href="../../track-record/">Track record</a><a href="../../about/">About</a></div>
 <div><h4>Contact</h4><div class="soc"><a class="i-mail" href="mailto:defiupmail@gmail.com" title="Email: defiupmail@gmail.com" aria-label="Email: defiupmail@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h20a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm10 9.2L2.6 6.6v1.9L12 15.1l9.4-6.6V6.6z"/></svg></a><a class="i-telegram" href="https://t.me/defiupchannel" title="Telegram" aria-label="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a><a class="i-x" href="https://x.com/DefiUpX" title="X" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg></a><a class="i-instagram" href="https://www.instagram.com/defiup/" title="Instagram" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a><a class="i-youtube" href="https://www.youtube.com/@defiup" title="YouTube" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a><a class="i-substack" href="https://defiup.substack.com" title="Substack" aria-label="Substack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg></a><a class="i-tradingview" href="https://www.tradingview.com/u/defiup/" title="TradingView" aria-label="TradingView"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.8654 8.2789c0 1.3541-1.0978 2.4519-2.452 2.4519-1.354 0-2.4519-1.0978-2.4519-2.452 0-1.354 1.0978-2.4518 2.452-2.4518 1.3541 0 2.4519 1.0977 2.4519 2.4519zM9.75 6H0v4.9038h4.8462v7.2692H9.75Zm8.5962 0H24l-5.1058 12.173h-5.6538z"/></svg></a><a class="i-coinmarketcap" href="https://coinmarketcap.com/community/profile/defiup/" title="CoinMarketCap" aria-label="CoinMarketCap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.738 14.341c-.419.265-.912.298-1.286.087-.476-.27-.738-.898-.738-1.774v-2.618c0-1.264-.5-2.164-1.336-2.407-1.416-.413-2.482 1.32-2.882 1.972l-2.498 4.05v-4.95c-.028-1.14-.398-1.821-1.1-2.027-.466-.135-1.161-.081-1.837.953l-5.597 8.987A9.875 9.875 0 0 1 2.326 12c0-5.414 4.339-9.818 9.672-9.818 5.332 0 9.67 4.404 9.67 9.818.004.018.002.034.003.053.05 1.049-.29 1.883-.933 2.29zm3.08-2.34-.001-.055C23.787 5.353 18.497 0 11.997 0 5.48 0 .177 5.383.177 12c0 6.616 5.303 12 11.82 12 2.991 0 5.846-1.137 8.037-3.2.435-.41.46-1.1.057-1.541a1.064 1.064 0 0 0-1.519-.059 9.56 9.56 0 0 1-6.574 2.618c-2.856 0-5.425-1.263-7.197-3.268l5.048-8.105v3.737c0 1.794.696 2.374 1.28 2.544.584.17 1.476.054 2.413-1.468.998-1.614 2.025-3.297 3.023-4.88v2.276c0 1.678.672 3.02 1.843 3.68 1.056.597 2.384.543 3.465-.14 1.312-.828 2.018-2.354 1.944-4.193z"/></svg></a></div></div>
 </div><div class="legal">© 2026 DefiUp Research. Analysis, not investment advice. Nothing on this site is an offer or a recommendation to buy or sell any asset.</div></div></footer>
-<script src="../../assets/site.js?v=749e7fbd"></script></body></html>
+<script src="../../assets/site.js?v=e62aaadf"></script></body></html>

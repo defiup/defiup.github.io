@@ -1,10 +1,30 @@
 {
  "reports/2026-w51/": {
   "date": "24 December 2026",
-  "text": "Hours in the first version were one hour late, because our price feed labels each hourly close one hour after it happened. Corrected values, Monday 14 December 00:00 to Sunday 20 December 00:00 UTC, Coinbase and Deribit: ETH $1,469.06 to $1,563.08, +6.4% (first version +5.9%); BTC $47,568 to $47,045, -1.1% (first version -1.4%); ETH/BTC 0.03088 to 0.03322, +7.6%. The ETH low of $1,311 and the volatility peak came in the hour to 17:00 UTC on 16 December, the BTC low of $42,641 in the hour to 18:00, and the ETH high of $1,575 in the hour to 08:00 on 19 December. DVOL went from 71.6 to 72.8 for ETH and from 66.2 to 66.9 for BTC. Highs, lows and the conclusions do not change. The PDF and the video still show the first version."
+  "text": "Hours in the first version were one hour late, because our price feed labels each hourly close one hour after it happened. Corrected values, Monday 14 December 00:00 to Sunday 20 December 00:00 UTC, Coinbase and Deribit: ETH $1,469.06 to $1,563.08, +6.4% (first version +5.9%); BTC $47,568 to $47,045, −1.1% (first version −1.4%); ETH/BTC 0.03088 to 0.03322, +7.6%. The ETH low of $1,311 and the volatility peak came in the hour to 17:00 UTC on 16 December, the BTC low of $42,641 in the hour to 18:00, and the ETH high of $1,575 in the hour to 08:00 on 19 December. DVOL went from 71.6 to 72.8 for ETH and from 66.2 to 66.9 for BTC. Highs, lows and the conclusions do not change. The PDF and the video still show the first version."
  },
  "reports/2026-w50/": {
   "date": "27 December 2026",
-  "text": "Three points of the first version, checked again. (1) The daily prices were single readings near 23:00 UTC, not highs, and the Bitcoin ones were an hour old. On Coinbase daily candles the week high came on 9 December at $1,541 for ETH and $51,134 for BTC; that day closed at $1,510 and $50,439. (2) The first version said both ETF groups lost money on the last two days. Bitcoin's did; ETH funds took in $19M on 10 December and lost $3M on 11 December. (3) It gave the 7-day mean of the Coinbase premium as -0.10%; recomputed from hourly prices it is -0.06%. The conclusions do not change."
+  "text": "Three points of the first version, checked again. (1) The daily prices were single readings near 23:00 UTC, not highs, and the Bitcoin ones were an hour old. On Coinbase daily candles the week high came on 9 December at $1,541 for ETH and $51,134 for BTC; that day closed at $1,510 and $50,439. (2) The first version said both ETF groups lost money on the last two days. Bitcoin's did; ETH funds took in $19M on 10 December and lost $3M on 11 December. (3) It gave the 7-day mean of the Coinbase premium as −0.10%; recomputed from hourly prices it is −0.06%. The conclusions do not change."
+ },
+ "research/2026-12-19-eth-options-iv-vs-hv/": {
+  "date": "27 December 2026",
+  "text": "The hourly price feed behind the first version labelled each close one hour late. With the hours corrected, 19 December 00:00 UTC reads: ETH $1,514.88, DVOL 71.05, HV30 79.8, ratio 0.89 (first version $1,518.75, 70.6, 86.4 and 0.82). Without the largest day HV30 is 66.9 and the ratio 1.06; without the two largest days 61.2 and 1.16. The 5 December fall was 12.3% close to close (log return −13.1%; first version −14.8%). The ratio was 0.95, not 0.87, on 3 December. From mid-November it was below 1 on 18 of 35 days, about half rather than most. In the table of section 04, no start day has a ratio below 0.9, 22 of 36 days between 0.9 and 1.2 moved more than priced, and 7 of 15 above. The conclusion stands and is stronger: one crash day makes options look cheap."
+ },
+ "research/2026-12-23-event-premium/": {
+  "date": "27 December 2026",
+  "text": "Section 04 used −14.8% for the fall of 5 December, from a price feed that was one hour late. The corrected close-to-close fall is 12.3%, so a day like that would cost the seller of this straddle about $186 at expiry, not $224, against $58 collected. Nothing else changes."
+ },
+ "research/2026-12-18-weekly-macro-note-w51/": {
+  "date": "27 December 2026",
+  "text": "Two points of the first version. (1) It called the $49.2M that Ether ETFs took in on 17 December the largest inflow since 9 December. That was too modest: no day from 23 November, where our Farside table starts, to 17 December was larger. The sentence is corrected below. (2) The hourly price feed was one hour late: from 11 to 18 December, 20:00 UTC, ETH gained 4.0% and BTC lost 1.9% (first version +3.8% and −2.2%). The conclusions do not change."
+ },
+ "daily/2026-12-17/": {
+  "date": "27 December 2026",
+  "text": "The 7-day changes of the first version came from a price feed that was one hour late. With the hours corrected, ETH lost 5.1% and BTC 7.4% in the 7 days to 06:00 UTC (first version −5.7% and −7.8%)."
+ },
+ "daily/2026-12-18/": {
+  "date": "27 December 2026",
+  "text": "Two points of the first version. (1) It called the $49M that Ether ETFs took in on 17 December the biggest inflow since 9 December. It was larger than any day since at least 23 November, where our Farside table starts. (2) The 7-day changes came from a price feed that was one hour late; corrected to 20:00 UTC they are +4.0% for ETH and −1.9% for BTC (first version +3.8% and −2.2%)."
  }
 }

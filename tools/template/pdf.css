@@ -1,0 +1,51 @@
+@page { size: 519.12pt 648pt; margin: 0; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Inter, sans-serif; color: #14203C; }
+.page { width: 519.12pt; height: 648pt; position: relative; overflow: hidden; page-break-after: always; background: #fff; padding: 30pt 30pt 0 30pt; }
+.cover { background: #0B1736; color: #fff; padding: 34pt; }
+.chip { background: #fff; border-radius: 7pt; padding: 6pt 9pt; display: inline-block; }
+.chip img { height: 24pt; display: block; }
+.cdate { position: absolute; right: 34pt; top: 44pt; color: #9FB0CF; font-size: 9pt; }
+.kicker { color: #3CDC96; font-size: 7.5pt; font-weight: 700; letter-spacing: .06em; margin-top: 70pt; text-transform: uppercase; }
+.ctitle { font-size: 29pt; font-weight: 800; line-height: 1.12; margin: 10pt 0 12pt; letter-spacing: -.01em; }
+.csub { font-size: 11.5pt; color: #C9D3E6; line-height: 1.45; max-width: 400pt; }
+.rule { width: 40pt; height: 3pt; background: #3CDC96; margin: 18pt 0 14pt; border-radius: 2pt; }
+.toc { font-size: 9.5pt; line-height: 2.0; color: #E6ECF7; }
+.toc b { color: #3CDC96; display: inline-block; width: 22pt; font-weight: 700; }
+.cfoot { position: absolute; bottom: 26pt; left: 34pt; right: 34pt; font-size: 7.5pt; color: #8FA0C0; display: flex; justify-content: space-between; }
+.cfoot .sw { color: #3CDC96; font-weight: 700; }
+.hdr { display: flex; justify-content: space-between; font-size: 6.5pt; color: #6B7488; border-bottom: .6pt solid #D9DEE7; padding-bottom: 5pt; }
+.hdr b { color: #0B1736; letter-spacing: .05em; }
+.sec { color: #1F8A5B; font-size: 7pt; font-weight: 700; letter-spacing: .06em; margin-top: 14pt; text-transform: uppercase; }
+h1 { font-size: 15.5pt; line-height: 1.22; margin: 4pt 0 10pt; font-weight: 800; letter-spacing: -.01em; }
+p { font-size: 8.4pt; line-height: 1.5; margin: 0 0 7pt; color: #2A3550; }
+table { width: 100%; border-collapse: collapse; font-size: 8pt; margin: 4pt 0 9pt; }
+th { text-align: left; font-weight: 600; color: #6B7488; font-size: 7pt; border-bottom: .6pt solid #C9D0DB; padding: 3pt 0; }
+td { padding: 4.2pt 0; border-bottom: .5pt solid #EEF1F5; }
+td:not(.v) { padding-right: 7pt; }
+td.v, th.v { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+.pos { color: #1F8A5B; } .neg { color: #C0392B; }
+.take { background: #E9F7EF; border-left: 3pt solid #1F8A5B; padding: 7pt 10pt; margin: 8pt 0; }
+.take .t { color: #1F8A5B; font-size: 6.5pt; font-weight: 800; letter-spacing: .06em; }
+.take .b { font-size: 8.4pt; font-weight: 600; margin-top: 2pt; line-height: 1.45; }
+.chart svg { width: 100%; height: auto; display: block; }
+.img { width: 100%; display: block; margin: 2pt 0 6pt; }
+.two { display: flex; gap: 12pt; }
+.two > div { flex: 1; background: #F4F6F9; border-radius: 5pt; padding: 8pt 10pt; }
+.two h3 { font-size: 8.5pt; margin: 0 0 4pt; }
+.two ul { margin: 0; padding-left: 12pt; font-size: 7.9pt; line-height: 1.45; color: #2A3550; }
+.q { background: #0B1736; color: #fff; border-radius: 6pt; padding: 10pt 12pt; font-size: 8.6pt; font-weight: 600; line-height: 1.45; margin-top: 10pt; }
+.foot { position: absolute; bottom: 16pt; left: 30pt; right: 30pt; font-size: 6pt; color: #8A93A6; }
+.foot .src { border-top: .6pt solid #D9DEE7; padding-top: 5pt; margin-bottom: 4pt; }
+.foot .row { display: flex; justify-content: space-between; }
+.foot .row b { color: #0B1736; }
+figure { margin: 0; }
+figure svg, figure img { width: 100%; height: auto; display: block; margin: 0 0 6pt; }
+.kicker { margin-top: 44pt; }
+.cover .toc { line-height: 1.72; }
+.corr { position: absolute; bottom: 48pt; left: 34pt; right: 34pt; font-size: 7.4pt; line-height: 1.45; color: #C9D3E6; border-top: .6pt solid #33456F; padding-top: 7pt; }
+.corr b { color: #3CDC96; }
+.src2 { font-size: 6.2pt; color: #8A93A6; margin: 2pt 0 0; }
+.block + .block { border-top: .6pt solid #D9DEE7; margin-top: 10pt; }
+ol { font-size: 8.4pt; line-height: 1.55; margin: 0 0 7pt; padding-left: 14pt; color: #2A3550; } ol li { margin: 0 0 4pt; }
+.cp { display: flex; gap: 10pt; } .cp figure { flex: 1; min-width: 0; }

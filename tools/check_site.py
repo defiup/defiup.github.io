@@ -12,7 +12,7 @@ for j in sorted((ROOT / "tools/daily").glob("*.json")):
         fails.append(f"daily {meta['date']}: text file missing"); continue
     if hashlib.sha256(txt.read_bytes()).hexdigest() != meta.get("source_sha256"):
         fails.append(f"daily {meta['date']}: text differs from the gated post (sha mismatch)")
-    if not (ROOT / f"daily/{meta['date']}/index.html").exists():
+    if not (ROOT / f"daily/{meta['date']}/index.html").exists() or not j.with_suffix('.py').exists():
         fails.append(f"daily {meta['date']}: page not built")
 
 # 2. Privacy: nothing about the robot, paper robots, the fund, own engines or trades; no LinkedIn.
@@ -66,22 +66,37 @@ for fc in json.loads((ROOT / "tools/forecasts.json").read_text(encoding="utf-8")
     if fc["outcome"] is not None and not fc.get("evidence"):
         fails.append(f"forecast {fc['id']}: scored without an evidence note (source and value)")
 
-# 5. Weekly reports: every week has the same structure and is on the list page (user, 2026-12-27).
-lst = (ROOT / "reports/index.html").read_text(encoding="utf-8")
-for d in sorted((ROOT / "reports").glob("20*-w*")):
-    t = (d / "index.html").read_text(encoding="utf-8"); art = t[t.find('<article class="weekly">'):t.find("</article>")]
-    if '<article class="weekly">' not in t: fails.append(f"reports/{d.name}: not built from the weekly template"); continue
-    if f"reports/{d.name}/" not in lst: fails.append(f"reports/{d.name}: missing from the list page")
-    if art.count("<div") != art.count("</div>"): fails.append(f"reports/{d.name}: unbalanced blocks, the layout breaks")
-    n = art.count("<section id=")
-    if n < 8 or art.count('class="srcs"') != n or "Key takeaways" not in art or "Page 1 of" in art: fails.append(f"reports/{d.name}: structure differs from the other weeks")
+# 5. One structure for every article (user, 2026-12-27): weekly, research, daily. No slide or page pictures inside an article, only a PDF button.
+sys.path.insert(0, str(ROOT / "tools")); from article import all_of
+MIN = {"weekly": 8, "research": 5, "daily": 8}
+for kind in MIN:
+    A = all_of(kind); folder = A[0][0]["folder"]; lst = (ROOT / folder / "index.html").read_text(encoding="utf-8")
+    for d in (ROOT / folder).iterdir():
+        if d.is_dir() and f"{folder}/{d.name}/" not in {m["rel"] for m, _ in A}: fails.append(f"{folder}/{d.name}: page without a content file")
+    for m, S in A:
+        t = (ROOT / m["rel"] / "index.html").read_text(encoding="utf-8"); a = t.find('<article class="std-article">'); art = t[a:t.find("</article>")]
+        if a < 0: fails.append(f"{m['rel']}: not built from the common template"); continue
+        if m["rel"] not in lst: fails.append(f"{m['rel']}: missing from its list page")
+        if art.count("<div") != art.count("</div>"): fails.append(f"{m['rel']}: unbalanced blocks, the layout breaks")
+        n = art.count("<section id=")
+        if n < MIN[kind] or art.count('class="srcs"') != n or "Key takeaways" not in art or 'class="dlbox"' not in art: fails.append(f"{m['rel']}: structure differs from the common one")
+        for u in re.findall(r'<img src="([^"]+)"', art):
+            if "assets/charts/" not in u and 'class="vimg"' not in art: fails.append(f"{m['rel']}: picture that is not a chart: {u}")
+# 6. Daily notes: every number on the page stands in the gated post text, with the same sign.
+num = re.compile(r"([+−]?)[$]?(\d[\d,]*(?:\.\d+)?)")
+for m, S in all_of("daily"):
+    txt = (ROOT / f"tools/daily/{m['key']}.txt").read_text(encoding="utf-8"); have = {}
+    for g, v in num.findall(txt): have.setdefault(v.strip(","), set()).add(g)
+    page = " | ".join(m["keys"] + [m["title"], m["dek"]] + [s[2] + " | " + re.sub(r"<svg.*?</svg>", " ", s[3], flags=re.S) + " | " + s[4] for s in S])
+    page = html.unescape(re.sub(r"<[^>]+>", " | ", page))
+    for x in num.finditer(page):
+        g, v = x.group(1), x.group(2).strip(",")
+        if v not in have: fails.append(f"daily {m['key']}: number {g}{v} is not in the post text … {page[max(0, x.start() - 40):x.end() + 20]}")
+        elif g and g not in have[v] and "" not in have[v]: fails.append(f"daily {m['key']}: sign of {g}{v} differs from the post text")
 
 build = (ROOT / "version.txt").read_text().strip()
 for f in ROOT.rglob("index.html"):
     if f'data-build="{build}"' not in f.read_text(encoding="utf-8"): fails.append(f"{f.relative_to(ROOT)}: not from this build")
-for j in (ROOT / "tools/docs").glob("*.json"):
-    d = json.loads(j.read_text(encoding="utf-8")); lst = ROOT / ("reports" if d["kind"] == "report" else "research") / "index.html"
-    if d["rel"] not in lst.read_text(encoding="utf-8"): fails.append(f"{d['key']}: missing from its list page")
 
 if fails:
     print("SITE CHECK FAILED:"); [print(" -", x) for x in fails]; sys.exit(1)

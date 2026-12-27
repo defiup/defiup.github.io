@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="460.8pt" height="180pt" viewBox="0 0 460.8 180" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-27T12:02:19.676117</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 180 
+L 460.8 180 
+L 460.8 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 43.101523 141.500703 
+L 451.08 141.500703 
+L 451.08 10.698887 
+L 43.101523 10.698887 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="mcaf231f12a" d="M 0 0 
+L 0 3.5 
+" style="stroke: #5a6478; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#mcaf231f12a" x="101.64389" y="141.500703" style="fill: #5a6478; stroke: #5a6478; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 9px; font-family: 'Inter'; fill: #5a6478" transform="translate(55.187015 157.219453)">To Thu 24 Dec, 08:00</text>
+      <text style="font-size: 9px; font-family: 'Inter'; fill: #5a6478" transform="translate(64.720686 168.109102)">PCE report inside</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#mcaf231f12a" x="247.090762" y="141.500703" style="fill: #5a6478; stroke: #5a6478; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 9px; font-family: 'Inter'; fill: #5a6478" transform="translate(203.527949 157.219453)">Thu 24 to Fri 25 Dec</text>
+      <text style="font-size: 9px; font-family: 'Inter'; fill: #5a6478" transform="translate(211.156855 168.109102)">short US session</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#mcaf231f12a" x="392.537634" y="141.500703" style="fill: #5a6478; stroke: #5a6478; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 9px; font-family: 'Inter'; fill: #5a6478" transform="translate(350.359978 157.219453)">Fri 25 to Sat 26 Dec</text>
+      <text style="font-size: 9px; font-family: 'Inter'; fill: #5a6478" transform="translate(352.628259 168.109102)">US markets closed</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_4">
+      <path d="M 43.101523 141.500703 
+L 451.08 141.500703 
+" clip-path="url(#pac6ce112b6)" style="fill: none; stroke: #e6eaf0; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_5">
+      <defs>
+       <path id="m1e76deed06" d="M 0 0 
+L -3.5 0 
+" style="stroke: #5a6478; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m1e76deed06" x="43.101523" y="141.500703" style="fill: #5a6478; stroke: #5a6478; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 9px; font-family: 'Inter'; text-anchor: end; fill: #5a6478" x="36.101523" y="145.860078" transform="rotate(-0 36.101523 145.860078)">0</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_6">
+      <path d="M 43.101523 109.597821 
+L 451.08 109.597821 
+" clip-path="url(#pac6ce112b6)" style="fill: none; stroke: #e6eaf0; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_7">
+      <g>
+       <use xlink:href="#m1e76deed06" x="43.101523" y="109.597821" style="fill: #5a6478; stroke: #5a6478; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 9px; font-family: 'Inter'; text-anchor: end; fill: #5a6478" x="36.101523" y="113.957196" transform="rotate(-0 36.101523 113.957196)">20</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_8">
+      <path d="M 43.101523 77.694939 
+L 451.08 77.694939 
+" clip-path="url(#pac6ce112b6)" style="fill: none; stroke: #e6eaf0; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_9">
+      <g>
+       <use xlink:href="#m1e76deed06" x="43.101523" y="77.694939" style="fill: #5a6478; stroke: #5a6478; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 9px; font-family: 'Inter'; text-anchor: end; fill: #5a6478" x="36.101523" y="82.054314" transform="rotate(-0 36.101523 82.054314)">40</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_10">
+      <path d="M 43.101523 45.792057 
+L 451.08 45.792057 
+" clip-path="url(#pac6ce112b6)" style="fill: none; stroke: #e6eaf0; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_11">
+      <g>
+       <use xlink:href="#m1e76deed06" x="43.101523" y="45.792057" style="fill: #5a6478; stroke: #5a6478; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font-size: 9px; font-family: 'Inter'; text-anchor: end; fill: #5a6478" x="36.101523" y="50.151432" transform="rotate(-0 36.101523 50.151432)">60</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_12">
+      <path d="M 43.101523 13.889175 
+L 451.08 13.889175 
+" clip-path="url(#pac6ce112b6)" style="fill: none; stroke: #e6eaf0; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_13">
+      <g>
+       <use xlink:href="#m1e76deed06" x="43.101523" y="13.889175" style="fill: #5a6478; stroke: #5a6478; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 9px; font-family: 'Inter'; text-anchor: end; fill: #5a6478" x="36.101523" y="18.24855" transform="rotate(-0 36.101523 18.24855)">80</text>
+     </g>
+    </g>
+    <g id="text_9">
+     <text style="font-size: 9px; font-family: 'Inter'; text-anchor: middle; fill: #5a6478" x="18.43875" y="76.099795" transform="rotate(-90 18.43875 76.099795)">Implied vol of that day</text>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 61.646 141.500703 
+L 141.641779 141.500703 
+L 141.641779 34.30702 
+L 61.646 34.30702 
+z
+" clip-path="url(#pac6ce112b6)" style="fill: #3b5ba9"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 207.092872 141.500703 
+L 287.088652 141.500703 
+L 287.088652 43.080312 
+L 207.092872 43.080312 
+z
+" clip-path="url(#pac6ce112b6)" style="fill: #b9c2d0"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 352.539744 141.500703 
+L 432.535524 141.500703 
+L 432.535524 62.381556 
+L 352.539744 62.381556 
+z
+" clip-path="url(#pac6ce112b6)" style="fill: #b9c2d0"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 43.101523 141.500703 
+L 43.101523 10.698887 
+" style="fill: none; stroke: #b8c0cc; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 43.101523 141.500703 
+L 451.08 141.500703 
+" style="fill: none; stroke: #b8c0cc; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_10">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Inter'; text-anchor: middle; fill: #14203c" x="101.64389" y="30.30702" transform="rotate(-0 101.64389 30.30702)">67.2  (±3.5% a day)</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Inter'; text-anchor: middle; fill: #14203c" x="247.090762" y="39.080312" transform="rotate(-0 247.090762 39.080312)">61.7  (±3.2% a day)</text>
+   </g>
+   <g id="text_12">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Inter'; text-anchor: middle; fill: #14203c" x="392.537634" y="58.381556" transform="rotate(-0 392.537634 58.381556)">49.6  (±2.6% a day)</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pac6ce112b6">
+   <rect x="43.101523" y="10.698887" width="407.978477" height="130.801816"/>
+  </clipPath>
+ </defs>
+</svg>

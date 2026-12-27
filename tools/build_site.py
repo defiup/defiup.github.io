@@ -50,11 +50,14 @@ def write(rel, text):
     f.parent.mkdir(parents=True, exist_ok=True)
     f.write_text(text, encoding="utf-8")
 
-# ---------- weekly reports: one template, one content file per week (tools/weekly/<key>.py) ----------
+# ---------- articles: weekly reports, research notes and daily notes share one template (tools/article.py), one content file each ----------
 import sys
 sys.path.insert(0, str(ROOT / "tools"))
-from weekly_lib import tbl, cls, take, weeks
-WEEKS = weeks()
+from article import sgn, all_of
+WEEKS, NOTES, DAYS = all_of("weekly"), all_of("research"), all_of("daily")
+def sdate(d):
+    import datetime
+    return datetime.date.fromisoformat(d).strftime("%-d %b %Y")
 
 VIDEOS = json.loads((pathlib.Path(__file__).resolve().parent / "videos.json").read_text(encoding="utf-8"))
 def vbox(rel):
@@ -68,189 +71,39 @@ def ubox(rel):
     """a dated correction at the top of a published page (tools/updates.json); the page itself is never rewritten"""
     return f'<div class="take" id="correction"><div class="t">CORRECTION · {H.escape(UPDATES[rel]["date"].upper())}</div><div class="b">{H.escape(UPDATES[rel]["text"])}</div></div>' if rel in UPDATES else ""
 def vlink(rel): return f'<a class="btn ghost2" href="{VIDEOS[rel]["url"]}" target="_blank" rel="noopener">Watch the video</a>' if rel in VIDEOS else ""
-def weekly():
-    """every weekly page has the same order: hero, correction, video, key takeaways, numbered sections, PDF box, share"""
+KIND = {"weekly": ("Weekly Reports", "The full {n}-page report", "Charts, tables and sources, as a PDF."), "research": ("Research", "The full {n}-page note", "Charts, tables and sources, as a PDF."),
+        "daily": ("Daily Notes", "This day in {n} pages", "The day's slides, as a PDF.")}
+def article(m, S, older=None, newer=None):
+    """every article page has the same order: hero, correction, video, key takeaways, numbered sections, PDF box, share"""
     import subprocess
-    for m, S in WEEKS:
-        rel = f"reports/{m['iso'][:4]}-{m['key']}/"
-        up = "../../"
-        toc = "".join(f'<a href="#{s[0]}">{s[1]}</a>' for s in S)
-        secs = "".join(f'<section id="{sid}"><div class="sec">{sec}</div><h2>{h1}</h2>{b.replace("@CHARTS@", up + "assets/charts")}<div class="srcs">Sources: {src}</div></section>' for sid, sec, h1, b, src in S)
-        pdf = ROOT / "reports" / m["pdf"]
-        n = int(re.search(r"Pages:\s+(\d+)", subprocess.run(["pdfinfo", str(pdf)], capture_output=True, text=True).stdout).group(1))
-        q = H.escape(m["title"]).replace(" ", "%20")
-        body = f"""<div class="ahero"><img src="{up}{m["hero"]}" alt="">
+    up, rel = "../../", m["rel"]; active, head, line = KIND[m["kind"]]
+    toc = "".join(f'<a href="#{s[0]}">{s[1]}</a>' for s in S)
+    secs = "".join(f'<section id="{sid}"><div class="sec">{sec}</div><h2>{h1}</h2>{b.replace("@CHARTS@", up + "assets/charts")}<div class="srcs">Sources: {src}</div></section>' for sid, sec, h1, b, src in S)
+    pdf = ROOT / m["folder"] / m["pdf"]
+    n = int(re.search(r"Pages:\s+(\d+)", subprocess.run(["pdfinfo", str(pdf)], capture_output=True, text=True).stdout).group(1))
+    if m["kind"] == "daily" and m.get("note"): head, line = KIND["research"][1:]   # 14 to 16 December had no English slides
+    q = H.escape(m["title"]).replace(" ", "%20")
+    pn = '<div class="pn">' + "".join(f'<a href="../{x["key"]}/">{t}</a>' if x else "<span></span>" for x, t in ((older, older and f"← {sdate(older['iso'])}: {H.escape(older['title'])}"), (newer, newer and f"{sdate(newer['iso'])}: {H.escape(newer['title'])} →"))) + "</div>" if m["kind"] == "daily" else ""
+    body = f"""<div class="ahero"><img src="{up}{m["hero"]}" alt="">
 <div class="wrap"><span class="tag">{m["tag"]}</span>
 <h1>{H.escape(m["title"])}</h1>
 <p class="sub">{H.escape(m["sub"])}</p>
 <div class="byline"><img src="https://github.com/defiup.png" alt=""><span><b>Mahdi Eskandari</b> · {m["date"]} · {m["read"]}</span></div></div></div>
 <div class="wrap alayout"><aside class="toc"><h4>Contents</h4>{toc}<div class="dl"><a class="btn" href="../{m["pdf"]}">Download PDF</a>{vlink(rel)}</div></aside>
-<article class="weekly">
+<article class="std-article">
 {ubox(rel)}{vbox(rel)}
 <div class="keys"><h3>Key takeaways</h3><ul>{"".join(f"<li>{colour(x)}</li>" for x in m["keys"])}</ul></div>
 {secs}
-<div class="dlbox"><div><b>The full {n}-page report</b><div class="disc">Charts, tables and sources, as a PDF.</div></div><a class="btn" href="../{m["pdf"]}">Download PDF</a></div>
+<div class="dlbox"><div><b>{head.format(n=n)}</b><div class="disc">{line}</div></div><a class="btn" href="../{m["pdf"]}">Download PDF</a></div>
 <div class="share">Share: <a href="https://x.com/intent/tweet?url={SITE}/{rel}&text={q}">X</a><a href="https://t.me/share/url?url={SITE}/{rel}">Telegram</a></div>
-<p class="disc">Analysis, not investment advice. Figures as of the times stated in each section.{" " + m["note"] if m.get("note") else ""}</p>
+{pn}<p class="disc">Analysis, not investment advice. Figures as of the times stated in each section.{" " + m["note"] if m.get("note") else ""}</p>
 </article></div>"""
-        write(rel + "index.html", layout(f"{m['title']} | DefiUp {m['tag']}", m["short"], body, 2, "Weekly Reports", og=m["thumb"], url=rel))
-        m["rel"] = rel
-
-# ---------- research note 15 Dec ----------
-def skew():
-    figs = [
-        ("The setup: a forced-selling day, not a capitulation", "Price fell hard, but positioning did not reset: open interest measured in ETH kept rising through the drop. That matters for how the options market is pricing the next move.", 2),
-        ("Skew: puts are bid, upside calls are ignored", "The 30-day 25-delta risk reversal stood at −13.7 vol points, the 4th percentile of its history. 10-delta puts carried a +28 vol premium over at-the-money (96th percentile), while far upside calls sat at the 1st percentile.", 3),
-        ("Where the premium sits: 25-delta puts against calls by tenor", "Selling a 25-delta put paid a premium at the 99th percentile of its own history at both 14 and 60 days. The front end of the curve is where fear was concentrated; by 6 months puts were back near normal.", 4),
-        ("What the chain implies: odds of ETH below key levels", "Risk-neutral odds of ETH below $1,242 were 17% by the 25 December expiry, 32% by 29 January and 39% by 26 March. These are the price of insurance, not a forecast: they overstate the real-world probability when fear is this elevated.", 5),
-        ("Dealer gamma: short, so moves may get amplified", "Under the standard assumption that clients buy puts and sell calls, dealer gamma was about −$4.1M per 1% move, turning neutral near $1,476. Dealer books are not observable, so this is a map, not a fact.", 6),
-        ("How I read it, and what would change my mind", "Rich put premium on top of unflushed leverage is a fragile mix, not a bottom signal. What would change the view: open interest falling in coin terms, the risk reversal back above its 25th percentile, and ETF inflows for several days in a row.", 7),
-    ]
-    toc = "".join(f'<a href="#s{i}">{t}</a>' for i, (t, _, _) in enumerate(figs, 1))
-    secs = "".join(f'<section id="s{i}"><div class="sec">Part {i} of 6</div><h2>{t}</h2><p>{d}</p><figure><img src="../../assets/img/skew1215_p{pg}.jpg" alt="{H.escape(t)}" loading="lazy"><figcaption>Slide {pg} of 7 of the original note.</figcaption></figure></section>' for i, (t, d, pg) in enumerate(figs, 1))
-    body = f"""<div class="ahero"><img src="../../assets/img/skew1215_hero.jpg" alt="">
-<div class="wrap"><span class="tag">Research note · ETH options</span>
-<h1>ETH crash insurance is priced near its historical extreme</h1>
-<p class="sub">What Deribit's ETH options said after a $660M liquidation day: skew, put premium by tenor, risk-neutral odds and dealer gamma, and what would change the picture.</p>
-<div class="byline"><img src="https://github.com/defiup.png" alt=""><span><b>Mahdi Eskandari</b> · 15 December 2026 · 6 min read</span></div></div></div>
-<div class="wrap alayout"><aside class="toc"><h4>Contents</h4>{toc}<div class="dl"><a class="btn" href="../DefiUp_ETH_Options_Skew_2026-12-15.pdf">Download PDF</a></div></aside>
-<article>
-<div class="keys"><h3>Key takeaways</h3><ul>
-<li>ETH fell 5.6% to about $1,385 as more than $660M of leverage was liquidated across crypto in 24 hours.</li>
-<li>Short-dated downside protection was priced near its historical extreme, while far upside calls were near the cheapest in their history (1st percentile).</li>
-<li>ETH perp open interest in coin terms was up 6.5% since 2 December: the price flushed, but the leverage did not.</li>
-</ul></div>
-{secs}
-<div class="dlbox"><div><b>The original 7-slide note</b><div class="disc">Every number with its source, as a PDF.</div></div><a class="btn" href="../DefiUp_ETH_Options_Skew_2026-12-15.pdf">Download PDF</a></div>
-<p class="disc">Sources: Deribit order book and option chain (15 Dec 2026), CoinGlass, CoinGecko, BLS, exchange APIs; DefiUp reconstruction of Deribit trades since 2019. Analysis, not investment advice.</p>
-</article></div>"""
-    write("research/2026-12-15-eth-crash-insurance/index.html", layout("ETH crash insurance is priced near its historical extreme | DefiUp Research",
-        "Deribit ETH options after a $660M liquidation day: skew at the 4th percentile, put premium at the 99th percentile, risk-neutral odds and dealer gamma.", body, 2, "Research", og="assets/img/skew1215_thumb.jpg", url="research/2026-12-15-eth-crash-insurance/"))
-
-# ---------- daily notes ----------
-SIGN = re.compile(r'(?<![\w.])([+−]\$?\d[\d,.]*(?:%|M|B|K)?)')
-def colour(t):
-    t = H.escape(t)
-    return SIGN.sub(lambda m: f'<span class="{"pos" if m.group(1)[0] == "+" else "neg"}">{m.group(1)}</span>', t)
-def _load(folder):
-    return [json.loads(f.read_text(encoding="utf-8")) for f in (ROOT / "tools" / folder).glob("*.json")]
-DAILY = [(j["date"], j["title"], j["dek"], j["lang"]) for j in sorted(_load("daily"), key=lambda j: j["date"], reverse=True)]
-def ddate(d):
-    import datetime
-    return datetime.date.fromisoformat(d).strftime("%A, %-d %B %Y")
-def sdate(d):
-    import datetime
-    return datetime.date.fromisoformat(d).strftime("%-d %b %Y")
-
-def parse_daily(text):
-    out, toc, lead = [], [], ""
-    for blk in text.strip().split("\n\n"):
-        L = [x.strip() for x in blk.strip().split("\n") if x.strip()]
-        if not L or L[0].startswith("📊") or L[0].startswith("Analysis, not"):
-            continue
-        if L[0].startswith("⚡"):
-            lead = f'<p class="lead">{colour(L[0][1:].strip())}</p>' + "".join(f'<p class="meta">{colour(x)}</p>' for x in L[1:])
-            continue
-        if L[0].startswith("Bottom line:"):
-            out.append(take(colour(" ".join(L)[len("Bottom line:"):].strip()))); continue
-        first = L[0]
-        if not first[0].isascii():
-            head = first[1:].strip()
-            if ":" in head and len(L) == 1 or head.startswith(("Key ETH levels", "This week", "Ahead", "Next")):
-                k, _, v = head.partition(":")
-                body_lines, h2 = [v.strip()] + L[1:], k.strip()
-            else:
-                body_lines, h2 = L[1:], head
-            sid = re.sub(r"[^a-z0-9]+", "-", h2.lower()).strip("-")[:40]
-            toc.append((sid, re.sub(r"\s*\(.*$", "", h2)))
-            rows, rest, lis = [], [], []
-            for x in body_lines:
-                m = re.match(r"^(Dec \d+|Week|\d+ days):\s*([^|]+)\|\s*(.+)$", x)
-                if m: rows.append([m.group(1), m.group(2).strip(), m.group(3).strip()])
-                elif x.startswith("•"): lis.append(colour(x[1:].strip()))
-                elif " | " in x and h2.startswith("Key"): rest.append("<ul class='lv'>" + "".join(f"<li>{colour(y)}</li>" for y in x.split(" | ")) + "</ul>")
-                else: rest.append(f"<p>{colour(x)}</p>")
-            html_ = ""
-            if rows: html_ += tbl(["Day", "BTC ETFs ($M)", "ETH ETFs ($M)"], rows)
-            if lis: html_ += "<ul>" + "".join(f"<li>{x}</li>" for x in lis) + "</ul>"
-            html_ += "".join(rest)
-            out.append(f'<section id="{sid}"><h2>{H.escape(h2)}</h2>{html_}</section>')
-        else:
-            out.append("".join(f"<p>{colour(x)}</p>" for x in L))
-    return lead, out, toc
-
-DAILY_CARDS = []
-def daily():
-    for i, (d, title, dek, lang) in enumerate(DAILY):
-        k = d[5:7] + d[8:10]
-        lead, secs, toc = parse_daily((ROOT / f"tools/daily/{d}.txt").read_text(encoding="utf-8"))
-        rel = f"daily/{d}/"
-        slides = sorted((ROOT / "assets/img/daily").glob(f"{k}_s*.jpg"))
-        gal = ""
-        if slides:
-            gal = '<section id="slides"><h2>The day in slides</h2><div class="gal">' + "".join(
-                f'<a href="../../assets/img/daily/{f.name}"><img src="../../assets/img/daily/{f.name}" alt="Slide {j}" loading="lazy"></a>' for j, f in enumerate(slides, 1)) + "</div></section>"
-            toc.append(("slides", "Slides"))
-        note = '<p class="disc">First published in Persian on the DefiUp Telegram channel; English translation of the same note.</p>' if lang == "fa" else ""
-        newer = DAILY[i - 1] if i > 0 else None
-        older = DAILY[i + 1] if i + 1 < len(DAILY) else None
-        pn = '<div class="pn">' + (f'<a href="../{older[0]}/">← {sdate(older[0])}: {H.escape(older[1])}</a>' if older else "<span></span>") + \
-             (f'<a href="../{newer[0]}/">{sdate(newer[0])}: {H.escape(newer[1])} →</a>' if newer else "<span></span>") + "</div>"
-        tochtml = "".join(f'<a href="#{a}">{b}</a>' for a, b in toc)
-        body = f"""<div class="ahero"><img src="../../assets/img/daily/{k}_hero.jpg" alt="">
-<div class="wrap"><span class="tag">Daily note · {ddate(d)}</span>
-<h1>{H.escape(title)}</h1>
-<p class="sub">{H.escape(dek)}</p>
-<div class="byline"><img src="https://github.com/defiup.png" alt=""><span><b>Mahdi Eskandari</b> · {sdate(d)} · 4 min read</span></div></div></div>
-<div class="wrap alayout"><aside class="toc"><h4>In this note</h4>{tochtml}<div class="dl"><a class="btn" href="../">All daily notes</a></div></aside>
-<article>{lead}{"".join(secs)}{gal}{note}
-<div class="share">Share: <a href="https://x.com/intent/tweet?url={SITE}/{rel}&text={H.escape(title)}">X</a><a href="https://t.me/share/url?url={SITE}/{rel}">Telegram</a></div>
-{pn}
-<p class="disc">Every figure carries its source and time. Analysis, not investment advice.</p>
-</article></div>"""
-        write(rel + "index.html", layout(f"{title} | DefiUp Daily {sdate(d)}", dek, body, 2, "Daily Notes", og=f"assets/img/daily/{k}_thumb.jpg", url=rel))
-        DAILY_CARDS.append((rel, f"assets/img/daily/{k}_thumb.jpg", f"Daily note · {sdate(d)}", title, dek, ddate(d)))
-
-# ---------- documents (research notes and reports published as slide PDFs) ----------
-DOCJ = sorted(_load("docs"), key=lambda j: j["iso"], reverse=True)
-DOCS = [(j["rel"], j["key"], j["tag"], j["title"], j["dek"], j["date"], "../" + j["pdf"], j["read"], j["summary"], j["points"], j["sources"]) for j in DOCJ]
-def docs():
-    for rel, k, tag, title, dek, date, pdf, read, paras, keys, srcs in DOCS:
-        pages = sorted((ROOT / "assets/img/docs").glob(f"{k}_p-*.jpg"), key=lambda f: int(f.stem.split("-")[-1]))
-        n = len(pages)
-        hero = f"{k}_hero.jpg" if (ROOT / f"assets/img/docs/{k}_hero.jpg").exists() else "evprem1223_hero.jpg"   # never the cover page: its title would show behind ours
-        figs = "".join(f'<figure><img src="../../assets/img/docs/{f.name}" alt="Page {j} of {n}" loading="lazy"><figcaption>Page {j} of {n}</figcaption></figure>' for j, f in enumerate(pages, 1))
-        active = "Research" if rel.startswith("research") else "Weekly Reports"
-        body = f"""<div class="ahero"><img src="../../assets/img/docs/{hero}" alt="">
-<div class="wrap"><span class="tag">{tag}</span>
-<h1>{H.escape(title)}</h1>
-<p class="sub">{H.escape(dek)}</p>
-<div class="byline"><img src="https://github.com/defiup.png" alt=""><span><b>Mahdi Eskandari</b> · {date} · {read}</span></div></div></div>
-<div class="wrap alayout"><aside class="toc"><h4>Contents</h4><a href="#summary">Summary</a><a href="#points">Key points</a><a href="#pages">The full note ({n} pages)</a><div class="dl"><a class="btn" href="{pdf}">Download PDF</a>{vlink(rel)}</div></aside>
-<article>
-{ubox(rel)}{vbox(rel)}
-<section id="summary"><h2>Summary</h2>{"".join(f"<p>{colour(x)}</p>" for x in paras)}</section>
-<div class="keys" id="points"><h3>Key points</h3><ul>{"".join(f"<li>{colour(x)}</li>" for x in keys)}</ul></div>
-<section id="pages"><h2>The full note</h2>{figs}</section>
-<div class="dlbox"><div><b>The original {n}-page note</b><div class="disc">Every number with its source, as a PDF.</div></div><a class="btn" href="{pdf}">Download PDF</a></div>
-<p class="disc">Sources: {srcs} Analysis, not investment advice.</p>
-</article></div>"""
-        write(rel + "index.html", layout(f"{title} | DefiUp Research", dek, body, 2, active, og=f"assets/img/docs/{k}_thumb.jpg", url=rel))
-
-def dcard(rel, k, tag, title, dek, date, read):
-    return (rel, f"assets/img/docs/{k}_thumb.jpg", tag, title, dek, f"{date} · {read}")
-
-SKEW = {"iso": "2026-12-15", "rel": "research/2026-12-15-eth-crash-insurance/", "thumb": "assets/img/skew1215_thumb.jpg", "tag": "Research · ETH options", "title": "ETH crash insurance is priced near its historical extreme",
-        "short": "Skew at the 4th percentile, put premium at the 99th, and leverage that did not flush.", "meta": "15 Dec 2026 · 6 min read"}
-def _doc_item(j):
-    hero = f"assets/img/docs/{j['key']}_hero.jpg"
-    return {"iso": j["iso"], "rel": j["rel"], "thumb": f"assets/img/docs/{j['key']}_thumb.jpg", "hero": hero if (ROOT / hero).exists() else "assets/img/docs/" + sorted((ROOT / "assets/img/docs").glob(f"{j['key']}_p-*.jpg"), key=lambda f: int(f.stem.split("-")[-1]))[0].name,
-            "tag": j["tag"], "title": j["title"], "short": j["dek"], "long": j["dek"], "meta": f"{j['date']} · {j['read']}"}
-REP_ITEMS = [{"iso": m["iso"], "rel": f"reports/{m['iso'][:4]}-{m['key']}/", "thumb": m["thumb"], "hero": m["hero"], "tag": m["tag"], "title": m["title"], "short": m["short"], "long": m["short"], "meta": f"{m['date']} · {m['read']}"} for m, _ in WEEKS]
-RES_ITEMS = sorted([SKEW] + [_doc_item(j) for j in DOCJ if j["kind"] == "research"], key=lambda x: x["iso"], reverse=True)
-def _card(x): return (x["rel"], x["thumb"], x["tag"], x["title"], x["short"], x["meta"])
-REPORTS = [_card(x) for x in REP_ITEMS]
-RESEARCH = [_card(x) for x in RES_ITEMS]
+    write(rel + "index.html", layout(f"{m['title']} | DefiUp {m['tag']}", m["short"], body, 2, active, og=m["thumb"], url=rel))
+def colour(t): return sgn(H.escape(t))
+def _item(m): return {"rel": m["rel"], "thumb": m["thumb"], "hero": m["hero"], "tag": m["tag"], "title": m["title"], "long": m["short"], "meta": m["week"] if m["kind"] == "daily" else f"{m['date']} · {m['read']}"}
+def _card(x): return (x["rel"], x["thumb"], x["tag"], x["title"], x["long"], x["meta"])
+REP_ITEMS = [_item(m) for m, _ in WEEKS]
+REPORTS, RESEARCH, DAILY_CARDS = [_card(x) for x in REP_ITEMS], [_card(_item(m)) for m, _ in NOTES], [_card({**_item(m), "tag": f"Daily note · {sdate(m['iso'])}"}) for m, _ in DAYS]
 
 METHOD = [("reports/2026-w51/#06-method", "assets/charts/iv_chart_atm30_dvol.png", "Method · Volatility", "Seven years of ETH implied volatility, rebuilt from 16.8 million trades", "How we fitted a daily smile from every Deribit ETH option trade since 2019, and how it checks against DVOL.", "Part of Weekly Report W51")]
 
@@ -392,7 +245,8 @@ def home(brier, nscored, hits):
     write("index.html", layout("DefiUp Research | ETH options, DeFi and on-chain research",
         "Data-checked research on ETH options, DeFi and on-chain flows: weekly reports, research notes and a public track record.", body, 0, "Home"))
 
-weekly(); skew(); daily(); docs()
+for m, S in WEEKS + NOTES: article(m, S)
+for i, (m, S) in enumerate(DAYS): article(m, S, DAYS[i + 1][0] if i + 1 < len(DAYS) else None, DAYS[i - 1][0] if i else None)
 listing("daily/", "Daily notes", "Monday to Saturday: ETH and BTC price, the news that moved the market, ETF flows, options and leverage, Ethereum DeFi rates and global macro, every number with its source.", DAILY_CARDS, "Daily Notes")
 listing("reports/", "Weekly reports", "Every Sunday: the week in ETH and BTC, ETF flows, volatility and skew, leverage, on-chain and macro, with the levels and signals for the week ahead. The last Sunday of each month doubles as the monthly review.", REPORTS, "Weekly Reports")
 listing("research/", "Research", "Every Wednesday, rotating between Options Risk, Explained, On-chain checks and the Macro note, plus extra notes when the data produces a strong result.", RESEARCH, "Research")
