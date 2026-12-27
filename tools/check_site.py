@@ -58,6 +58,8 @@ for rel, v in json.loads((ROOT / "tools/videos.json").read_text(encoding="utf-8"
 for fc in json.loads((ROOT / "tools/forecasts.json").read_text(encoding="utf-8")):
     d, mth = fc["date"].split()
     when = datetime.date(2027 if mth == "Jan" else 2026, {"Dec": 12, "Jan": 1}[mth], int(d))
+    ld, lm = fc["logged"].split()
+    if datetime.date(2027 if lm == "Jan" else 2026, {"Dec": 12, "Jan": 1}[lm], int(ld)) > when: fails.append(f"forecast {fc['id']}: logged after its own date")
     if not 0 < fc["p"] < 1: fails.append(f"forecast {fc['id']}: probability {fc['p']} out of range")
     if fc["outcome"] not in (0, 1, None): fails.append(f"forecast {fc['id']}: bad outcome")
     if fc["outcome"] is not None and when > today: fails.append(f"forecast {fc['id']}: scored before its date")

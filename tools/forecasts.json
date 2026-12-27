@@ -176,7 +176,7 @@
  },
  {
   "id": "F-2026-W51-1",
-  "logged": "20 Dec",
+  "logged": "15 Dec",
   "statement": "The Bank of Japan raises its policy rate on 18 Dec",
   "date": "18 Dec",
   "p": 0.65,
@@ -185,7 +185,7 @@
  },
  {
   "id": "F-2026-W51-2",
-  "logged": "20 Dec",
+  "logged": "15 Dec",
   "statement": "USD/JPY daily close on 18 Dec below 158.60 (2% under the 14 Dec close)",
   "date": "18 Dec",
   "p": 0.25,
@@ -194,7 +194,7 @@
  },
  {
   "id": "F-2026-W51-3",
-  "logged": "20 Dec",
+  "logged": "15 Dec",
   "statement": "ETH daily close on 19 Dec below $1,314",
   "date": "19 Dec",
   "p": 0.28,
@@ -203,7 +203,7 @@
  },
  {
   "id": "F-2026-W51-4",
-  "logged": "20 Dec",
+  "logged": "16 Dec",
   "statement": "7-day average ETH taker buy volume on Binance (CryptoQuant) below $4.5B in the reading for 21 Dec",
   "date": "21 Dec",
   "p": 0.85,
@@ -212,7 +212,7 @@
  },
  {
   "id": "F-2026-W51-5",
-  "logged": "20 Dec",
+  "logged": "17 Dec",
   "statement": "The dollar index (DXY) does not close above 107 on any day through 31 Dec",
   "date": "31 Dec",
   "p": 0.6,
@@ -220,7 +220,7 @@
  },
  {
   "id": "F-2026-W51-6",
-  "logged": "20 Dec",
+  "logged": "17 Dec",
   "statement": "The whale-ratio divergence between Coinbase and Binance does not survive to 22 Dec",
   "date": "23 Dec",
   "p": 0.6,
@@ -229,7 +229,7 @@
  },
  {
   "id": "F-2026-W51-7",
-  "logged": "20 Dec",
+  "logged": "18 Dec",
   "statement": "Every BTC daily close from 18 to 24 Dec stays above $43,018",
   "date": "24 Dec",
   "p": 0.65,
@@ -238,7 +238,7 @@
  },
  {
   "id": "F-2026-W51-8",
-  "logged": "20 Dec",
+  "logged": "18 Dec",
   "statement": "ETH open interest z-score (coin terms) falls below +2 by 24 Dec",
   "date": "24 Dec",
   "p": 0.35,
@@ -247,7 +247,7 @@
  },
  {
   "id": "F-2026-W51-9",
-  "logged": "20 Dec",
+  "logged": "19 Dec",
   "statement": "ETH daily close on 22 Dec (Coin Metrics) above $1,500",
   "date": "22 Dec",
   "p": 0.6,
@@ -380,7 +380,8 @@
   "statement": "ETH implied volatility index (Deribit DVOL) on 26 Dec at 08:00 UTC below 69.6",
   "date": "26 Dec",
   "p": 0.62,
-  "outcome": null
+  "outcome": 1,
+  "evidence": "Deribit DVOL (ETH), 26 Dec 08:00 UTC bar: 66.94, below 69.6"
  },
  {
   "id": "F-2026-W52-13",
@@ -412,6 +413,54 @@
   "statement": "Ethereum activates the Glamsterdam upgrade on mainnet on 26 Jan 2027, without a delay",
   "date": "26 Jan",
   "p": 0.8,
+  "outcome": null
+ },
+ {
+  "id": "F-2026-W53-1",
+  "logged": "27 Dec",
+  "statement": "At least one ETH daily close (Coinbase, UTC) from 28 Dec to 3 Jan above $1,624.40",
+  "date": "3 Jan",
+  "p": 0.53,
+  "outcome": null
+ },
+ {
+  "id": "F-2026-W53-2",
+  "logged": "27 Dec",
+  "statement": "At least one ETH daily close (Coinbase, UTC) from 28 Dec to 3 Jan below $1,508",
+  "date": "3 Jan",
+  "p": 0.32,
+  "outcome": null
+ },
+ {
+  "id": "F-2026-W53-3",
+  "logged": "27 Dec",
+  "statement": "Net flow into ETH spot ETFs (Farside) from 28 to 31 Dec is positive",
+  "date": "31 Dec",
+  "p": 0.52,
+  "outcome": null
+ },
+ {
+  "id": "F-2026-W53-4",
+  "logged": "27 Dec",
+  "statement": "ETH DVOL below 70 at the 23:00 UTC bar on 3 Jan",
+  "date": "3 Jan",
+  "p": 0.7,
+  "outcome": null
+ },
+ {
+  "id": "F-2026-W53-5",
+  "logged": "27 Dec",
+  "statement": "At least one BTC weekly close above $54,000 by 31 Jan",
+  "date": "31 Jan",
+  "p": 0.27,
+  "outcome": null
+ },
+ {
+  "id": "F-2026-W53-6",
+  "logged": "27 Dec",
+  "statement": "The Fed raises its rate on 27 Jan",
+  "date": "27 Jan",
+  "p": 0.87,
   "outcome": null
  }
 ]

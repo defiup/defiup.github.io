@@ -1,0 +1,25 @@
+{
+ "rel": "reports/2026-w52/",
+ "key": "w52",
+ "kind": "report",
+ "iso": "2026-12-27",
+ "tag": "Weekly Report · W52 (Monthly: December)",
+ "title": "Bitcoin led. Volatility cooled. ETH still waits for a buyer.",
+ "dek": "Bitcoin gained 6.3% and Ether 2.5% on a short squeeze and one strong day for US Bitcoin ETFs. With December in review and our forecasts scored.",
+ "date": "27 December 2026",
+ "read": "12 min read",
+ "summary": [
+  "Price (Monday to the Saturday close, Coinbase): ETH +2.5% to $1,578, BTC +6.3% to $49,304. ETH traded above $1,600 on two days and closed below it on both.",
+  "ETF flows (Farside Investors, 21 to 24 Dec): BTC +$7.6M, thanks to +$281.7M on 24 December alone. ETH +$16.8M, a second small inflow week.",
+  "Volatility: Deribit's ETH DVOL fell from 74.4 to 66.5. The price moved at a pace of about 61, so protection bought on Monday was priced above what the week delivered."
+ ],
+ "points": [
+  "Christmas expiry: Bitcoin settled at 49,697, far below a max pain of 60,000. The magnet did not work.",
+  "On-chain: Bitcoin closed one day above its average holder cost of $49,508, then slipped back. Cheap, not turning.",
+  "December: ETH −5.1%, BTC −17.2%. Five scheduled events, and ETH volatility fell after all five.",
+  "Forecast scorecard: 32 settled, 23 on the right side, Brier score 0.181, with a calibration chart.",
+  "Levels: neutral between 1,520 and 1,624. A daily close outside that range decides."
+ ],
+ "sources": "Coinbase, Deribit, Farside Investors, CryptoQuant, LookIntoBitcoin, CryptoKeyhole, CoinGlass, CoinAnk, validatorqueue.com, DefiLlama, CoinGecko, BEA, Eastmoney, CNBC, Yahoo Finance, CME FedWatch.",
+ "pdf": "DefiUp_Weekly_Report_W52_2026.pdf"
+}
