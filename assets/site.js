@@ -15,3 +15,17 @@
         '<span class="src">Live prices: CoinGecko, 24h change</span>';
     }).catch(function(){});
 })();
+
+/* A page kept by the browser may be older than the site. Compare builds once, refresh the copy and reload (added 2026-12-27). */
+(function () {
+  var b = document.documentElement.getAttribute('data-build'), js = document.querySelector('script[src*="assets/site.js"]');
+  if (!b || !js) return;
+  var root = js.getAttribute('src').split('assets/site.js')[0];
+  fetch(root + 'version.txt?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (v) {
+    v = v.trim();
+    if (!v || v === b) return;
+    var k = 'defiup-build';
+    try { if (sessionStorage.getItem(k) === v + location.pathname) return; sessionStorage.setItem(k, v + location.pathname); } catch (e) { return; }
+    return fetch(location.pathname, { cache: 'reload' }).then(function () { location.reload(); });
+  }).catch(function () {});
+})();

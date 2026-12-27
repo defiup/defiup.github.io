@@ -66,6 +66,13 @@ for fc in json.loads((ROOT / "tools/forecasts.json").read_text(encoding="utf-8")
     if fc["outcome"] is not None and not fc.get("evidence"):
         fails.append(f"forecast {fc['id']}: scored without an evidence note (source and value)")
 
+build = (ROOT / "version.txt").read_text().strip()
+for f in ROOT.rglob("index.html"):
+    if f'data-build="{build}"' not in f.read_text(encoding="utf-8"): fails.append(f"{f.relative_to(ROOT)}: not from this build")
+for j in (ROOT / "tools/docs").glob("*.json"):
+    d = json.loads(j.read_text(encoding="utf-8")); lst = ROOT / ("reports" if d["kind"] == "report" else "research") / "index.html"
+    if d["rel"] not in lst.read_text(encoding="utf-8"): fails.append(f"{d['key']}: missing from its list page")
+
 if fails:
     print("SITE CHECK FAILED:"); [print(" -", x) for x in fails]; sys.exit(1)
 print("site check passed")

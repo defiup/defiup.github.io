@@ -5,6 +5,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://defiup.github.io"
 import hashlib
 VER = hashlib.md5((ROOT / "assets/site.css").read_bytes() + (ROOT / "assets/site.js").read_bytes()).hexdigest()[:8]
+BUILD = hashlib.md5(b"".join(f.read_bytes() for f in sorted((ROOT / "tools").rglob("*")) if f.is_file() and "__pycache__" not in f.parts) + VER.encode()).hexdigest()[:10]   # one id per build; site.js reloads a stale copy
+(ROOT / "version.txt").write_text(BUILD + "\n")
 NAV = [("Home", ""), ("Daily Notes", "daily/"), ("Weekly Reports", "reports/"), ("Research", "research/"), ("Track Record", "track-record/"), ("About", "about/")]
 
 # ---------- contact icons (user, 2026-12-25): icons only, no names; the name stays as a tooltip and for screen readers ----------
@@ -21,7 +23,7 @@ def layout(title, desc, body, depth, active, og="assets/img/w51_thumb.jpg", url=
     p = "../" * depth
     nav = "".join(f'<a href="{p}{h}" class="{"on" if n == active else ""}">{n}</a>' for n, h in NAV)
     return f"""<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en" data-build="{BUILD}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{H.escape(title)}</title><meta name="description" content="{H.escape(desc)}">
 <meta property="og:title" content="{H.escape(title)}"><meta property="og:description" content="{H.escape(desc)}">
 <meta property="og:image" content="{SITE}/{og}"><meta property="og:url" content="{SITE}/{url}"><meta name="twitter:card" content="summary_large_image">
