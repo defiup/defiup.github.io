@@ -1,6 +1,12 @@
 # Content of Weekly Report W51/2026, same text and numbers as the gated PDF (built 2026-12-20).
+META = dict(key="w51", iso="2026-12-20", week="Week 51/2026", tag="Weekly Report · W51",
+ title="ETH climbed out of the storm. The fuel is partly borrowed.",
+ sub="Ether gained 5.9% while Bitcoin lost 1.4%, after a panic low on 16 December. ETF money came back to ETH, but leverage rebuilt faster than US spot demand, and option buyers are paying up for downside protection.",
+ short="ETF money came back to ETH, but leverage rebuilt faster than US spot demand, and put skew is near its highest since late 2022.",
+ date="20 December 2026", read="12 min read", pdf="DefiUp_Weekly_Report_W51_2026.pdf", hero="assets/img/w51_hero.jpg", thumb="assets/img/w51_thumb.jpg",
+ keys=['ETH/BTC rose 7.5%, from 0.03083 to 0.03313 (Coinbase, Monday to Saturday close).', 'ETH spot ETFs took in $47.7M, their first weekly inflow in 12 weeks; BTC ETFs lost $902.4M (Farside Investors).', 'ETH perp open interest rose 7.8% in 7 days to 6.19M ETH, a 1-year z-score of +3.3: part of the rebound was built on borrowed money.', 'Put skew is near its highest since late 2022, in our 7-year rebuild of ETH implied volatility from 16.8 million Deribit trades.'])
 page(2, "01 The week in numbers", "ETH beat Bitcoin by 7.5 points in a week that began in panic.",
-     f'<div class="chart">{svg("c_index.svg")}</div>' +
+     chart("w51/c_index.svg") +
      tbl(["Monday 14 Dec 00:00 UTC to Saturday close (20 Dec 00:00 UTC)", "Value"], [
          ["ETH (Coinbase)", "$1,473.83 to $1,561.45, +5.9%"],
          ["BTC (Coinbase)", "$47,813.8 to $47,133.0, −1.4%"],
@@ -23,7 +29,7 @@ page(3, "02 What moved prices", "Macro stopped being the threat. Ethereum-specif
      "Deribit, Coinbase (TradingView feed), ECB, Bank of Japan, Bank of England, CNBC, The Block, CoinDesk; reactions measured by DefiUp on Coinbase hourly prices.")
 
 page(4, "03 ETF flows", "ETH spot ETFs had their first weekly inflow in 12 weeks. BTC ETFs lost $902M.",
-     f'<div class="chart">{svg("c_etf.svg")}</div>' +
+     chart("w51/c_etf.svg") +
      tbl(["Trading day, $ million", "BTC", "ETH"], [
          ["Mon 14 Dec (revised)", "−293.2", "−46.5"], ["Tue 15 Dec", "−250.8", "+14.0"], ["Wed 16 Dec", "−281.6", "−12.0"],
          ["Thu 17 Dec", "−89.4", "+49.2"], ["Fri 18 Dec", "+12.6", "+43.0"], ["Week", "−902.4", "+47.7"]]) +
@@ -32,7 +38,7 @@ page(4, "03 ETF flows", "ETH spot ETFs had their first weekly inflow in 12 weeks
      "Farside Investors, by trading day (Monday 14 Dec revised from −289.0 to −293.2 for BTC).")
 
 page(5, "04 Implied volatility", "Volatility spiked with the panic and then settled back where it started.",
-     f'<div class="chart">{svg("c_dvol.svg")}</div>' +
+     chart("w51/c_dvol.svg") +
      tbl(["Deribit DVOL", "Monday", "Peak (16 Dec, 18:00)", "Saturday close"], [
          ["ETH", "71.9", "80.5", "73.3"], ["BTC", "66.7", "82.0", "66.9"]]) +
      "<p>BTC volatility jumped more than ETH volatility at the low, then fell back faster. Both ended the week close to their Monday levels: the rebound calmed the options market instead of creating a new spike in fear.</p>" +
@@ -40,7 +46,7 @@ page(5, "04 Implied volatility", "Volatility spiked with the panic and then sett
      "Deribit DVOL (TradingView feed), hourly, 14 Dec 00:00 to 20 Dec 00:00 UTC.")
 
 page(6, "05 Skew: seven years of put demand", "Traders are paying more for ETH downside protection than at almost any time since late 2022.",
-     f'<img class="img" src="{img("iv_chart_rr25_30.png")}">' +
+     chart("iv_chart_rr25_30.png") +
      tbl(["Quarterly expiry, 25 Dec 2026 (Deribit)", "Value"], [
          ["Max pain", "$1,770"], ["Open interest: calls | puts", "614K | 247K ETH"]]) +
      "<p>The chart shows the 30-day, 25-delta risk reversal (put implied vol minus call implied vol), as a weekly mean. Above zero, puts cost more than calls. The weekly reading is now near its highest level since late 2022, the last time ETH was working through a deep bear-market low.</p>"
@@ -49,7 +55,7 @@ page(6, "05 Skew: seven years of put demand", "Traders are paying more for ETH d
      "DefiUp 7-year ETH implied-volatility history built from Deribit option trades (weekly mean, to 19 Dec); Deribit public API, 20 Dec 14:00 UTC.")
 
 page(7, "06 Method", "We rebuilt seven years of ETH implied volatility from 16.8 million trades.",
-     f'<img class="img" src="{img("iv_chart_atm30_dvol.png")}">' +
+     chart("iv_chart_atm30_dvol.png") +
      tbl(["Check against Deribit DVOL, Mar 2021 to Dec 2026", "Result", "Pass mark"], [
          ["Correlation of levels", "0.989", "≥ 0.95"], ["Correlation of daily changes", "0.922", "≥ 0.50"],
          ["Lowest single-year correlation", "0.965", "≥ 0.85"], ["Coverage of days", "97.4%", "≥ 90%"]]) +
@@ -97,7 +103,7 @@ page(11, "10 Week ahead, levels and what changes the view", "A thin holiday week
      tbl(["ETH levels", "Price"], [["Large-holder cost basis (CryptoQuant)", "~1,600"], ["Old range top, now support", "1,538"],
                                    ["Next support", "1,507"], ["Average holder cost (realized price, Coin Metrics)", "$1,879"]]) +
      '<div class="two"><div><h3>Constructive if</h3><ul><li>ETH holds above 1,538 through the expiry.</li><li>ETF inflows continue and the Coinbase premium turns positive.</li></ul></div>'
-     '<div><h3>Cautious if</h3><ul><li>ETH closes back below 1,538 with open interest still high.</li><li>The US 10-year moves above 5% after PCE.</li></ul></div></div>'
-     '<div class="q">Question for derivatives traders: when put skew is this high during a rally, do you read it as hedging demand from spot holders, or as a sign the rally is not trusted?</div>',
+     '<div><h3>Cautious if</h3><ul><li>ETH closes back below 1,538 with open interest still high.</li><li>The US 10-year moves above 5% after PCE.</li></ul></div></div>' +
+     closing('Question for derivatives traders: when put skew is this high during a rally, do you read it as hedging demand from spot holders, or as a sign the rally is not trusted?'),
      "US Bureau of Economic Analysis release schedule, Deribit, Troutman Pepper (GENIUS Act), CryptoQuant, Coin Metrics.")
 

@@ -50,30 +50,11 @@ def write(rel, text):
     f.parent.mkdir(parents=True, exist_ok=True)
     f.write_text(text, encoding="utf-8")
 
-# ---------- W51 article built from the same content as the PDF ----------
-SECTIONS = []
-def cls(c):
-    c = c.strip()
-    return "pos" if c.startswith("+") else "neg" if c.startswith(("−", "-")) else ""
-def tbl(head, rows, left=1):
-    h = "".join(f'<th class="{"v" if i >= left else ""}">{c}</th>' for i, c in enumerate(head))
-    out = f"<table><tr>{h}</tr>"
-    for r in rows:
-        out += "<tr>" + "".join(f'<td class="{"v " + cls(c) if i >= left else ""}">{c}</td>' for i, c in enumerate(r)) + "</tr>"
-    return out + "</table>"
-def take(t): return f'<div class="take"><div class="t">TAKEAWAY</div><div class="b">{t}</div></div>'
-def svg(name):
-    s = (ROOT / "assets/charts" / name).read_text().split("?>", 1)[-1]
-    s = re.sub(r"<!DOCTYPE[^>]*>", "", s)
-    s = re.sub(r'width="[\d.]+pt" height="[\d.]+pt"', 'width="100%"', s, count=1)
-    return s
-def img(name): return f"../../assets/charts/{name}"
-def page(n, sec, h1, body, src):
-    sid = re.sub(r"[^a-z0-9]+", "-", sec.lower()).strip("-")
-    body = body.replace('<div class="chart">', '<figure>').replace('</svg></div>', '</svg></figure>')
-    body = re.sub(r'<img class="img" src="([^"]+)">', r'<figure><img src="\1" alt=""></figure>', body)
-    SECTIONS.append((sid, sec, h1, body, src))
-exec((ROOT / "tools/w51_content.py").read_text(encoding="utf-8"))
+# ---------- weekly reports: one template, one content file per week (tools/weekly/<key>.py) ----------
+import sys
+sys.path.insert(0, str(ROOT / "tools"))
+from weekly_lib import tbl, cls, take, weeks
+WEEKS = weeks()
 
 VIDEOS = json.loads((pathlib.Path(__file__).resolve().parent / "videos.json").read_text(encoding="utf-8"))
 def vbox(rel):
@@ -87,30 +68,33 @@ def ubox(rel):
     """a dated correction at the top of a published page (tools/updates.json); the page itself is never rewritten"""
     return f'<div class="take" id="correction"><div class="t">CORRECTION · {H.escape(UPDATES[rel]["date"].upper())}</div><div class="b">{H.escape(UPDATES[rel]["text"])}</div></div>' if rel in UPDATES else ""
 def vlink(rel): return f'<a class="btn ghost2" href="{VIDEOS[rel]["url"]}" target="_blank" rel="noopener">Watch the video</a>' if rel in VIDEOS else ""
-def w51():
-    toc = "".join(f'<a href="#{s[0]}">{s[1]}</a>' for s in SECTIONS)
-    secs = "".join(f'<section id="{sid}"><div class="sec">{sec}</div><h2>{h1}</h2>{body}<div class="srcs">Sources: {src}</div></section>' for sid, sec, h1, body, src in SECTIONS)
-    body = f"""<div class="ahero"><img src="../../assets/img/w51_hero.jpg" alt="">
-<div class="wrap"><span class="tag">Weekly Report · Week 51/2026</span>
-<h1>ETH climbed out of the storm. The fuel is partly borrowed.</h1>
-<p class="sub">Ether gained 5.9% while Bitcoin lost 1.4%, after a panic low on 16 December. ETF money came back to ETH, but leverage rebuilt faster than US spot demand, and option buyers are paying up for downside protection.</p>
-<div class="byline"><img src="https://github.com/defiup.png" alt=""><span><b>Mahdi Eskandari</b> · 20 December 2026 · 12 min read</span></div></div></div>
-<div class="wrap alayout"><aside class="toc"><h4>Contents</h4>{toc}<div class="dl"><a class="btn" href="../DefiUp_Weekly_Report_W51_2026.pdf">Download PDF</a>{vlink("reports/2026-w51/")}</div></aside>
-<article>
-{ubox("reports/2026-w51/")}{vbox("reports/2026-w51/")}
-<div class="keys"><h3>Key takeaways</h3><ul>
-<li>ETH/BTC rose 7.5%, from 0.03083 to 0.03313 (Coinbase, Monday to Saturday close).</li>
-<li>ETH spot ETFs took in $47.7M, their first weekly inflow in 12 weeks; BTC ETFs lost $902.4M (Farside Investors).</li>
-<li>ETH perp open interest rose 7.8% in 7 days to 6.19M ETH, a 1-year z-score of +3.3: part of the rebound was built on borrowed money.</li>
-<li>Put skew is near its highest since late 2022, in our 7-year rebuild of ETH implied volatility from 16.8 million Deribit trades.</li>
-</ul></div>
+def weekly():
+    """every weekly page has the same order: hero, correction, video, key takeaways, numbered sections, PDF box, share"""
+    import subprocess
+    for m, S in WEEKS:
+        rel = f"reports/{m['iso'][:4]}-{m['key']}/"
+        up = "../../"
+        toc = "".join(f'<a href="#{s[0]}">{s[1]}</a>' for s in S)
+        secs = "".join(f'<section id="{sid}"><div class="sec">{sec}</div><h2>{h1}</h2>{b.replace("@CHARTS@", up + "assets/charts")}<div class="srcs">Sources: {src}</div></section>' for sid, sec, h1, b, src in S)
+        pdf = ROOT / "reports" / m["pdf"]
+        n = int(re.search(r"Pages:\s+(\d+)", subprocess.run(["pdfinfo", str(pdf)], capture_output=True, text=True).stdout).group(1))
+        q = H.escape(m["title"]).replace(" ", "%20")
+        body = f"""<div class="ahero"><img src="{up}{m["hero"]}" alt="">
+<div class="wrap"><span class="tag">{m["tag"]}</span>
+<h1>{H.escape(m["title"])}</h1>
+<p class="sub">{H.escape(m["sub"])}</p>
+<div class="byline"><img src="https://github.com/defiup.png" alt=""><span><b>Mahdi Eskandari</b> · {m["date"]} · {m["read"]}</span></div></div></div>
+<div class="wrap alayout"><aside class="toc"><h4>Contents</h4>{toc}<div class="dl"><a class="btn" href="../{m["pdf"]}">Download PDF</a>{vlink(rel)}</div></aside>
+<article class="weekly">
+{ubox(rel)}{vbox(rel)}
+<div class="keys"><h3>Key takeaways</h3><ul>{"".join(f"<li>{colour(x)}</li>" for x in m["keys"])}</ul></div>
 {secs}
-<div class="dlbox"><div><b>The full 11-page report</b><div class="disc">Charts, tables and sources, as a PDF.</div></div><a class="btn" href="../DefiUp_Weekly_Report_W51_2026.pdf">Download PDF</a></div>
-<div class="share">Share: <a href="https://x.com/intent/tweet?url={SITE}/reports/2026-w51/&text=ETH%20climbed%20out%20of%20the%20storm.%20The%20fuel%20is%20partly%20borrowed.">X</a><a href="https://t.me/share/url?url={SITE}/reports/2026-w51/">Telegram</a></div>
-<p class="disc">Analysis, not investment advice. Figures as of the times stated in each section.</p>
+<div class="dlbox"><div><b>The full {n}-page report</b><div class="disc">Charts, tables and sources, as a PDF.</div></div><a class="btn" href="../{m["pdf"]}">Download PDF</a></div>
+<div class="share">Share: <a href="https://x.com/intent/tweet?url={SITE}/{rel}&text={q}">X</a><a href="https://t.me/share/url?url={SITE}/{rel}">Telegram</a></div>
+<p class="disc">Analysis, not investment advice. Figures as of the times stated in each section.{" " + m["note"] if m.get("note") else ""}</p>
 </article></div>"""
-    write("reports/2026-w51/index.html", layout("ETH climbed out of the storm. The fuel is partly borrowed. | DefiUp Weekly Report W51/2026",
-        "ETH gained 5.9% while Bitcoin lost 1.4%. ETF money returned to ETH, leverage rebuilt and put skew is near its highest since late 2022.", body, 2, "Weekly Reports", url="reports/2026-w51/"))
+        write(rel + "index.html", layout(f"{m['title']} | DefiUp {m['tag']}", m["short"], body, 2, "Weekly Reports", og=m["thumb"], url=rel))
+        m["rel"] = rel
 
 # ---------- research note 15 Dec ----------
 def skew():
@@ -256,16 +240,13 @@ def docs():
 def dcard(rel, k, tag, title, dek, date, read):
     return (rel, f"assets/img/docs/{k}_thumb.jpg", tag, title, dek, f"{date} · {read}")
 
-W51 = {"iso": "2026-12-20", "rel": "reports/2026-w51/", "thumb": "assets/img/w51_thumb.jpg", "hero": "assets/img/w51_hero.jpg", "tag": "Weekly Report · W51", "title": "ETH climbed out of the storm. The fuel is partly borrowed.",
-       "short": "ETF money came back to ETH, but leverage rebuilt faster than US spot demand, and put skew is near its highest since late 2022.",
-       "long": "Ether gained 5.9% while Bitcoin lost 1.4%. ETF money came back to ETH, but leverage rebuilt faster than US spot demand, and option buyers are paying up for downside protection.", "meta": "20 Dec 2026 · 12 min read"}
 SKEW = {"iso": "2026-12-15", "rel": "research/2026-12-15-eth-crash-insurance/", "thumb": "assets/img/skew1215_thumb.jpg", "tag": "Research · ETH options", "title": "ETH crash insurance is priced near its historical extreme",
         "short": "Skew at the 4th percentile, put premium at the 99th, and leverage that did not flush.", "meta": "15 Dec 2026 · 6 min read"}
 def _doc_item(j):
     hero = f"assets/img/docs/{j['key']}_hero.jpg"
     return {"iso": j["iso"], "rel": j["rel"], "thumb": f"assets/img/docs/{j['key']}_thumb.jpg", "hero": hero if (ROOT / hero).exists() else "assets/img/docs/" + sorted((ROOT / "assets/img/docs").glob(f"{j['key']}_p-*.jpg"), key=lambda f: int(f.stem.split("-")[-1]))[0].name,
             "tag": j["tag"], "title": j["title"], "short": j["dek"], "long": j["dek"], "meta": f"{j['date']} · {j['read']}"}
-REP_ITEMS = sorted([W51] + [_doc_item(j) for j in DOCJ if j["kind"] == "report"], key=lambda x: x["iso"], reverse=True)
+REP_ITEMS = [{"iso": m["iso"], "rel": f"reports/{m['iso'][:4]}-{m['key']}/", "thumb": m["thumb"], "hero": m["hero"], "tag": m["tag"], "title": m["title"], "short": m["short"], "long": m["short"], "meta": f"{m['date']} · {m['read']}"} for m, _ in WEEKS]
 RES_ITEMS = sorted([SKEW] + [_doc_item(j) for j in DOCJ if j["kind"] == "research"], key=lambda x: x["iso"], reverse=True)
 def _card(x): return (x["rel"], x["thumb"], x["tag"], x["title"], x["short"], x["meta"])
 REPORTS = [_card(x) for x in REP_ITEMS]
@@ -411,7 +392,7 @@ def home(brier, nscored, hits):
     write("index.html", layout("DefiUp Research | ETH options, DeFi and on-chain research",
         "Data-checked research on ETH options, DeFi and on-chain flows: weekly reports, research notes and a public track record.", body, 0, "Home"))
 
-w51(); skew(); daily(); docs()
+weekly(); skew(); daily(); docs()
 listing("daily/", "Daily notes", "Monday to Saturday: ETH and BTC price, the news that moved the market, ETF flows, options and leverage, Ethereum DeFi rates and global macro, every number with its source.", DAILY_CARDS, "Daily Notes")
 listing("reports/", "Weekly reports", "Every Sunday: the week in ETH and BTC, ETF flows, volatility and skew, leverage, on-chain and macro, with the levels and signals for the week ahead. The last Sunday of each month doubles as the monthly review.", REPORTS, "Weekly Reports")
 listing("research/", "Research", "Every Wednesday, rotating between Options Risk, Explained, On-chain checks and the Macro note, plus extra notes when the data produces a strong result.", RESEARCH, "Research")

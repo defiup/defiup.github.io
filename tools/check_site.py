@@ -66,6 +66,16 @@ for fc in json.loads((ROOT / "tools/forecasts.json").read_text(encoding="utf-8")
     if fc["outcome"] is not None and not fc.get("evidence"):
         fails.append(f"forecast {fc['id']}: scored without an evidence note (source and value)")
 
+# 5. Weekly reports: every week has the same structure and is on the list page (user, 2026-12-27).
+lst = (ROOT / "reports/index.html").read_text(encoding="utf-8")
+for d in sorted((ROOT / "reports").glob("20*-w*")):
+    t = (d / "index.html").read_text(encoding="utf-8"); art = t[t.find('<article class="weekly">'):t.find("</article>")]
+    if '<article class="weekly">' not in t: fails.append(f"reports/{d.name}: not built from the weekly template"); continue
+    if f"reports/{d.name}/" not in lst: fails.append(f"reports/{d.name}: missing from the list page")
+    if art.count("<div") != art.count("</div>"): fails.append(f"reports/{d.name}: unbalanced blocks, the layout breaks")
+    n = art.count("<section id=")
+    if n < 8 or art.count('class="srcs"') != n or "Key takeaways" not in art or "Page 1 of" in art: fails.append(f"reports/{d.name}: structure differs from the other weeks")
+
 build = (ROOT / "version.txt").read_text().strip()
 for f in ROOT.rglob("index.html"):
     if f'data-build="{build}"' not in f.read_text(encoding="utf-8"): fails.append(f"{f.relative_to(ROOT)}: not from this build")

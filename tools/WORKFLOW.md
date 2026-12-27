@@ -35,16 +35,13 @@ Stage these files from the day folder: `text_telegram.txt`, `cover_src_chatgpt.p
 Edit `tools/forecasts.json`. Set `outcome` to 1 (happened) or 0 (did not happen) only after the date has passed. Add `evidence`: the value, its source and the time, for example `"ETH daily close 21 Dec 00:00 UTC (Coinbase) $1,491.20: below $1,538"`. Then rebuild and push, together with the daily note.
 
 ## Weekly report: every Sunday, after the weekly report and the weekly post
-1. Write a spec JSON with these fields:
-   - `kind` "report", `rel` "reports/2026-wNN/", `key` "wNN", `iso`, `date`, `read`;
-   - `tag` "Weekly Report · WNN";
-   - `title`, `dek`, `summary`, `points`, `sources`.
-2. Run:
-   ```
-   python3 tools/add_doc.py --spec spec.json --pdf <DefiUp_Weekly_Report_WNN_YYYY.pdf> --hero <weekly cover_src_chatgpt.png>
-   ```
-3. Add the week's new forecasts to `tools/forecasts.json` (`outcome` null). Leave out any forecast about our own positions.
-4. Rebuild and push. The newest weekly report becomes the home-page feature automatically.
+One template for every week (user, 2026-12-27: W50, W51 and W52 had three different styles). Never build a weekly page or PDF by hand or with add_doc.py.
+1. Copy the last week's `tools/weekly/<key>.py` to the new key. Fill META and the sections. Order inside a section: chart, tables, paragraphs, takeaway, sources. The first four sections are always The week in numbers, What moved prices, ETF flows, Implied volatility; the last one is Week ahead with "Constructive if / Cautious if" and the bottom line.
+2. Draw the charts (Inter font, same colours and sizes as last week) into `assets/charts/<key>/`. Put `<key>_hero.jpg` and `<key>_thumb.jpg` (cover art without text) in `assets/img/docs/`.
+3. `python3 tools/weekly_pdf.py <key>` makes the PDF from the same file. It stops if a page is too full.
+4. Pass the post gate on the PDF text, add the week's new forecasts to `tools/forecasts.json` (`outcome` null, `logged` = the day it was written).
+5. `python3 tools/build_site.py`, push, then open live: the report page, the previous week's page beside it, the Weekly Reports list and the home page.
+The check fails if a week does not have the common structure, has unbalanced blocks or is missing from the list. A correction goes into `tools/updates.json`; it shows in a box at the top.
 
 Week numbers follow ISO weeks:
 - 2026 has 53 weeks. W52 is 21–27 Dec and W53 is 28 Dec – 3 Jan.

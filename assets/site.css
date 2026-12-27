@@ -174,3 +174,5 @@ table.tr{margin-top:8px}
 footer.site .soc{display:grid;grid-template-columns:repeat(4,46px)}
 @media(min-width:900px){.join .soc{flex:none;flex-wrap:nowrap}}
 @media(max-width:980px){footer.site .cols{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}footer.site .cols>div:last-child{grid-column:1/-1}}
+.toc .dl a.btn.ghost2,a.btn.ghost2{color:var(--grn)}
+#correction{margin:0 0 22px}

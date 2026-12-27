@@ -10,6 +10,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 ap = argparse.ArgumentParser(); ap.add_argument("--spec", required=True); ap.add_argument("--pdf", required=True); ap.add_argument("--hero")
 a = ap.parse_args()
 j = json.loads(pathlib.Path(a.spec).read_text(encoding="utf-8"))
+if j.get("kind") == "report": raise SystemExit("Weekly reports are not added here. Write tools/weekly/<key>.py (copy the last week), draw the charts into assets/charts/<key>/, run tools/weekly_pdf.py <key>, then build_site.py.")
 need = ["rel", "key", "kind", "iso", "tag", "title", "dek", "date", "read", "summary", "points", "sources"]
 miss = [x for x in need if not j.get(x)]
 if miss: raise SystemExit(f"spec is missing: {miss}")
