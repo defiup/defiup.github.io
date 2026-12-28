@@ -1,0 +1,61 @@
+📊 DefiUp Daily | Monday, 28 December 2026
+
+🧊 ETH is back on the $1,520 line. Sunday's rise to $1,615 was built on futures, and this morning the market took it back. Tonight's daily close decides whether the line holds.
+
+ETH $1,534 (−4.0% in 24h), BTC $48,159 (−3.2%)
+Price: Coinbase, 08:45 UTC | ETH/BTC 0.03186 (−0.8%)
+7 days: ETH +3.1%, BTC +6.4%
+
+🗺 ETH technical map (Coinbase, daily)
+• 1,624: Christmas Day high. A daily close above it breaks upward
+• 1,520: Christmas Eve low, tested this morning at $1,520.53. A daily close below it is a break
+• 1,490: 20-day average
+• 1,462 to 1,477: weak support, the busiest price of the last 30 days
+• 1,241: December low. A drop below ends this rebound
+A touch is not a break. Only the close at 00:00 UTC counts
+
+📰 What moved the market (28 Dec, UTC)
+• 00:07: Trump will not sign a bill that limits chip exports to China, but lets it become law. He called it "bad and dangerous". Asian stocks fell and ETH slid from $1,578 to $1,558 by 03:00
+• 02:36: Trump calls the Federal Reserve "the most dangerous enemy". The Fed's rate is 4.00% to 4.25%
+• 04:27: Mt. Gox moves 34,358 BTC ($1.66B) to new addresses, its first move since 2 June. The owner of the new addresses is not known. This is not a sale; coins arriving at an exchange would be the warning sign
+• 07:00 to 08:00: the steepest hour, as that story spread. ETH hit $1,520. That is timing, not proof of a cause
+• 13 crypto projects were hacked in three days over Christmas, for more than $8M, on top of the Coinbase theft of about $86M
+
+⚠️ A rise built on futures
+• Sunday 27 Dec: ETH open interest +1.6% in coins (CryptoQuant). Binance futures volume +25%, spot volume −0.1%. For every $1 of futures only $0.06 traded in spot
+• Monday 28 Dec: $57.6M of ETH longs liquidated in 24h, $187.7M of longs in the whole market (CryptoKeyhole)
+• So far today more ETH left exchanges than arrived (CryptoQuant). A futures clean-out, not a rush to sell coins
+
+🎯 Options and derivatives (Deribit, 08:01 UTC)
+• Volume against Sunday: ETH 3.6x, BTC 6.8x
+• DVOL: ETH 69.1 (+2.2 points), BTC 64.5 (+3.1)
+• Bitcoin traders bought 45,000 and 40,000 puts for 1 January. ETH traders still bought 1,620 calls for tomorrow and Wednesday
+• Put/call ratio: ETH 0.77, BTC 0.79
+• The market pays for a move, not for a crash: puts gained only a little on calls
+• Liquidation clusters: 1,619 to 1,632 above, 1,513 to 1,521 below (CoinGlass, 07:59 UTC)
+
+💵 Spot ETF flows (Farside Investors, $M, BTC | ETH)
+Mon 21 Dec: −217 | +27
+Tue 22 Dec: −77 | −33
+Wed 23 Dec: +20 | −14
+Thu 24 Dec: +282 | +36
+Christmas week: +8 | +17
+ETH ETFs hold 5.03M ETH at an average entry of $2,892. That is 47% under water (CryptoETF)
+Coinbase premium for ETH: −0.081 on Sunday (CryptoQuant)
+
+🔗 On-chain and DeFi
+• BTC closed below its average holder cost ($49,505) for the second day. Next on-chain level: the long-term holders' cost, $46,427 (LookIntoBitcoin)
+• ETH staking exit line: 1.33M on 24 Dec, 1.15M today. Waiting to join: 97.8K (validatorqueue.com)
+• Aave borrow rates: USDC 4.54%, WETH 1.90%. Lido staking yield 2.18% (DefiLlama, 06:43 UTC)
+
+🌍 Global macro (US: Dec 24 close; Japan, China, Germany: Dec 25)
+• 10-year yields: US 5.04%, Germany 3.26%, Japan 2.72%, China 1.55%
+• US bond market (AGG): 76 months below its peak
+• This morning: Asian stocks −0.5%, Korea −1.0%, S&P futures −0.3%, Nasdaq futures −0.6% (CoinDesk)
+• VIX 14.8; dollar index 106.4; USD/JPY 161.92
+• Next: Fed minutes on Wednesday 30 Dec, 19:00 UTC
+
+Bottom line: short term neutral while ETH closes between 1,520 and 1,624. A close below opens 1,462 to 1,477. Long term constructive. The first real test is today at 14:30 UTC, when US stocks and funds trade for the first time in four days.
+
+Analysis, not trading advice.
+@defiupchannel | Instagram: @defiup

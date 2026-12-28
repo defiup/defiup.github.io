@@ -278,7 +278,8 @@
   "statement": "No BTC daily close below $41,000 from 20 to 27 Dec",
   "date": "27 Dec",
   "p": 0.8,
-  "outcome": null
+  "outcome": 1,
+  "evidence": "Lowest BTC daily close from 20 to 27 Dec (Coinbase, UTC) $44,996 on 21 Dec: not below $41,000"
  },
  {
   "id": "F-2026-W52-1",
@@ -286,7 +287,8 @@
   "statement": "At least one ETH daily close above $1,588.60 by 27 Dec",
   "date": "27 Dec",
   "p": 0.5,
-  "outcome": null
+  "outcome": 0,
+  "evidence": "Highest ETH daily close up to 27 Dec (Coinbase, UTC) $1,588.06 on 25 Dec: not above $1,588.60"
  },
  {
   "id": "F-2026-W52-2",
@@ -294,7 +296,8 @@
   "statement": "At least one ETH daily close below $1,450 by 27 Dec",
   "date": "27 Dec",
   "p": 0.3,
-  "outcome": null
+  "outcome": 0,
+  "evidence": "Lowest ETH daily close from 20 to 27 Dec (Coinbase, UTC) $1,485.79 on 21 Dec: not below $1,450"
  },
  {
   "id": "F-2026-W52-3",
@@ -311,7 +314,8 @@
   "statement": "ETH DVOL below 70 at the 23:00 UTC bar on 27 Dec",
   "date": "27 Dec",
   "p": 0.45,
-  "outcome": null
+  "outcome": 1,
+  "evidence": "Deribit DVOL (ETH), 27 Dec 23:00 UTC bar: 68.25, below 70"
  },
  {
   "id": "F-2026-W52-5",
@@ -319,7 +323,8 @@
   "statement": "Binance ETH perp open interest below 2.8M ETH at the 23:00 UTC bar on 27 Dec",
   "date": "27 Dec",
   "p": 0.4,
-  "outcome": null
+  "outcome": 0,
+  "evidence": "Binance ETH perp open interest, 27 Dec 23:00 UTC bar: 2,803,265 ETH, not below 2.8M"
  },
  {
   "id": "F-2026-W52-6",
@@ -336,7 +341,8 @@
   "statement": "Every BTC daily close (UTC) from 22 to 27 Dec is between $41,000 and $51,000",
   "date": "27 Dec",
   "p": 0.85,
-  "outcome": null
+  "outcome": 1,
+  "evidence": "BTC daily closes from 22 to 27 Dec (Coinbase, UTC) from $47,002.85 to $49,873.28: all between $41,000 and $51,000"
  },
  {
   "id": "F-2026-W52-8",
@@ -389,7 +395,8 @@
   "statement": "ETH daily close on 27 Dec (Coinbase, UTC) below $1,606",
   "date": "27 Dec",
   "p": 0.6,
-  "outcome": null
+  "outcome": 1,
+  "evidence": "ETH daily close 27 Dec (Coinbase, UTC) $1,577.69: below $1,606"
  },
  {
   "id": "F-2026-W52-14",
@@ -469,6 +476,22 @@
   "statement": "ETH realised volatility (Coinbase hourly closes, 28 Dec 00:00 to 1 Jan 08:00 UTC) below 58.7%, this morning's price of the 1 Jan option",
   "date": "1 Jan",
   "p": 0.7,
+  "outcome": null
+ },
+ {
+  "id": "F-2026-W53-8",
+  "logged": "28 Dec",
+  "statement": "ETH daily close on 28 Dec (Coinbase, UTC) at or above $1,520",
+  "date": "28 Dec",
+  "p": 0.6,
+  "outcome": null
+ },
+ {
+  "id": "F-2026-W53-9",
+  "logged": "28 Dec",
+  "statement": "The Block, CoinDesk or Cointelegraph reports by 3 Jan that the coins Mt. Gox moved on 28 Dec reached an exchange",
+  "date": "3 Jan",
+  "p": 0.12,
   "outcome": null
  }
 ]
