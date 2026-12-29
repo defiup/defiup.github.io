@@ -26,5 +26,9 @@
  "daily/2026-12-18/": {
   "date": "27 December 2026",
   "text": "Two points of the first version. (1) It called the $49M that Ether ETFs took in on 17 December the biggest inflow since 9 December. It was larger than any day since at least 23 November, where our Farside table starts. (2) The 7-day changes came from a price feed that was one hour late; corrected to 20:00 UTC they are +4.0% for ETH and −1.9% for BTC (first version +3.8% and −2.2%)."
+ },
+ "daily/2026-12-28/": {
+  "date": "29 December 2026",
+  "text": "This note placed the steepest hour of the fall, 07:00 to 08:00 UTC, beside the Mt. Gox story. In the same hour the United States announced a military strike on a shipyard in Havana, which the note missed. The strike explains the fall better: gold and stocks fell with crypto. The prices, the levels and the conclusion do not change."
  }
 }

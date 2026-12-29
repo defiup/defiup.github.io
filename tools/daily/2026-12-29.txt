@@ -1,0 +1,64 @@
+📊 DefiUp Daily | Tuesday, 29 December 2026
+
+🌊 The US struck a shipyard in Havana on Monday. ETH fell to $1,520 in 45 minutes, held the line, and closed the day higher than before the news. What it still lacks is a new buyer.
+
+ETH $1,550 (+1.1% in 24h), BTC $48,371 (+0.2%)
+Price: Coinbase, 12:34 UTC | ETH/BTC 0.03205 (+0.9%)
+7 days: ETH +5.9%, BTC +7.1%
+
+🗺 ETH technical map (Coinbase, daily)
+• 1,624: high of 25 December, now with the 50-day average on it (1,625). A daily close above both breaks upward
+• 1,520: low of 24 and 28 December. It held on Monday at $1,520.53. A daily close below it is a break
+• 1,497: 20-day average
+• 1,464 to 1,477: weak support, the busiest price of the last 30 days
+• 1,241: December low. A drop below ends this rebound
+
+⏱ The strike, hour by hour (28 Dec, UTC)
+• 07:00: ETH at $1,548. Shortly after, Trump announces the strike
+• 07:45: the low, $1,520.53. BTC touches $47,646. In that hour gold loses 1%
+• 00:00: ETH closes at $1,572.88, BTC at $48,965
+• Tuesday 03:00: the high, $1,585.50
+• The way back was partly short sellers buying back: in 24h $28.0M of ETH shorts were liquidated against $14.5M of longs (CryptoKeyhole). Open interest fell 2.2% in coins on Monday (CryptoQuant)
+
+📰 Also in the news
+• The US 10-year yield stands at 5.04%. It would be the first year-end above 5% since 2001 (CoinDesk)
+• BitMine reports 6,117,059 ETH, 5% of the supply. Its goal is reached, so one steady buyer may be missing from now on
+• An SEC proposal would let brokers hold crypto for customers. It is open for comments
+• The Aave DAO approved up to $63M to settle the losses from the Kelp hack (Cointelegraph)
+• Correction to Monday's brief: we placed the 07:00 fall beside the Mt. Gox story. The strike came in the same hour and explains it better
+
+🎯 Options (Deribit, 11:31 UTC)
+• 86% of ETH block trades bought puts. The most traded far puts: 1,000 for March and June 2027, 1,300 for September 2027. That is cover for a large holding, not a bet on this week
+• The near fear fades: for 1 January, puts cost 4.6 points more than calls, down from 7.7 on Monday
+• DVOL: ETH 67.8 (−1.9 points in a day), BTC 61.0 (−4.3)
+• Options price this week at 63% volatility. Since Monday ETH has really moved at about 42%
+• Friday 1 January, 08:00 UTC: 87,174 ETH contracts expire, max pain $1,530
+• Liquidation clusters: 1,588 to 1,604 above, 1,508 to 1,521 below (CoinGlass, CoinAnk)
+
+💵 Spot ETF flows (Farside Investors, $M, BTC | ETH)
+Mon 21 Dec: −217 | +27
+Tue 22 Dec: −77 | −33
+Wed 23 Dec: +20 | −14
+Thu 24 Dec: +282 | +36
+Mon 28 Dec: +148 | −10
+Five trading days: +155 | +7
+On the day of the strike US funds bought Bitcoin and sold a little Ether. ETH ETFs are 46% under their average entry of $2,892 (CryptoETF). Coinbase premium for ETH: −0.115, worse than Sunday's −0.081 (CryptoQuant)
+
+🔗 On-chain and DeFi
+• 223,571 ETH flowed into Binance on Monday, the most since 10 May (CryptoQuant). It looks like a sale waiting to happen, so we checked: in 18 earlier cases since 2023 ETH was higher a week later in 10. A coin toss, not a warning
+• BTC closed below its average holder cost ($49,388) for the third day. Next on-chain level: the long-term holders' cost, $46,294 (LookIntoBitcoin)
+• ETH staking exit line: 1.33M on 24 Dec, 1.17M on 28 Dec (validatorqueue.com)
+• Aave borrow rates: USDC 4.54%, WETH 1.90%. Lido staking yield 2.29% (DefiLlama, 06:42 UTC)
+
+🌍 Global macro (closes of 28 Dec)
+• 10-year yields: US 5.04%, Germany 3.25%, Japan 2.72%, China 1.55%
+• US bond market (AGG): 76 months below its peak
+• Stocks: S&P 500 −0.2%, Nasdaq −0.4%; on Tuesday Nikkei +1.4%, Kospi +1.9%
+• Expected bond swings (MOVE) 88.7, up 6.0 in a day; VIX 15.4
+• Dollar index 106.4; USD/JPY 162.75
+• Next: Fed minutes on Wednesday 30 Dec, 19:00 UTC
+
+Bottom line: short term neutral while ETH closes between 1,520 and 1,624. A close below opens 1,497, then 1,464 to 1,477. Long term constructive. The line survived a real test; now Wednesday's Fed minutes matter more than Havana.
+
+Analysis, not trading advice.
+@defiupchannel | Instagram: @defiup
