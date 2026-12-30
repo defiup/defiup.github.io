@@ -512,5 +512,21 @@
   "date": "3 Jan",
   "p": 0.55,
   "outcome": null
+ },
+ {
+  "id": "F-2026-W53-13",
+  "logged": "30 Dec",
+  "statement": "ETH moves less than 1% (Coinbase hourly candle, open to close) from 19:00 to 20:00 UTC on 30 Dec, the hour of the Fed minutes",
+  "date": "30 Dec",
+  "p": 0.83,
+  "outcome": null
+ },
+ {
+  "id": "F-2026-W53-14",
+  "logged": "30 Dec",
+  "statement": "ETH daily close on 31 Dec (Coinbase, UTC) at or above $1,520",
+  "date": "31 Dec",
+  "p": 0.8,
+  "outcome": null
  }
 ]

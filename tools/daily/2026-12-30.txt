@@ -1,0 +1,67 @@
+📊 DefiUp Daily | Wednesday, 30 December 2026
+
+🔓 About $37M was stolen from Bittensor this morning, and its blockchain stopped. ETH and BTC did not react. What weighs on them is slower and bigger: yields above 5%. Tonight the Fed speaks.
+
+ETH $1,575 (+1.1% in 24h), BTC $48,677 (+0.1%)
+Price: Coinbase, 10:08 UTC | ETH/BTC 0.03235 (+1.0%)
+7 days: ETH +3.7%, BTC +3.3%
+
+🗺 ETH technical map (Coinbase, daily)
+• 1,613: the wall. The Fibonacci 0.618 line of the last fall and the 50-day average meet here
+• 1,624: high of 25 December. A daily close above it breaks upward and opens 1,664
+• 1,520: the floor. The lows of 24, 28 and 29 December stopped here. A daily close below it is a break
+• 1,467 to 1,480: weak support, the busiest price of the last 30 days
+• Waves: three legs up (A, B, C), not five. That reads as a rebound until 1,624 breaks
+• Dow theory: higher high and higher low since 5 December, broken under 1,303
+These tools show what many traders look at. They do not predict.
+
+🔓 The hack, and the year
+• About 229,000 TAO left five wallets. The team paused the chain (Bloomingbit, PANews). One analyst points to a new quantum-safe key feature. The cause is not confirmed
+• 2026 is the record year for crypto theft: $9.04B until mid-December, more than three times 2025 (DefiLlama data, The Block). Binance alone is about 70% of it
+• Most of it was not broken contract code. It was keys, access and process
+• Two questions before any deposit: who can change the code, and how many days of notice do you get?
+
+📰 Also in the news
+• Bonds, gold and Bitcoin fell together on Tuesday. The fear is now a long conflict with Cuba. The US 10-year yield touched 5.10% (CoinDesk)
+• ETH jumped 2.1% between 05:00 and 06:00 UTC with no news. Short sellers were squeezed and open interest did not grow
+• Seven firms want a US stablecoin licence, among them Fidelity, SoFi and Paxos. The issuers of USDT and USDC are not on the list so far. The law starts on 18 January (OCC)
+• From 7 January Ethereum pauses the automatic penalty for double votes by validators. Holders have nothing to do (Cointelegraph)
+
+🎯 Options (Deribit)
+• Four towers of puts between 1,000 and 1,400 hold 188K contracts, over a third of all ETH puts. The largest call wall is 2,000
+• Options see ETH between 1,293 and 1,856 until 29 January, about 2 chances in 3
+• One-month implied volatility: 65.6 on Monday, 64.0 on Tuesday, 62.3 now. Nobody rushes for cover
+• In Bitcoin half of the large trades bought puts. In Ether this is not seen
+• Friday 1 January, 08:00 UTC: about 91,000 ETH contracts expire, max pain $1,530
+
+🏛 Tonight, 19:00 UTC: the Fed minutes
+We checked 46 releases since 2021. The typical ETH move in that hour was 0.45%, against 0.37% on other Wednesdays. 83% stayed under 1%. The largest exception was 5.9%, in May 2021
+
+💵 Spot ETF flows (Farside Investors, $M, BTC | ETH)
+Tue 22 Dec: −77 | −33
+Wed 23 Dec: +20 | −14
+Thu 24 Dec: +282 | +36
+Mon 28 Dec: +148 | −10
+Tue 29 Dec: −13 | −20
+Five trading days: +359 | −40
+
+✏️ We correct ourselves
+On Tuesday we called the negative Coinbase premium for ETH weak US demand. Most of it is USDT trading a little under $1. Raw it is −0.118, corrected −0.017: about neutral (CryptoQuant, own arithmetic)
+
+🔗 On-chain and DeFi
+• BTC closed below its average holder cost ($49,366) for the fourth day. Next on-chain level: the long-term holders' cost, $46,293 (LookIntoBitcoin)
+• Staked ETH rose by 39,534 in one day. The coins of the operator that moved are coming back (BGeometrics)
+• ETH staking exit line: 1.33M on 24 Dec, 1.15M on 29 Dec (validatorqueue.com)
+• Aave borrow rates: USDC 4.52%, WETH 1.88%. Lido staking yield 2.42% (DefiLlama, 06:22 UTC)
+
+🌍 Global macro (closes of 29 Dec)
+• 10-year yields: US 5.07%, Germany 3.28%, Japan 2.78%, China 1.53%
+• US bond market (AGG): 76 months below its peak
+• Stocks: S&P 500 −0.3%, Nasdaq −0.6%
+• Dollar index 106.8, a 22-month high; USD/JPY 162.8
+• Priced chance of a January hike: 85% (CME FedWatch)
+
+Bottom line: short term neutral while ETH closes between 1,520 and 1,624. A close above opens 1,664. A close below opens 1,498, then 1,467 to 1,480. Long term constructive.
+
+Analysis, not trading advice.
+@defiupchannel | Instagram: @defiup
