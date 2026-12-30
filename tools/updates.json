@@ -38,5 +38,10 @@
  "reports/2026-w52/": {
   "date": "30 December 2026",
   "text": "This report read the negative Coinbase premium as weak US demand. Our test of 30 December shows that almost all of the premium in 2026 is the price of USDT against the dollar, not demand. See the research note \"98 red days: are US buyers gone, or is it USDT?\". The prices, the levels and the other conclusions do not change."
+ },
+ "research/2026-12-30-coinbase-premium/": {
+  "date": "30 December 2026",
+  "text": "A second witness, found after publication. CoinGlass, the source of the 98-day count, shows a USDT-adjusted chart below the published one. On its daily values the adjusted premium averages −0.006% over the same 98 days (ours: −0.005%) and no day of December lies below −0.05%. That agrees with our calculation, not with the seven days of section 05. The conclusions do not change.",
+  "label": "Confirmation"
  }
 }

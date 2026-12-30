@@ -69,7 +69,7 @@ def vbox(rel):
 UPDATES = json.loads((pathlib.Path(__file__).resolve().parent / "updates.json").read_text(encoding="utf-8"))
 def ubox(rel):
     """a dated correction at the top of a published page (tools/updates.json); the page itself is never rewritten"""
-    return f'<div class="take" id="correction"><div class="t">CORRECTION · {H.escape(UPDATES[rel]["date"].upper())}</div><div class="b">{H.escape(UPDATES[rel]["text"])}</div></div>' if rel in UPDATES else ""
+    return f'<div class="take" id="correction"><div class="t">{UPDATES[rel].get("label", "Correction").upper()} · {H.escape(UPDATES[rel]["date"].upper())}</div><div class="b">{H.escape(UPDATES[rel]["text"])}</div></div>' if rel in UPDATES else ""
 def vlink(rel): return f'<a class="btn ghost2" href="{VIDEOS[rel]["url"]}" target="_blank" rel="noopener">Watch the video</a>' if rel in VIDEOS else ""
 KIND = {"weekly": ("Weekly Reports", "The full {n}-page report", "Charts, tables and sources, as a PDF."), "research": ("Research", "The full {n}-page note", "Charts, tables and sources, as a PDF."),
         "daily": ("Daily Notes", "This day in {n} pages", "The day's slides, as a PDF.")}
