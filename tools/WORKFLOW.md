@@ -6,7 +6,7 @@ Claude publishes on its own, without asking, as the last step of each job below.
 ## Setup in a new session
 1. Attach the repo with push access (add_repo owner `defiup`, repo `defiup.github.io`, access `push`) and clone it.
 2. `git config user.name DefiUp` and `git config user.email defiupmail@gmail.com`.
-3. Push with `git -c push.negotiate=true push origin main`.
+3. Push with `sh tools/push.sh`.
 4. GitHub Pages usually goes live in 1–2 minutes. It once took about 20 minutes because of GitHub's own queue.
 5. Check the live page in the built-in browser. Add `?v=<n>` to the URL to skip the cache.
 
