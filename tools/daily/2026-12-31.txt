@@ -1,0 +1,60 @@
+📊 DefiUp Daily | Thursday, 31 December 2026
+
+🐂 Bitcoin is back above $50,000 and pulled ETH to $1,659, its highest price since 3 December. $515M of short bets were closed by force. But the two coins did not rise the same way.
+
+ETH $1,632 (+3.8% in 24h), BTC $50,861 (+4.5%)
+Price: Coinbase, 09:40 UTC | ETH/BTC 0.03209 (−0.7%)
+7 days: ETH +4.0%, BTC +5.5%
+
+🔍 Who bought the jump?
+• Bitcoin: +$273M net spot buying in one day (Cryptometer). Open interest without the price effect fell 0.4%: shorts left, real buyers came
+• Ether: only +$2.8M spot. Open interest rose 2.4%: mostly new leverage (CryptoKeyhole). Its leverage ratio, 0.729, is the highest of the month (CryptoQuant)
+• 162K ETH left exchanges on 30 December. Not a crowd: nearly all of it left Kraken
+
+🗺 ETH technical map (Coinbase, daily)
+• 1,659 to 1,672: last night's high and the next group of short liquidations. Above it: 1,715
+• 1,624: high of 25 December. Tonight's close at 00:00 UTC decides if this is a break
+• 1,604 to 1,613: the 50-day average and the Fibonacci 0.618 line. A daily close below 1,604 means the break failed
+• 1,520: the floor of the old range
+• Waves: A, B, C with a new high in C. Still three, not five
+• Dow theory: higher high, higher low since 5 December, broken under 1,303
+These tools show what many traders look at. They do not predict.
+
+📰 In the news
+• Two Bitcoin developer camps moved closer on the quantum upgrade. No coins are frozen, no date yet (CoinDesk). The best fitting reason for the night, not a proven one
+• Fed minutes: almost all see more hikes. ETH moved 0.1% in that hour. Yesterday we wrote that it is usually a quiet one
+• Oil up 5%: reports say the US weighs new strikes on Iran (Bloomberg, Reuters). Copper up 12% before a 15% US tariff (FT)
+• Bittensor: the co-founder promises to repay users after the $39M hack (Cointelegraph)
+
+🎯 Options (Deribit)
+• Cover against a fall got cheaper while the price rose. The one-month gap between puts and calls (skew) fell from 5.2 to 3.7 (Laevitas)
+• 1.73 puts per call in 24 hours is not fear: two large trades made about half of the puts
+• Small traders bought calls. Large trades sold them
+• Options see ETH between 1,348 and 1,917 until 29 January, about 2 chances in 3
+• Friday, 08:00 UTC: about 98,000 ETH contracts expire, max pain $1,540
+
+💵 Spot ETF flows (Farside Investors, $M, BTC | ETH)
+Wed 23 Dec: +20 | −14
+Thu 24 Dec: +282 | +36
+Mon 28 Dec: +148 | −10
+Tue 29 Dec: −13 | −20
+Wed 30 Dec: +53 | +22
+Five trading days: +490 | +15
+
+🔗 On-chain and DeFi
+• BTC closed above its average holder cost ($49,347) for the first time since 25 December. We call it reclaimed after three closes in a row (LookIntoBitcoin)
+• Stablecoins on Binance: $34.7B, +$0.8B in a day (CryptoQuant)
+• ETH staking exit line: 1.12M, from 1.15M on 29 Dec (validatorqueue.com)
+• Aave borrow rates: USDC 4.11%, WETH 1.87%. Lido yield 2.31% (DefiLlama)
+
+🌍 Global macro (closes of 30 Dec)
+• 10-year yields: US 5.06%, Germany 3.29%, Japan 2.78%, China 1.56%
+• US bond market (AGG): 76 months below its peak
+• S&P 500 −0.8%, Nasdaq −0.8%
+• Dollar index 107.0, USD/JPY 162.4
+• Priced chance of a January hike: 85% (CME FedWatch)
+
+Bottom line: a daily close above 1,624 confirms the break. A close below 1,604 means it failed and opens 1,520. Oil and the dollar are the headwind. Long term constructive.
+
+Happy New Year. Analysis, not trading advice.
+@defiupchannel | Instagram: @defiup

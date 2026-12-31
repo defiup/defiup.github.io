@@ -503,7 +503,8 @@
   "statement": "ETH daily close on 30 Dec (Coinbase, UTC), after the Fed minutes, between $1,500 and $1,604",
   "date": "30 Dec",
   "p": 0.66,
-  "outcome": null
+  "outcome": 1,
+  "evidence": "ETH daily close 30 Dec (Coinbase, UTC) $1,594.43: between $1,500 and $1,604"
  },
  {
   "id": "F-2026-W53-12",
@@ -519,7 +520,8 @@
   "statement": "ETH moves less than 1% (Coinbase hourly candle, open to close) from 19:00 to 20:00 UTC on 30 Dec, the hour of the Fed minutes",
   "date": "30 Dec",
   "p": 0.83,
-  "outcome": null
+  "outcome": 1,
+  "evidence": "ETH hourly candle 19:00 to 20:00 UTC on 30 Dec (Coinbase): $1,557.51 to $1,559.01, +0.10%"
  },
  {
   "id": "F-2026-W53-14",
@@ -527,6 +529,22 @@
   "statement": "ETH daily close on 31 Dec (Coinbase, UTC) at or above $1,520",
   "date": "31 Dec",
   "p": 0.8,
+  "outcome": null
+ },
+ {
+  "id": "F-2026-W53-15",
+  "logged": "31 Dec",
+  "statement": "ETH at or above $1,600 on 1 Jan at 08:00 UTC, the weekly options expiry (close of the 07:00 hourly candle, Coinbase)",
+  "date": "1 Jan",
+  "p": 0.78,
+  "outcome": null
+ },
+ {
+  "id": "F-2026-W53-16",
+  "logged": "31 Dec",
+  "statement": "Bitcoin closes above its realized price (LookIntoBitcoin) on both 31 Dec and 1 Jan",
+  "date": "1 Jan",
+  "p": 0.72,
   "outcome": null
  }
 ]

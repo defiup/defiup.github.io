@@ -40,7 +40,9 @@ def etf_rows(date):
     out = []
     for x in (ROOT / f"tools/daily/{date}.txt").read_text(encoding="utf-8").split("\n"):
         m = re.match(r"^(Dec \d+|Week|\d+ days):\s*([+−][\d,]+) \| ([+−][\d,]+)\s*(\(.*\))?$", x.strip())
-        if m: out.append(m.groups())
+        if m: out.append(m.groups()); continue
+        m = re.match(r"^(?:Mon|Tue|Wed|Thu|Fri) (\d+) (Dec|Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov):\s*([+−][\d,]+) \| ([+−][\d,]+)$", x.strip())   # the posts write the weekday since 29 Dec 2026
+        if m: out.append((f"{m[2]} {m[1]}", m[3], m[4], None))
     return out
 def load(kind, key):
     S = []
