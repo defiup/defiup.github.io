@@ -1,0 +1,65 @@
+📊 DefiUp Daily | Friday, 1 January 2027
+
+🌊 The crypto jump of New Year's Eve lasted one night. The US bond market broke, and Bitcoin is back under $50,000. ETH holds better.
+
+ETH $1,612 (−0.6% in 24h), BTC $48,890 (−2.6%)
+Price: Coinbase, 15:39 UTC | ETH/BTC 0.03297 (+2.0%)
+7 days: ETH +2.8%, BTC −0.8%
+
+🔍 Why did the jump fail?
+• On 31 December the US 10-year yield went from 5.06% to 5.20% in one day. Between 14:00 and 18:00 UTC ETH and Bitcoin each lost about 3.5%
+• The buyers left: net spot buying of Bitcoin was +$273M the day before, and −$6.5M after (Cryptometer)
+• US sellers led: the Coinbase price gap of Bitcoin fell from −0.02% to −0.16% (CryptoQuant)
+• Good news: the borrowed part of the rise is gone. ETH futures fell 4.4% in coins, and the leverage ratio went from 0.729 to 0.699 (CryptoQuant)
+Yesterday we wrote that such a rise needs real buyers to hold.
+
+🗺 ETH technical map (Coinbase, daily)
+• We said a close under 1,604 means the break failed and opens 1,520. ETH closed the year at 1,597
+• 1,645: the 30-day breakout line. A daily close above it opens 1,659 to 1,672, then 1,715
+• 1,613: Fibonacci 0.618 of the last fall. Price is on it now
+• 1,560 to 1,570: the busiest price of 30 days, the last shelf before 1,520. A daily close below 1,566 clears the way
+• 1,520: a close below 1,520 ends the idea
+• Waves: A, B, C. Still three, not five. Dow theory: higher high, higher low since 5 December, broken under 1,303
+These tools do not predict.
+
+📰 In the news
+• Oil rose 7% on 31 December: reports said the US weighs new strikes on Iran (Reuters). Overnight the US president said nothing is imminent, and ETH gained 0.4% in that hour (Bloomberg)
+• Relay stopped its bridge on all chains after a suspected $10.9M theft. The company says user funds are safe (Cointelegraph)
+• An Ethereum Foundation researcher asks users to leave Tornado Cash, RAILGUN and Privacy Pools, about $500M. It is his own view, and no proof is public (Cointelegraph)
+
+🎯 Options (Deribit)
+• Puts for 29 January grew by 23,509 contracts in one day, the most since 21 December, to 229K
+• Four prices, 1,000, 1,200, 1,300 and 1,400, hold 42% of all ETH puts. Part of it is probably a spread, not a plain bet on a crash
+• Fear came for one night: the volatility index DVOL reached 68 and is back at 63
+• Options see ETH between 1,343 and 1,881 until 29 January, about 2 chances in 3
+• 1,578: the gamma line. Under it, hedging can speed a fall up (usual assumption about dealers)
+
+💵 Spot ETF flows (Farside Investors, $M, BTC | ETH)
+Mon 28 Dec: +148 | −10
+Tue 29 Dec: −13 | −20
+Wed 30 Dec: +53 | +22
+Thu 31 Dec: −32 | −19
+Four trading days: +156 | −27
+The year 2026: −$7.3B for US Bitcoin ETFs, the first year with net outflows (Cointelegraph, from Farside data)
+
+🔗 On-chain and DeFi
+• Bitcoin closed the year almost exactly on the average cost of its holders, $49,278. Now it is below (BGeometrics)
+• Recent Bitcoin buyers no longer sell at a loss on average (CryptoQuant)
+• Stablecoins on Binance: $34.5B, −$0.2B in a day (CryptoQuant)
+• ETH staking: 1.13M waits to leave, 5.8K waits to enter (validatorqueue.com)
+• Aave borrow rates: USDC 4.54%, WETH 1.88%. Lido yield 2.53% (DefiLlama)
+
+🌍 Global macro (closes of 31 Dec)
+• 10-year yields: US 5.20%, Germany 3.29%, Japan 2.79%, China 1.56%. The US and China gap is the widest in our data since 2002
+• US bond market (AGG): 77 months below its peak
+• S&P 500 −0.9%, Nasdaq −1.0%
+• Dollar index 107.4, USD/JPY 162.6
+• Priced chance of a January hike: 90% (CME FedWatch)
+• After 59 such yield jumps since 2021, ETH was 1.5% lower a week later on average. An average week: +0.7%. A weak headwind, not a rule
+
+📅 Next: Friday 8 January, 08:00 UTC, 56K ETH options expire. At 13:30 UTC the US jobs report
+
+Bottom line: no direction between 1,566 and 1,645. The bond market decides first. Bitcoin is the weaker coin: under 48,600, today's low, the next large group of longs sits near 47,500. Long term constructive.
+
+Analysis, not trading advice.
+@defiupchannel | Instagram: @defiup

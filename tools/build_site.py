@@ -42,7 +42,7 @@ def layout(title, desc, body, depth, active, og="assets/img/w51_thumb.jpg", url=
 <p style="margin-top:14px;max-width:360px">Data-checked research on ETH options, DeFi and on-chain flows. Every number carries its source.</p></div>
 <div><h4>Explore</h4><a href="{p}daily/">Daily notes</a><a href="{p}reports/">Weekly reports</a><a href="{p}research/">Research notes</a><a href="{p}track-record/">Track record</a><a href="{p}about/">About</a></div>
 <div><h4>Contact</h4>{social()}</div>
-</div><div class="legal">© 2026 DefiUp Research. Analysis, not investment advice. Nothing on this site is an offer or a recommendation to buy or sell any asset.</div></div></footer>
+</div><div class="legal">© 2026–2027 DefiUp Research. Analysis, not investment advice. Nothing on this site is an offer or a recommendation to buy or sell any asset.</div></div></footer>
 <script src="{p}assets/site.js?v={VER}"></script></body></html>"""
 
 def write(rel, text):

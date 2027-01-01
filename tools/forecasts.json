@@ -68,7 +68,8 @@
   "statement": "At least one ETH daily close below $1,178 by 31 Dec",
   "date": "31 Dec",
   "p": 0.3,
-  "outcome": null
+  "outcome": 0,
+  "evidence": "Lowest ETH daily close of December (Coinbase, UTC): $1,328.01 on 5 Dec, above $1,178"
  },
  {
   "id": "F-2026-11-2",
@@ -76,7 +77,8 @@
   "statement": "ETH daily close on 31 Dec above $1,540",
   "date": "31 Dec",
   "p": 0.25,
-  "outcome": null
+  "outcome": 1,
+  "evidence": "ETH daily close 31 Dec (Coinbase, UTC) $1,597.38: above $1,540"
  },
  {
   "id": "F-2026-11-3",
@@ -84,7 +86,8 @@
   "statement": "The deleveraging flag (7-day open interest 10% below its 30-day high, funding ≤ 0) turns on at least one day by 31 Dec",
   "date": "31 Dec",
   "p": 0.35,
-  "outcome": null
+  "outcome": 0,
+  "evidence": "The 7-day open interest was never more than 7.5% below its 30-day high through 31 Dec: the flag needs 10%"
  },
  {
   "id": "F-2026-11-4",
@@ -216,7 +219,8 @@
   "statement": "The dollar index (DXY) does not close above 107 on any day through 31 Dec",
   "date": "31 Dec",
   "p": 0.6,
-  "outcome": null
+  "outcome": 0,
+  "evidence": "Dollar index close 31 Dec (Yahoo Finance) 107.44: above 107"
  },
  {
   "id": "F-2026-W51-6",
@@ -446,7 +450,8 @@
   "statement": "Net flow into ETH spot ETFs (Farside) from 28 to 31 Dec is positive",
   "date": "31 Dec",
   "p": 0.52,
-  "outcome": null
+  "outcome": 0,
+  "evidence": "ETH spot ETFs 28 to 31 Dec (Farside Investors): −9.7, −20.0, +21.9, −19.4 = −$27.2M"
  },
  {
   "id": "F-2026-W53-4",
@@ -478,7 +483,8 @@
   "statement": "ETH realised volatility (Coinbase hourly closes, 28 Dec 00:00 to 1 Jan 08:00 UTC) below 58.7%, this morning's price of the 1 Jan option",
   "date": "1 Jan",
   "p": 0.7,
-  "outcome": null
+  "outcome": 1,
+  "evidence": "Realised volatility from Coinbase hourly closes, 28 Dec 00:00 to 1 Jan 08:00 UTC: 51.6%, below 58.7%"
  },
  {
   "id": "F-2026-W53-8",
@@ -529,7 +535,8 @@
   "statement": "ETH daily close on 31 Dec (Coinbase, UTC) at or above $1,520",
   "date": "31 Dec",
   "p": 0.8,
-  "outcome": null
+  "outcome": 1,
+  "evidence": "ETH daily close 31 Dec (Coinbase, UTC) $1,597.38: above $1,520"
  },
  {
   "id": "F-2026-W53-15",
@@ -537,7 +544,8 @@
   "statement": "ETH at or above $1,600 on 1 Jan at 08:00 UTC, the weekly options expiry (close of the 07:00 hourly candle, Coinbase)",
   "date": "1 Jan",
   "p": 0.78,
-  "outcome": null
+  "outcome": 0,
+  "evidence": "Close of the 07:00 UTC hourly candle on 1 Jan (Coinbase): $1,598.10, below $1,600"
  },
  {
   "id": "F-2026-W53-16",
@@ -545,6 +553,22 @@
   "statement": "Bitcoin closes above its realized price (LookIntoBitcoin) on both 31 Dec and 1 Jan",
   "date": "1 Jan",
   "p": 0.72,
+  "outcome": null
+ },
+ {
+  "id": "F-2026-W53-17",
+  "logged": "1 Jan",
+  "statement": "ETH daily close on 3 Jan (Coinbase, UTC) between $1,552 and $1,659",
+  "date": "3 Jan",
+  "p": 0.62,
+  "outcome": null
+ },
+ {
+  "id": "F-2026-W53-18",
+  "logged": "1 Jan",
+  "statement": "ETH delivery price of the 8 Jan options expiry (Deribit, 08:00 UTC) between $1,483 and $1,738",
+  "date": "8 Jan",
+  "p": 0.7,
   "outcome": null
  }
 ]
