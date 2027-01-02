@@ -553,7 +553,8 @@
   "statement": "Bitcoin closes above its realized price (LookIntoBitcoin) on both 31 Dec and 1 Jan",
   "date": "1 Jan",
   "p": 0.72,
-  "outcome": null
+  "outcome": 0,
+  "evidence": "Bitcoin closed 31 Dec at $49,315.76, just above the line, and 1 Jan at $47,320.01 (Coinbase), 4% below the realized price of $49,269 (BGeometrics; LookIntoBitcoin had not yet shown 1 Jan when we read it on 2 Jan)"
  },
  {
   "id": "F-2026-W53-17",
@@ -569,6 +570,30 @@
   "statement": "ETH delivery price of the 8 Jan options expiry (Deribit, 08:00 UTC) between $1,483 and $1,738",
   "date": "8 Jan",
   "p": 0.7,
+  "outcome": null
+ },
+ {
+  "id": "F-2026-W53-19",
+  "logged": "2 Jan",
+  "statement": "ETH daily close on 3 Jan (Coinbase, UTC) between $1,460 and $1,580",
+  "date": "3 Jan",
+  "p": 0.68,
+  "outcome": null
+ },
+ {
+  "id": "F-2026-W53-20",
+  "logged": "2 Jan",
+  "statement": "ETH daily close on 5 Jan (Coinbase, UTC) at or above $1,522",
+  "date": "5 Jan",
+  "p": 0.57,
+  "outcome": null
+ },
+ {
+  "id": "F-2026-W53-21",
+  "logged": "2 Jan",
+  "statement": "Brent front-month settlement on 4 Jan above $90.33, the last price before the strikes",
+  "date": "4 Jan",
+  "p": 0.85,
   "outcome": null
  }
 ]

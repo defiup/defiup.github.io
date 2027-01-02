@@ -1,0 +1,65 @@
+📊 DefiUp Daily | Saturday, 2 January 2027
+
+🛢 The war with Iran has resumed. Every large market was closed, so crypto fell first: ETH and Bitcoin are each about 5% lower.
+
+ETH $1,526 (−4.9% in 24h), BTC $46,968 (−4.9%)
+Price: Coinbase, 09:22 UTC | ETH/BTC 0.03248 (+0.1%)
+7 days: ETH −2.6%, BTC −4.3%
+
+🔍 Crypto fell first. How?
+• 21:05 UTC, 1 January: reports said Trump had decided to strike. ETH went from 1,601 to 1,563 in twenty minutes
+• 22:43: the first strikes were reported. Almost half of the whole fall was already over
+• 05:25: the low. ETH 1,512, 5.7% under the price at 21:00. Bitcoin's low: 46,346 at 00:26
+• $417M of bets were closed by force in 24 hours, $367M of them longs (CryptoKeyhole)
+• Net spot selling of Bitcoin: $245M. On New Year's Eve: $273M of buying (Cryptometer)
+• The borrowed money did not leave: ETH futures grew 1.3% in coins on 1 January (CryptoQuant)
+Oil and US stock futures give the first real price on Sunday, 23:00 UTC.
+
+🗺 ETH technical map (Coinbase, daily)
+• We said a close below 1,566 clears the way to 1,520. ETH closed at 1,548 and touched 1,512
+• 1,520: the line of tonight. It was pierced, but no day has closed under it. A close below 1,520 ends the idea and opens 1,470 to 1,482
+• 1,508 to 1,513: the last near block of longs
+• 1,566: the busiest price of 30 days is now resistance. A close above it repairs the fall and opens 1,584 to 1,600
+• Waves: A, B, C. Under 1,541, the top of A, the five-wave count is over. Dow theory: higher high, higher low since 5 December, broken under 1,303
+These tools do not predict.
+
+📰 In the news
+• The US and Israel resumed large strikes on Iran. Trump confirmed them at 23:19 UTC. Iran fired back at Israel and at Gulf states that host US forces (Axios, Reuters, CNBC)
+• From 13:30 UTC today Iran bans oil tankers from Gulf terminals. A terminal that lets one dock becomes a target (Reuters)
+• 14:00 UTC today: Trump and his generals face the press
+• 3 January: a new US Congress, led by Democrats. A large crypto law looks unlikely soon (CoinDesk)
+
+🎯 Options (Deribit)
+• The cover for January was bought before the strikes: +23,509 puts on 31 December, only +552 in the fall
+• The fear sits in Bitcoin: its one-week volatility rose 8.6 points, Ether's 5.8
+• DVOL of ETH is 66. On the day of the Cuba strike it was 69
+• Options see ETH between 1,403 and 1,648 until Friday, about 2 chances in 3
+• 1,561: the gamma line. Under it hedging can make moves faster, both ways (usual assumption about dealers)
+
+💵 Spot ETF flows ($M, BTC | ETH)
+Thu 31 Dec: −32 | −19 (Farside Investors)
+Week of 28 to 31 Dec: +156 | −27 (Farside Investors)
+Thirty trading days: −5,168 (axeladlerjr.com) | −904
+The first vote of the funds on the war comes with Monday's trading
+
+🔗 On-chain and DeFi
+• Bitcoin is 4.7% under the average cost of its holders, $49,269 (BGeometrics). The reclaim lasted two closes
+• The next line below: $46,252, the cost of long-term holders (LookIntoBitcoin)
+• Fear & Greed: 12. Nobody rushed coins to exchanges: 29K ETH left them on 1 January (CryptoQuant)
+• ETH staking: 1.15M waits to leave, 7.1K to enter (validatorqueue.com)
+• Aave borrow rates: USDC 5.98%, a day earlier 4.54%. WETH 1.87%. Lido yield 2.70% (DefiLlama)
+
+🌍 Global macro (last prices before the strikes, 31 Dec)
+• 10-year yields: US 5.20%, Germany 3.29%, Japan 2.79%, China 1.56%
+• US bond market (AGG): 77 months below its peak
+• Dollar index 107.4, USD/JPY 162.6
+• Brent $90.3. Weekend trading shows about $95 (CoinDesk)
+• Priced chance of a January hike: 90%, before the strikes (CME FedWatch)
+• After four earlier war steps in 2026 ETH was 1.2% to 7.0% higher three days later. A clue, not a rule
+
+📅 After that: Friday 8 January, 13:30 UTC, the US jobs report
+
+Bottom line: this is an outside shock on a thin holiday market, not yet a new trend. Our range for Sunday's close is 1,460 to 1,580, and one more shake lower before a rebound would not surprise us. Long term constructive.
+
+Analysis, not trading advice.
+@defiupchannel | Instagram: @defiup

@@ -1,5 +1,5 @@
 # Charts of a daily note in the house style:  python3 tools/daily_charts.py 2026-12-28 "2026-12-28 11:00" <aligned hourly feed.csv>
-# c_etf_*.svg come from the ETF rows of the gated text; c_price_*.svg = ETH and BTC, hourly Coinbase closes, 7 days up to the post's time.
+# c_etf_*.svg come from the ETF rows of the gated text, or from a 4th argument "Dec 30;+53;+22|Dec 31;−32;−19" when the days stand only on the gated slides; c_price_*.svg = ETH and BTC, hourly Coinbase closes, 7 days up to the post's time.
 import csv, sys, pathlib, datetime as dt
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt, matplotlib.dates as md
@@ -8,7 +8,7 @@ plt.rcParams.update({"font.family": "Inter", "font.size": 9, "svg.fonttype": "no
     "xtick.color": "#5A6478", "ytick.color": "#5A6478", "axes.grid": True, "grid.color": "#E7EAEF", "grid.linewidth": .7, "axes.axisbelow": True})
 ETH, BTC, RED, INK = "#1F8A5B", "#3B5BA9", "#C0392B", "#14203C"
 date, asof, feed = sys.argv[1:4]; out = ROOT / f"assets/charts/daily/{date}"; out.mkdir(parents=True, exist_ok=True)
-R = [r for r in etf_rows(date) if r[0].startswith("Dec") or r[0][:3].isalpha() and r[0] != "Week" and "days" not in r[0]]; num = lambda t: float(t.replace("−", "-").replace(",", "").replace("+", ""))
+R = [tuple(x.split(";")) for x in sys.argv[4].split("|")] if len(sys.argv) > 4 else [r for r in etf_rows(date) if r[0].startswith("Dec") or r[0][:3].isalpha() and r[0] != "Week" and "days" not in r[0]]; num = lambda t: float(t.replace("−", "-").replace(",", "").replace("+", ""))
 for k, j, n, c in (("btc", 1, "BTC spot ETFs, $M", BTC), ("eth", 2, "ETH spot ETFs, $M", ETH)) if R else ():
     fig, a = plt.subplots(figsize=(3.6, 2.4))
     v = [num(r[j]) for r in R]; x = [f"{r[0][4:]} {r[0][:3]}" for r in R]; a.bar(x, v, color=[c if q >= 0 else RED for q in v], width=.6); a.axhline(0, color="#9AA3B2", lw=.8); a.set_title(n, fontsize=9.5, color=INK, loc="left", fontweight="bold")
